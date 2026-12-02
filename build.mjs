@@ -468,9 +468,9 @@ window.g6Flame = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="t
 ` + '</script></head>');
 rep('<style>', `<style>
   .esrb-corner{position:absolute;top:.4rem;right:.4rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
-  .esrb-corner svg,.esrb-corner img,.game-cover .esrb-corner img{height:30px!important;width:auto!important;max-width:none;object-fit:contain!important;display:block}
-  .tw-feature>.esrb-corner{top:.6rem;right:.6rem}
-  .tw-feature>.esrb-corner svg,.tw-feature>.esrb-corner img{height:38px!important}
+  .esrb-corner svg,.esrb-corner img,.game-cover .esrb-corner img{height:42px!important;width:auto!important;max-width:none;object-fit:contain!important;display:block}
+  .tw-feature>.esrb-corner{top:.5rem;right:.5rem}
+  .tw-feature>.esrb-corner svg,.tw-feature>.esrb-corner img{height:42px!important}
   .g6-coverwrap{position:relative;flex-shrink:0;line-height:0}
   .g6-flame,.g6-esrb-corner{display:none}
   .g6-btn-m{display:none}
