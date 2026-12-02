@@ -728,15 +728,21 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
   .g6-cols li{font-size:.85rem;line-height:1.7;color:#ddd;margin:0 0 .7rem 1.1rem}
   .g6-head{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
   .g6-titlerow{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+  .g6-hmain{flex:1 1 320px;min-width:0}
+  .g6-esrb-col{margin-left:auto;display:flex;flex-direction:column;align-items:stretch;gap:.7rem;flex-shrink:0}
+  .g6-esrb-col .g6-btn{margin-top:0;width:100%;text-align:center}
+  @media(max-width:900px){.g6-esrb-col{margin-left:0;flex-basis:100%;align-items:flex-start}.g6-esrb-col .g6-btn{width:auto}}
   .esrb{display:inline-flex;align-items:stretch;gap:6px;flex-shrink:0;line-height:1;font-family:'Inter',Arial,sans-serif}
   .esrb-icon{display:block;height:107px;width:auto;flex-shrink:0}
   .esrb-d{background:#fff;color:#000;border:3px solid #000;box-shadow:0 0 0 1px rgba(255,255,255,.3);padding:.3rem .65rem;font-weight:800;font-size:8.5px;line-height:1.24;text-transform:uppercase;display:flex;flex-direction:column;justify-content:center;min-width:132px}
   .esrb-i{display:block;margin-top:.24rem;padding-top:.22rem;border-top:2px solid #000}
   .g6-btn{margin-top:1rem;background:transparent;border:1px solid var(--cyan);color:var(--cyan);font:700 .72rem 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.7rem 1.1rem;cursor:pointer;transition:background .2s,color .2s}
   .g6-btn:hover,.g6-btn:focus-visible{background:var(--cyan);color:#0b0b1a;outline:none}
-  .g6-modal{position:fixed;inset:0;z-index:5000;background:rgba(5,5,15,.84);display:none;align-items:center;justify-content:center;padding:1.2rem}
-  .g6-modal.open{display:flex}
-  .g6-modal-card{position:relative;background:var(--card);border:1px solid var(--magenta);max-width:780px;width:100%;max-height:88vh;overflow:auto;padding:1.8rem 1.8rem 1.4rem}
+  .g6-modal{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:rgba(5,5,15,0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .38s ease,background-color .38s ease,-webkit-backdrop-filter .38s ease,backdrop-filter .38s ease,visibility 0s linear .38s}
+  .g6-modal.open{background:rgba(5,5,15,.45);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+  .g6-modal-card{position:relative;background:var(--card);border:1px solid var(--magenta);max-width:780px;width:100%;max-height:88vh;overflow:auto;padding:1.8rem 1.8rem 1.4rem;transform:translateY(26px) scale(.94);opacity:0;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .32s ease;box-shadow:0 20px 80px rgba(0,0,0,.55)}
+  .g6-modal.open .g6-modal-card{transform:none;opacity:1}
+  @media(prefers-reduced-motion:reduce){.g6-modal,.g6-modal-card{transition-duration:.01ms!important}}
   .g6-modal-card h3{font-family:'Rajdhani',sans-serif;font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase;margin:0 2.2rem 1rem 0}
   .g6-modal-card p{font-size:.86rem;line-height:1.75;color:#ddd;margin:1rem 0 0}
   .g6-x{position:absolute;top:.7rem;right:.8rem;background:none;border:0;color:var(--sub);font-size:1.8rem;line-height:1;cursor:pointer;padding:.2rem .5rem}
@@ -2708,7 +2714,7 @@ document.querySelectorAll('.movie-card.reveal').forEach(el => observer.observe(e
   function openRatings(e, trigger) {
     var m = document.getElementById('g6-modal');
     if (!m) {
-      m = document.createElement('div'); m.id = 'g6-modal'; m.className = 'g6-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'g6-modal-title');
+      m = document.createElement('div'); m.id = 'g6-modal'; m.className = 'g6-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'g6-modal-title'); m.setAttribute('aria-hidden', 'true');
       var card = document.createElement('div'); card.className = 'g6-modal-card';
       var x = document.createElement('button'); x.type = 'button'; x.className = 'g6-x'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '&times;';
       var h3 = document.createElement('h3'); h3.id = 'g6-modal-title'; h3.textContent = 'Ratings summary';
@@ -2718,18 +2724,26 @@ document.querySelectorAll('.movie-card.reveal').forEach(el => observer.observe(e
       var src = document.createElement('p'); src.style.cssText = 'font-size:.62rem;color:#777;letter-spacing:.05em'; src.innerHTML = 'Rating and summary: <a href="' + e.url + '" style="color:inherit" target="_blank" rel="noopener">' + esc(e.source) + '</a>. ESRB ratings are shown as a recreation.';
       [x, h3, badge, p1, p2, src].forEach(function (n) { card.appendChild(n); });
       m.appendChild(card); document.body.appendChild(m);
-      var close = function () { m.classList.remove('open'); document.body.style.overflow = ''; if (m._t) m._t.focus(); };
+      var close = function () {
+        if (!m.classList.contains('open')) return;
+        m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+        if (m._t && m._t.focus) m._t.focus();
+      };
+      m._close = close;
       x.addEventListener('click', close);
       m.addEventListener('click', function (ev) { if (ev.target === m) close(); });
-      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && m.classList.contains('open')) close(); });
-      m._x = x;
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
+      m._x = x; m._card = card;
+      void m.offsetWidth; // commit the hidden state so the first open animates too
     }
-    m._t = trigger; m.classList.add('open'); document.body.style.overflow = 'hidden'; m._x.focus();
+    m._t = trigger; m._card.scrollTop = 0;
+    m.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { m.classList.add('open'); m._x.focus({ preventScroll: true }); });
   }
   var d = new Date(g.releaseDate + 'T12:00:00');
   root.innerHTML =
     '<p class="section-label">// Grand Theft Auto VI</p>' +
-    '<div class="g6-head"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><div><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2>' + esrbBadge(g.esrb) + '</div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p>' + (g.esrb ? '<button type="button" class="g6-btn" id="g6-rs" aria-haspopup="dialog">Ratings summary</button>' : '') + '</div></div>' +
+    '<div class="g6-head"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p></div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
     '<div class="g6-grid">' +
     '<div class="g6-card"><div class="g6-num">$' + g.official.dayOneRetailUSD + 'B</div><div class="g6-lbl">Day-one retail sales (Rockstar est.)</div></div>' +
     '<div class="g6-card"><div class="g6-num">' + g.official.preReleaseUnitsM + 'M</div><div class="g6-lbl">Units sold pre-release</div></div>' +
