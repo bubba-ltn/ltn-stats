@@ -154,6 +154,23 @@ rep('<style>', `<style>
   .g6-cols h3{font-family:'Rajdhani',sans-serif;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem}
   .g6-cols li{font-size:.85rem;line-height:1.7;color:#ddd;margin:0 0 .7rem 1.1rem}
   .g6-head{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+  .g6-titlerow{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+  .esrb{display:inline-flex;align-items:stretch;background:#fff;color:#000;border:3px solid #000;font-family:'Inter',Arial,sans-serif;line-height:1;box-shadow:0 0 0 1px rgba(255,255,255,.3);flex-shrink:0}
+  .esrb-box{display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:62px;border-right:3px solid #000}
+  .esrb-r{font-family:'Rajdhani',Arial,sans-serif;font-weight:900;font-size:46px;line-height:.95;padding-top:4px}
+  .esrb-l{font-weight:800;font-size:8px;letter-spacing:.02em;padding:1px 0 4px;text-align:center}
+  .esrb-b{background:#000;color:#fff;width:100%;text-align:center;font-weight:800;font-size:11px;padding:2px 0;letter-spacing:.06em}
+  .esrb-d{padding:.3rem .6rem;font-weight:800;font-size:8.5px;line-height:1.22;text-transform:uppercase;display:flex;flex-direction:column;justify-content:center;min-width:128px}
+  .esrb-i{display:block;margin-top:.22rem;padding-top:.2rem;border-top:2px solid #000}
+  .g6-btn{margin-top:1rem;background:transparent;border:1px solid var(--cyan);color:var(--cyan);font:700 .72rem 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.7rem 1.1rem;cursor:pointer;transition:background .2s,color .2s}
+  .g6-btn:hover,.g6-btn:focus-visible{background:var(--cyan);color:#0b0b1a;outline:none}
+  .g6-modal{position:fixed;inset:0;z-index:5000;background:rgba(5,5,15,.84);display:none;align-items:center;justify-content:center;padding:1.2rem}
+  .g6-modal.open{display:flex}
+  .g6-modal-card{position:relative;background:var(--card);border:1px solid var(--magenta);max-width:780px;width:100%;max-height:88vh;overflow:auto;padding:1.8rem 1.8rem 1.4rem}
+  .g6-modal-card h3{font-family:'Rajdhani',sans-serif;font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase;margin:0 2.2rem 1rem 0}
+  .g6-modal-card p{font-size:.86rem;line-height:1.75;color:#ddd;margin:1rem 0 0}
+  .g6-x{position:absolute;top:.7rem;right:.8rem;background:none;border:0;color:var(--sub);font-size:1.8rem;line-height:1;cursor:pointer;padding:.2rem .5rem}
+  .g6-x:hover,.g6-x:focus-visible{color:#fff;outline:none}
   .g6-cover{width:150px;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--muted);background:var(--card)}
   .g6-bar{margin:.8rem 0}.g6-bar .m{display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.3rem}
   .g6-bar .t{height:12px;background:rgba(255,255,255,.07)}.g6-bar .f{height:100%;background:var(--grad)}
@@ -209,10 +226,38 @@ rep('</body>', `<script>
     } else out += '<p style="font-size:.85rem;color:#ddd;margin-top:1.1rem">Twitch has no category for this game yet.</p>';
     return out + '<p style="font-size:.6rem;color:#555;margin-top:.8rem">Source: ' + (T.source || 'Twitch') + ' · snapshot ' + new Date(T.asOf).toLocaleString() + ' · viewers per category (Twitch\\\'s public pages do not list channel counts); ranks are among the top categories captured · refreshes with each data update, not a continuous feed. Game categories exclude Just Chatting, IRL, Sports, Slots and other non-game categories. Promo image: Rockstar Games.</p>';
   }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function esrbBadge(e) {
+    if (!e) return '';
+    return '<div class="esrb" role="img" aria-label="ESRB rating ' + esc(e.label) + ': ' + esc(e.descriptors.join(', ')) + (e.interactive ? '. ' + esc(e.interactive) : '') + '">' +
+      '<div class="esrb-box"><div class="esrb-r">' + esc(e.rating) + '</div><div class="esrb-l">' + esc(e.label) + '</div><div class="esrb-b">ESRB</div></div>' +
+      '<div class="esrb-d">' + e.descriptors.map(esc).join('<br>') + (e.interactive ? '<span class="esrb-i">' + esc(e.interactive) + '</span>' : '') + '</div></div>';
+  }
+  function openRatings(e, trigger) {
+    var m = document.getElementById('g6-modal');
+    if (!m) {
+      m = document.createElement('div'); m.id = 'g6-modal'; m.className = 'g6-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'g6-modal-title');
+      var card = document.createElement('div'); card.className = 'g6-modal-card';
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'g6-x'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '&times;';
+      var h3 = document.createElement('h3'); h3.id = 'g6-modal-title'; h3.textContent = 'Ratings summary';
+      var badge = document.createElement('div'); badge.innerHTML = esrbBadge(e);
+      var p1 = document.createElement('p'); p1.textContent = e.intro;
+      var p2 = document.createElement('p'); p2.textContent = e.summary;
+      var src = document.createElement('p'); src.style.cssText = 'font-size:.62rem;color:#777;letter-spacing:.05em'; src.innerHTML = 'Rating and summary: <a href="' + e.url + '" style="color:inherit" target="_blank" rel="noopener">' + esc(e.source) + '</a>. ESRB ratings are shown as a recreation.';
+      [x, h3, badge, p1, p2, src].forEach(function (n) { card.appendChild(n); });
+      m.appendChild(card); document.body.appendChild(m);
+      var close = function () { m.classList.remove('open'); document.body.style.overflow = ''; if (m._t) m._t.focus(); };
+      x.addEventListener('click', close);
+      m.addEventListener('click', function (ev) { if (ev.target === m) close(); });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && m.classList.contains('open')) close(); });
+      m._x = x;
+    }
+    m._t = trigger; m.classList.add('open'); document.body.style.overflow = 'hidden'; m._x.focus();
+  }
   var d = new Date(g.releaseDate + 'T12:00:00');
   root.innerHTML =
     '<p class="section-label">// Grand Theft Auto VI</p>' +
-    '<div class="g6-head"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><div><h2 class="demo-title">The Biggest<br>Launch Ever.</h2><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p></div></div>' +
+    '<div class="g6-head"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><div><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2>' + esrbBadge(g.esrb) + '</div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p>' + (g.esrb ? '<button type="button" class="g6-btn" id="g6-rs" aria-haspopup="dialog">Ratings summary</button>' : '') + '</div></div>' +
     '<div class="g6-grid">' +
     '<div class="g6-card"><div class="g6-num">$' + g.official.dayOneRetailUSD + 'B</div><div class="g6-lbl">Day-one retail sales (Rockstar est.)</div></div>' +
     '<div class="g6-card"><div class="g6-num">' + g.official.preReleaseUnitsM + 'M</div><div class="g6-lbl">Units sold pre-release</div></div>' +
@@ -227,6 +272,7 @@ rep('</body>', `<script>
     '<p style="font-size:.78rem;color:#ddd;line-height:1.7"><strong style="color:var(--cyan)">What is next:</strong> ' + g.next + '</p>' +
     '<p style="font-size:.7rem;color:var(--sub);margin-top:.8rem">' + cirTxt + '</p>' +
     '<p style="margin-top:1rem;font-size:.6rem;color:#555;line-height:1.8;letter-spacing:.05em">Sources (as of ' + g.asOf + '): ' + g.sources.map(function (s) { return '<a href="' + s.u + '" style="color:inherit">' + s.t + '</a>'; }).join(' · ') + '</p>';
+  var rsb = document.getElementById('g6-rs'); if (rsb && g.esrb) rsb.addEventListener('click', function () { openRatings(g.esrb, rsb); });
   var gi = (window.LIVE.images || {})['Grand Theft Auto VI']; if (gi) document.getElementById('g6-cover').src = gi;
 })();
 </script>
