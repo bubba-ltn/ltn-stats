@@ -104,6 +104,18 @@ try { // Circana "Top 10 Video Games" - monthly + year-to-date (rolling page, al
   } else data.errors.push('circana: could not parse tables (' + tables.length + ' found)');
 } catch (e) { data.errors.push('circana: ' + e.message); }
 
+try { // Manual Circana month (from press coverage) wins only while it is newer than what Circana's page shows
+  const fm = JSON.parse(await fs.readFile(new URL('./facts.json', import.meta.url), 'utf8')).circanaManual;
+  if (fm) {
+    const mo = s => new Date(String(s) + ' 1').getTime();
+    const cur = data.circana && data.circana.month && data.circana.month.label;
+    if (!cur || mo(fm.month.label) > mo(cur)) {
+      data.circana = { ...fm, manual: true };
+      data.circanaHistory = { ...(data.circanaHistory || old.circanaHistory || {}), [fm.spending.period]: { totalM: fm.spending.totalM, contentM: fm.spending.contentM, hardwareM: fm.spending.hardwareM, accessoriesM: fm.spending.accessoriesM } };
+    }
+  }
+} catch (e) { data.errors.push('circana manual: ' + e.message); }
+
 try { // GTA VI: hand-curated facts (gta.json) + whether Circana's charts include it yet
   const g = JSON.parse(await fs.readFile(new URL('./gta.json', import.meta.url), 'utf8'));
   const find = l => l && l.rows.find(r => /grand theft auto vi|gta vi/i.test(r.title));
@@ -118,7 +130,7 @@ try {
   const wget = async u => { for (let i = 0; i < 4; i++) { const r = await fetch(u, { headers: { 'user-agent': 'LoveThyNerdStats/1.0 (stats page updater)', 'api-user-agent': 'LoveThyNerdStats/1.0' } }); if (r.status === 429) { await wait(1500 * (i + 1)); continue; } if (!r.ok) return null; return r.json(); } return null; };
   const thumb = async t => { const j = await wget('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_'))); return j && j.type === 'standard' && j.thumbnail && !/disambiguation/i.test(j.description || '') ? 'https://en.wikipedia.org/wiki/Special:FilePath/' + j.thumbnail.source.replace(/\?.*$/, '').split('/').pop() + '?width=330' : null; };
   const resolve = async (title, kind) => {
-    const cands = kind === 'film' ? [title + ' (film)', title] : [title + ' (video game)', title];
+    const plain = title.replace(/:/g, ''); const cands = kind === 'film' ? [title + ' (film)', title, plain] : [title + ' (video game)', title, plain, plain + ' (video game)'];
     for (const c of cands) { const u = await thumb(c); await wait(150); if (u) return u; }
     const q = await wget('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=1&srsearch=' + encodeURIComponent(title + (kind === 'film' ? ' film' : ' video game')));
     const hit = q && q.query && q.query.search && q.query.search[0]; if (hit) { const u = await thumb(hit.title); await wait(150); return u; }

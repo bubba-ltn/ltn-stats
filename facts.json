@@ -171,5 +171,159 @@
       "note": "Total, content and hardware as published by Circana (via Game Developer Reports, Oct 12 2026). Accessories is derived (total - content - hardware) because the report gives no dollar figure.",
       "url": "https://gamedevreports.substack.com/p/circana-the-us-video-game-market-eb5"
     }
+  },
+  "circanaManual": {
+    "source": "Circana (Mat Piscatella) — Top 10 Video Games",
+    "url": "https://www.circana.com/post/top-10-video-games",
+    "posted": "Nov 19, 2026",
+    "headline": "Call of Duty: Modern Warfare 4 led October 2026",
+    "note": "October figures compiled from press coverage of Circana's report (Nov 19, 2026); replaced automatically once Circana's own page publishes the month. Publishers for a few titles are taken from coverage.",
+    "sources": [
+      "https://twistedvoxel.com/october-2026-us-video-game-sales/",
+      "https://www.nintendolife.com/news/2026/11/call-of-duty-modern-warfare-4-tops-best-selling-games-in-october-us",
+      "https://www.vgchartz.com/article/469692/us-monthly-october-2026/",
+      "https://otakukart.com/star-wars-galactic-racer-becomes-october-2026s-third-best-selling-game-in-the-us-behind-call-of-duty-and-gears-of-war/"
+    ],
+    "month": {
+      "label": "October 2026",
+      "rows": [
+        {
+          "rank": 1,
+          "last": "NEW",
+          "title": "Call of Duty: Modern Warfare 4",
+          "publisher": "Microsoft (Corp)"
+        },
+        {
+          "rank": 2,
+          "last": "NEW",
+          "title": "Gears of War: E-Day",
+          "publisher": "Microsoft (Corp)"
+        },
+        {
+          "rank": 3,
+          "last": "NEW",
+          "title": "Star Wars: Galactic Racer",
+          "publisher": "Fuse Games"
+        },
+        {
+          "rank": 4,
+          "last": "3",
+          "title": "EA Sports FC 27",
+          "publisher": "Electronic Arts"
+        },
+        {
+          "rank": 5,
+          "last": "2",
+          "title": "NBA 2K27",
+          "publisher": "Take-Two Interactive"
+        },
+        {
+          "rank": 6,
+          "last": "NEW",
+          "title": "Final Fantasy Resonance",
+          "publisher": "Square Enix"
+        },
+        {
+          "rank": 7,
+          "last": "10",
+          "title": "Madden NFL 27",
+          "publisher": "Electronic Arts"
+        },
+        {
+          "rank": 8,
+          "last": "11",
+          "title": "Control: Resonant",
+          "publisher": "Remedy Entertainment"
+        },
+        {
+          "rank": 9,
+          "last": "NEW",
+          "title": "Kingdom Hearts Collection I-III",
+          "publisher": "Square Enix"
+        },
+        {
+          "rank": 10,
+          "last": "NEW",
+          "title": "Nintendo Switch Sports Resort",
+          "publisher": "Nintendo"
+        }
+      ]
+    },
+    "ytd": {
+      "year": 2026,
+      "rows": [
+        {
+          "rank": 1,
+          "last": "1",
+          "title": "NBA 2K27",
+          "publisher": "Take-Two Interactive"
+        },
+        {
+          "rank": 2,
+          "last": "2",
+          "title": "Resident Evil: Requiem",
+          "publisher": "Capcom USA"
+        },
+        {
+          "rank": 3,
+          "last": "3",
+          "title": "007 First Light",
+          "publisher": "IO Interactive"
+        },
+        {
+          "rank": 4,
+          "last": "4",
+          "title": "MLB: The Show 26",
+          "publisher": "Multiple Video Game Publishers"
+        },
+        {
+          "rank": 5,
+          "last": "5",
+          "title": "Crimson Desert",
+          "publisher": "Pearl Abyss"
+        },
+        {
+          "rank": 6,
+          "last": "6",
+          "title": "Call of Duty: Black Ops II",
+          "publisher": "Microsoft (Corp)"
+        },
+        {
+          "rank": 7,
+          "last": "7",
+          "title": "Forza Horizon 6",
+          "publisher": "Microsoft (Corp)"
+        },
+        {
+          "rank": 8,
+          "last": "8",
+          "title": "Tomodachi Life: Living the Dream",
+          "publisher": "Nintendo"
+        },
+        {
+          "rank": 9,
+          "last": "12",
+          "title": "Madden NFL 27",
+          "publisher": "Electronic Arts"
+        },
+        {
+          "rank": 10,
+          "last": "9",
+          "title": "LEGO Batman: Legacy of the Dark Knight",
+          "publisher": "Warner Bros. Games"
+        }
+      ]
+    },
+    "spending": {
+      "period": "October 2026",
+      "totalM": 4245,
+      "totalYoY": -12,
+      "contentM": 3705,
+      "contentYoY": -14,
+      "hardwareM": 357,
+      "hardwareYoY": 2,
+      "accessoriesM": 183,
+      "accessoriesYoY": 3
+    }
   }
 }

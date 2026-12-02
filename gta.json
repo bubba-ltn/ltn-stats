@@ -44,7 +44,9 @@
     "Rockstar estimates $3.79B in worldwide retail sales through the end of launch day — nearly 5x GTA V's ~$800M first day.",
     "Take-Two calls it a record for entertainment across any medium and the biggest entertainment launch in history.",
     "Metacritic: 99, tying the highest-rated game of all time; nominated for Game of the Year at The Game Awards.",
-    "GTA series now at nearly 480 million units sold."
+    "GTA series now at nearly 480 million units sold.",
+    "Circana: after one week, GTA VI is 2026's best-selling physical game in the U.S. and the biggest U.S. physical launch in units and dollars since 2023's Zelda: Tears of the Kingdom.",
+    "Circana Player Engagement Tracker: 61% of active U.S. PS5 players and 56% of active Xbox players (worldwide) played GTA VI on launch day, averaging 8h33m on PS5 and 8h14m on Xbox. Fortnite was a distant second at 10%."
   ],
   "next": "No official post-launch unit count yet; the next official update is expected with Take-Two's fiscal Q3 results (February 2027). A PC version and the online mode are widely expected in 2027 but unannounced.",
   "sources": [
@@ -63,6 +65,14 @@
     {
       "t": "The Escapist — day-one estimate in context",
       "u": "https://www.escapistmagazine.com/take-two-estimates-gta-vi-hit-3-79-billion-in-day-one-retail-sales/"
+    },
+    {
+      "t": "VGChartz — Circana: biggest U.S. physical launch since Tears of the Kingdom",
+      "u": "https://www.vgchartz.com/article/469800/grand-theft-auto-vi-had-biggest-physical-launch-in-the-us-since-2023s-zelda-tears-of-the-kingdom/"
+    },
+    {
+      "t": "Notebookcheck — Circana launch-day engagement",
+      "u": "https://www.notebookcheck.net/GTA-6-drew-a-mammoth-61-of-active-U-S-PS5-players-on-launch-day-averaging-more-than-eight-hours-per-player.1456846.0.html"
     }
   ],
   "esrb": {

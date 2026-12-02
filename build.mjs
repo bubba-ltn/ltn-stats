@@ -98,7 +98,7 @@ rep('    gameGrid.appendChild(card);\n  });', `    if (g.live) { const im = card
       const y = C.ytd.year, ml = C.month.label;
       topGames.length = 0; toCards(C.ytd.rows, 'YTD ' + y).forEach(g => topGames.push(g));
       setText('.section-label', /Top 10 Best-Selling Games/i, '// Top 10 Best-Selling Games of ' + y + ' · Year to Date');
-      document.getElementById('game-source').innerHTML = 'Source: <a href="' + C.url + '" style="color:inherit">Circana — Top 10 Video Games</a> · Retail + digital, U.S. · year-to-date through ' + ml + ' (posted ' + C.posted + ')';
+      document.getElementById('game-source').innerHTML = 'Source: <a href="' + C.url + '" style="color:inherit">Circana — Top 10 Video Games</a> · Retail + digital, U.S. · year-to-date through ' + ml + ' (posted ' + C.posted + ')' + (C.manual ? ' · ' + C.note : '');
       document.getElementById('monthly-label').textContent = '// Top 10 Best-Selling Games · ' + ml;
       document.getElementById('monthly-source').innerHTML = 'Source: <a href="' + C.url + '" style="color:inherit">Circana — Top 10 Video Games</a> · Retail + digital, U.S. · month ending ' + ml;
       if (C.spending) {
