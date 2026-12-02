@@ -9,7 +9,7 @@ window.LIVE = ${fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8')
 try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Date.now()/600000), false); x.send(); if (x.status === 200) window.LIVE = JSON.parse(x.responseText); } catch (e) {}
 </script>
 <style>`);
-rep('<title>NERD CULTURE STATS // 2024</title>', '<title>NERD CULTURE STATS // LIVE</title>');
+rep('<title>NERD CULTURE STATS // 2024</title>', '<title>Current Video Game Stats</title>');
 
 // 2. Box office from live data
 rep("const grid = document.getElementById('movie-grid');", `const clean = t => t.replace(/Star Wars: Episode VII - /, 'Star Wars: ');
@@ -67,11 +67,11 @@ rep('</body>', `<script>
     var ch = document.querySelector('.counter[data-target="' + P.millions + '"]'); if (ch) ch.closest('.stat-card').querySelector('.desc').textContent = 'Americans who play video games at least one hour per week in the U.S. (ESA ' + P.edition + ').';
   }
   if (yr) {
-    var logo = document.querySelector('.nav-logo'); if (logo) logo.lastChild.textContent = ' NERD CULTURE STATS // ' + yr + ' ';
-    var fl2 = document.querySelector('.footer-logo'); if (fl2) fl2.textContent = 'Nerd Culture Stats // ' + yr;
+    var logo = document.querySelector('.nav-logo'); if (logo) logo.lastChild.textContent = ' Current Video Game Stats ';
+    var fl2 = document.querySelector('.footer-logo'); if (fl2) fl2.textContent = 'Current Video Game Stats';
     var fnote = document.querySelector('.footer-note'); if (fnote) fnote.innerHTML = "Demographic and sentiment data: ESA's Essential Facts About the U.S. Video Game Industry (" + yr + "). Box office: Box Office Mojo (live). Platform, industry, game-sales and economic figures are from the dated reports cited in each section. theesa.com";
     var ts = document.querySelector('.hero-tag'); if (ts) ts.textContent = 'Stats to back up the stories · data through ' + yr;
-    document.title = 'NERD CULTURE STATS // ' + yr;
+    document.title = 'Current Video Game Stats';
   }
   var tag = document.createElement('p');
   tag.style.cssText = 'text-align:center;font-size:.65rem;color:#888;padding:1rem;letter-spacing:.05em';
@@ -523,6 +523,8 @@ h = h.replace(/(loading="lazy">)(\s*<\/div>\s*<div class="game-card-info">)/, '$
 
 // 9. build stamp
 const BUILD = new Date().toISOString();
+h = h.split('NERD CULTURE STATS // 2024').join('Current Video Game Stats').split('Nerd Culture Stats // 2024').join('Current Video Game Stats');
+h = h.replace('</head>', () => '<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=' + BUILD.replace(/\D/g, '') + '"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=' + BUILD.replace(/\D/g, '') + '"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta property="og:title" content="Current Video Game Stats"></head>');
 h = h.replace('</head>', () => '<meta name="build" content="' + BUILD + '"><script>window.BUILD_V="' + BUILD.replace(/\D/g, '') + '";console.info("stats build ' + BUILD + '");</script></head>');
 fs.writeFileSync(new URL('./index.html', import.meta.url), h);
 console.log('built', h.length);
