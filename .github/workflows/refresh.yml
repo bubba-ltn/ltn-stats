@@ -1,0 +1,69 @@
+name: Refresh data and deploy
+
+on:
+  schedule:
+    # 05:00 and 04:00 UTC; the guard step below only continues when it is 12 AM in New York
+    - cron: "0 4 * * *"
+    - cron: "0 5 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - name: Only run at midnight Eastern (for scheduled runs)
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=America/New_York date +%H)" != "00" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.run == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.run == 'true'
+        with:
+          node-version: 22
+      - name: Install headless browser for the Twitch scrape (optional)
+        if: steps.guard.outputs.run == 'true'
+        continue-on-error: true
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Refresh data and rebuild page
+        if: steps.guard.outputs.run == 'true'
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: |
+          node update.mjs
+          node build.mjs
+          mkdir -p public && cp index.html data.json public/
+      - name: Commit refreshed data
+        if: steps.guard.outputs.run == 'true' && github.event_name != 'push'
+        run: |
+          git config user.name "stats-bot"
+          git config user.email "stats-bot@users.noreply.github.com"
+          git add data.json index.html
+          git diff --cached --quiet || git commit -m "Refresh data $(date -u +%F)"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.guard.outputs.run == 'true'
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        if: steps.guard.outputs.run == 'true'
