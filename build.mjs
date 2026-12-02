@@ -467,10 +467,10 @@ window.esrbCorner = function (title) {
 window.g6Flame = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><defs><linearGradient id="g6f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset="1" stop-color="#ffb300"/></linearGradient></defs><path fill="url(#g6f)" d="M13.5 2c.6 3.4-1 5.3-2.6 7.2C9.3 11 8 12.6 8 15c0 3.3 2.2 6 5 6s5-2.4 5-5.6c0-2.1-.9-3.7-2-5.1-.3 1.3-.9 2.2-1.8 2.7.4-3.7-.4-7.9-1.7-11z"/></svg>';
 ` + '</script></head>');
 rep('<style>', `<style>
-  .esrb-corner{position:absolute;top:.5rem;right:.5rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
-  .esrb-corner svg,.esrb-corner img{height:34px;width:auto;display:block}
-  .tw-feature>.esrb-corner{top:.8rem;right:.8rem}
-  .tw-feature>.esrb-corner svg,.tw-feature>.esrb-corner img{height:42px}
+  .esrb-corner{position:absolute;top:.4rem;right:.4rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
+  .esrb-corner svg,.esrb-corner img,.game-cover .esrb-corner img{height:30px!important;width:auto!important;max-width:none;object-fit:contain!important;display:block}
+  .tw-feature>.esrb-corner{top:.6rem;right:.6rem}
+  .tw-feature>.esrb-corner svg,.tw-feature>.esrb-corner img{height:38px!important}
   .g6-coverwrap{position:relative;flex-shrink:0;line-height:0}
   .g6-flame,.g6-esrb-corner{display:none}
   .g6-btn-m{display:none}
