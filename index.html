@@ -728,13 +728,10 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
   .g6-cols li{font-size:.85rem;line-height:1.7;color:#ddd;margin:0 0 .7rem 1.1rem}
   .g6-head{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
   .g6-titlerow{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
-  .esrb{display:inline-flex;align-items:stretch;background:#fff;color:#000;border:3px solid #000;font-family:'Inter',Arial,sans-serif;line-height:1;box-shadow:0 0 0 1px rgba(255,255,255,.3);flex-shrink:0}
-  .esrb-box{display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:62px;border-right:3px solid #000}
-  .esrb-r{font-family:'Rajdhani',Arial,sans-serif;font-weight:900;font-size:46px;line-height:.95;padding-top:4px}
-  .esrb-l{font-weight:800;font-size:8px;letter-spacing:.02em;padding:1px 0 4px;text-align:center}
-  .esrb-b{background:#000;color:#fff;width:100%;text-align:center;font-weight:800;font-size:11px;padding:2px 0;letter-spacing:.06em}
-  .esrb-d{padding:.3rem .6rem;font-weight:800;font-size:8.5px;line-height:1.22;text-transform:uppercase;display:flex;flex-direction:column;justify-content:center;min-width:128px}
-  .esrb-i{display:block;margin-top:.22rem;padding-top:.2rem;border-top:2px solid #000}
+  .esrb{display:inline-flex;align-items:stretch;gap:6px;flex-shrink:0;line-height:1;font-family:'Inter',Arial,sans-serif}
+  .esrb-icon{display:block;height:107px;width:auto;flex-shrink:0}
+  .esrb-d{background:#fff;color:#000;border:3px solid #000;box-shadow:0 0 0 1px rgba(255,255,255,.3);padding:.3rem .65rem;font-weight:800;font-size:8.5px;line-height:1.24;text-transform:uppercase;display:flex;flex-direction:column;justify-content:center;min-width:132px}
+  .esrb-i{display:block;margin-top:.24rem;padding-top:.22rem;border-top:2px solid #000}
   .g6-btn{margin-top:1rem;background:transparent;border:1px solid var(--cyan);color:var(--cyan);font:700 .72rem 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.7rem 1.1rem;cursor:pointer;transition:background .2s,color .2s}
   .g6-btn:hover,.g6-btn:focus-visible{background:var(--cyan);color:#0b0b1a;outline:none}
   .g6-modal{position:fixed;inset:0;z-index:5000;background:rgba(5,5,15,.84);display:none;align-items:center;justify-content:center;padding:1.2rem}
@@ -2689,10 +2686,23 @@ document.querySelectorAll('.movie-card.reveal').forEach(el => observer.observe(e
     return out + '<p style="font-size:.6rem;color:#555;margin-top:.8rem">Source: ' + (T.source || 'Twitch') + ' · snapshot ' + new Date(T.asOf).toLocaleString() + ' · viewers per category (Twitch\'s public pages do not list channel counts); ranks are among the top categories captured · refreshes with each data update, not a continuous feed. Game categories exclude Just Chatting, IRL, Sports, Slots and other non-game categories. Promo image: Rockstar Games.</p>';
   }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function esrbIcon(e) {
+    // Vector recreation of the ESRB rating icon: black frame, "MATURE 17+" band, slanted rating letter, "ESRB" bar.
+    var glyph = e.rating === 'M'
+      ? '<path d="M0 44V4H12.5L20 22L27.5 4H40V44H28V21L22.5 34H17.5L12 21V44Z" fill="#000"/>'
+      : '<text x="20" y="40" text-anchor="middle" font-family="Rajdhani,Arial Black,sans-serif" font-weight="900" font-size="52" fill="#000">' + esc(e.rating) + '</text>';
+    return '<svg class="esrb-icon" viewBox="0 0 60 90" role="img" aria-label="ESRB rating ' + esc(e.rating) + ', ' + esc(e.label) + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="60" height="90" fill="#000"/>' +
+      '<rect x="3.4" y="3.4" width="53.2" height="15.4" fill="#fff"/>' +
+      '<text x="30" y="14.9" text-anchor="middle" font-family="Rajdhani,Arial Narrow,Arial,sans-serif" font-weight="700" font-size="13.5" fill="#000" textLength="48.5" lengthAdjust="spacingAndGlyphs">' + esc(e.label) + '</text>' +
+      '<rect x="3.4" y="21.6" width="53.2" height="56.6" fill="#fff"/>' +
+      '<g transform="rotate(-12 30 50)"><g transform="translate(8 25.8) scale(1.1)">' + glyph + '</g></g>' +
+      '<text x="30" y="86.4" text-anchor="middle" font-family="Inter,Arial Black,Arial,sans-serif" font-weight="900" font-size="9" fill="#fff" textLength="47" lengthAdjust="spacingAndGlyphs">ESRB</text>' +
+      '</svg>';
+  }
   function esrbBadge(e) {
     if (!e) return '';
-    return '<div class="esrb" role="img" aria-label="ESRB rating ' + esc(e.label) + ': ' + esc(e.descriptors.join(', ')) + (e.interactive ? '. ' + esc(e.interactive) : '') + '">' +
-      '<div class="esrb-box"><div class="esrb-r">' + esc(e.rating) + '</div><div class="esrb-l">' + esc(e.label) + '</div><div class="esrb-b">ESRB</div></div>' +
+    return '<div class="esrb" role="group" aria-label="ESRB rating ' + esc(e.label) + ': ' + esc(e.descriptors.join(', ')) + (e.interactive ? '. ' + esc(e.interactive) : '') + '">' + esrbIcon(e) +
       '<div class="esrb-d">' + e.descriptors.map(esc).join('<br>') + (e.interactive ? '<span class="esrb-i">' + esc(e.interactive) + '</span>' : '') + '</div></div>';
   }
   function openRatings(e, trigger) {
