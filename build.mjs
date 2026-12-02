@@ -186,7 +186,7 @@ rep('<style>', `<style>
   .powered{display:flex;justify-content:center;align-items:center;gap:.8rem;padding:2.5rem 1rem 1.5rem;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.25em;font-size:.95rem;color:#fff;text-transform:uppercase;border-top:1px solid var(--muted)}
 `);
 rep('</footer>', `</footer>
-<div class="powered"><span>Powered by</span>${logoSvg.replace('height:24px', 'height:34px')}<span>Love Thy Nerd</span></div>`);
+<a class="powered" href="https://www.lovethynerd.com" target="_blank" rel="noopener" aria-label="Powered by Love Thy Nerd (lovethynerd.com)"><span>Powered by</span>${logoSvg.replace('height:24px', 'height:34px')}<span>Love Thy Nerd</span></a>`);
 rep('</body>', `<script>
 (function () {
   var g = (window.LIVE || {}).gta, root = document.getElementById('gta6-root');
@@ -482,6 +482,18 @@ rep('<style>', `<style>
   .esrb-corner{position:absolute;top:auto;bottom:.5rem;right:.5rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
   .esrb-corner svg,.esrb-corner img,.game-cover .esrb-corner img{height:42px!important;width:auto!important;max-width:none;object-fit:contain!important;display:block}
   .tw-feature>.esrb-corner{top:.5rem;bottom:auto;right:.5rem}
+  /* nav: the longer site name plus ten links needs the menu button below 1260px */
+  .nav-logo{white-space:nowrap;flex-shrink:0}
+  @media(max-width:1260px){.nav-links-desktop{display:none!important}.nav-hamburger{display:flex!important}}
+  /* single centered footer: source notes, then the "Powered by" link */
+  footer{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center;padding-bottom:2rem!important}
+  footer .footer-right{align-items:center!important;text-align:center;max-width:880px}
+  footer .footer-note{text-align:center!important;max-width:78ch}
+  a.powered{text-decoration:none;color:#fff;transition:opacity .2s}
+  a.powered span:last-child{transition:color .2s}
+  a.powered:hover span:last-child,a.powered:focus-visible span:last-child{color:var(--cyan)}
+  a.powered:hover{opacity:.95}
+  a.powered:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
   /* combined-industries equation: equal boxes in a grid, "+" between them, a separator, then the total */
   .combined-equation{display:flex!important;flex-direction:column;align-items:stretch!important;flex:1 1 auto;min-height:0}
   .eq-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;gap:1.7rem 1.4rem}
@@ -520,6 +532,10 @@ rep('<style>', `<style>
   }`);
 
 h = h.replace(/(loading="lazy">)(\s*<\/div>\s*<div class="game-card-info">)/, '$1${window.esrbCorner(g.title)}$2');
+
+// 10. footer: drop the left-hand logo block; its notes move into the single centered footer
+h = h.replace(/(<footer>\s*)<div style="display:flex;align-items:center;gap:1\.25rem;">[\s\S]*?<\/div>\s*<\/div>\s*(?=<div class="footer-right">)/, '$1');
+if (/class="footer-logo"/.test(h.slice(h.indexOf('<footer>'), h.indexOf('</footer>')))) throw new Error('footer logo block still present');
 
 // 9. build stamp
 const BUILD = new Date().toISOString();
