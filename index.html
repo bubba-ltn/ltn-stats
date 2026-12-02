@@ -987,20 +987,21 @@ window.LIVE = {
 try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Date.now()/600000), false); x.send(); if (x.status === 200) window.LIVE = JSON.parse(x.responseText); } catch (e) {}
 </script>
 <style>
-  .esrb-corner{position:absolute;top:.4rem;right:.4rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
+  .esrb-corner{position:absolute;top:auto;bottom:.5rem;right:.5rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
   .esrb-corner svg,.esrb-corner img,.game-cover .esrb-corner img{height:42px!important;width:auto!important;max-width:none;object-fit:contain!important;display:block}
-  .tw-feature>.esrb-corner{top:.5rem;right:.5rem}
+  .tw-feature>.esrb-corner{top:.5rem;bottom:auto;right:.5rem}
   .tw-feature>.esrb-corner svg,.tw-feature>.esrb-corner img{height:42px!important}
   .g6-coverwrap{position:relative;flex-shrink:0;line-height:0}
   .g6-flame,.g6-esrb-corner{display:none}
   .g6-btn-m{display:none}
   @media(max-width:700px){
     .g6-head{display:block!important;max-width:420px;margin:0 auto;border:1px solid var(--muted);background:var(--card);padding:0}
-    .g6-coverwrap{display:block}
-    .g6-head .g6-cover{display:block;width:100%!important;height:auto!important;aspect-ratio:3/4;object-fit:cover;border:0!important}
+    .g6-coverwrap{display:block;overflow:hidden}
+    .g6-coverwrap::after{content:'';position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(transparent,var(--card));pointer-events:none;z-index:1}
+    .g6-head .g6-cover{display:block;width:100%!important;height:auto!important;aspect-ratio:3/4;object-fit:cover;border:0!important;filter:saturate(.7) brightness(.82);transform:scale(1.09)}
     .g6-flame{display:flex;position:absolute;top:.5rem;left:.5rem;z-index:3;width:34px;height:34px;align-items:center;justify-content:center;background:rgba(10,10,25,.74);border-radius:8px;line-height:0}
     .g6-esrb-corner{display:block}
-    .g6-hmain{padding:1.2rem 1.3rem 1.5rem}
+    .g6-hmain{padding:.3rem 1.3rem 1.5rem}
     .g6-hmain .demo-title{font-size:2rem}
     .g6-esrb-col{display:none!important}
     .g6-btn-m{display:inline-block;margin-top:1.1rem}

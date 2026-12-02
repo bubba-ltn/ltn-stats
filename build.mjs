@@ -467,20 +467,21 @@ window.esrbCorner = function (title) {
 window.g6Flame = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><defs><linearGradient id="g6f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset="1" stop-color="#ffb300"/></linearGradient></defs><path fill="url(#g6f)" d="M13.5 2c.6 3.4-1 5.3-2.6 7.2C9.3 11 8 12.6 8 15c0 3.3 2.2 6 5 6s5-2.4 5-5.6c0-2.1-.9-3.7-2-5.1-.3 1.3-.9 2.2-1.8 2.7.4-3.7-.4-7.9-1.7-11z"/></svg>';
 ` + '</script></head>');
 rep('<style>', `<style>
-  .esrb-corner{position:absolute;top:.4rem;right:.4rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
+  .esrb-corner{position:absolute;top:auto;bottom:.5rem;right:.5rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
   .esrb-corner svg,.esrb-corner img,.game-cover .esrb-corner img{height:42px!important;width:auto!important;max-width:none;object-fit:contain!important;display:block}
-  .tw-feature>.esrb-corner{top:.5rem;right:.5rem}
+  .tw-feature>.esrb-corner{top:.5rem;bottom:auto;right:.5rem}
   .tw-feature>.esrb-corner svg,.tw-feature>.esrb-corner img{height:42px!important}
   .g6-coverwrap{position:relative;flex-shrink:0;line-height:0}
   .g6-flame,.g6-esrb-corner{display:none}
   .g6-btn-m{display:none}
   @media(max-width:700px){
     .g6-head{display:block!important;max-width:420px;margin:0 auto;border:1px solid var(--muted);background:var(--card);padding:0}
-    .g6-coverwrap{display:block}
-    .g6-head .g6-cover{display:block;width:100%!important;height:auto!important;aspect-ratio:3/4;object-fit:cover;border:0!important}
+    .g6-coverwrap{display:block;overflow:hidden}
+    .g6-coverwrap::after{content:'';position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(transparent,var(--card));pointer-events:none;z-index:1}
+    .g6-head .g6-cover{display:block;width:100%!important;height:auto!important;aspect-ratio:3/4;object-fit:cover;border:0!important;filter:saturate(.7) brightness(.82);transform:scale(1.09)}
     .g6-flame{display:flex;position:absolute;top:.5rem;left:.5rem;z-index:3;width:34px;height:34px;align-items:center;justify-content:center;background:rgba(10,10,25,.74);border-radius:8px;line-height:0}
     .g6-esrb-corner{display:block}
-    .g6-hmain{padding:1.2rem 1.3rem 1.5rem}
+    .g6-hmain{padding:.3rem 1.3rem 1.5rem}
     .g6-hmain .demo-title{font-size:2rem}
     .g6-esrb-col{display:none!important}
     .g6-btn-m{display:inline-block;margin-top:1.1rem}
