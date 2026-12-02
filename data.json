@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T21:55:22.238Z",
+  "updated": "2026-12-02T22:14:48.569Z",
   "errors": [
     "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs",
     "esrb lookup: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\lookup-esrb.mjs"
@@ -466,18 +466,8 @@
     "The Elder Scrolls IV: Oblivion Remastered": "https://en.wikipedia.org/wiki/Special:FilePath/The_Elder_Scrolls_IV_Oblivion_Remastered_cover_art.webp?width=330",
     "Call of Duty: Black Ops 6": "https://en.wikipedia.org/wiki/Special:FilePath/Call_of_Duty_Black_Ops_6_Key_Art.png?width=330",
     "Grand Theft Auto VI": "https://en.wikipedia.org/wiki/Special:FilePath/Grand_Theft_Auto_VI.png?width=330",
-    "Avengers: Endgame": "https://en.wikipedia.org/wiki/Special:FilePath/Avengers_Endgame_poster.jpg?width=330",
-    "Avatar": "https://en.wikipedia.org/wiki/Special:FilePath/330px-Vishnu_Avatars.jpg?width=330",
-    "Spider-Man: Brand New Day": "https://en.wikipedia.org/wiki/Special:FilePath/Spider-Man_Brand_New_Day_poster.jpg?width=330",
-    "Ne Zha 2": "https://en.wikipedia.org/wiki/Special:FilePath/Ne_Zha_2_poster.jpg?width=330",
-    "Titanic": "https://en.wikipedia.org/wiki/Special:FilePath/330px-RMS_Titanic_3_%28cropped_to_ship%29.jpg?width=330",
-    "Star Wars: The Force Awakens": "https://en.wikipedia.org/wiki/Special:FilePath/Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg?width=330",
-    "Avengers: Infinity War": "https://en.wikipedia.org/wiki/Special:FilePath/Avengers_Infinity_War_poster.jpg?width=330",
-    "Spider-Man: No Way Home": "https://en.wikipedia.org/wiki/Special:FilePath/Spider-Man_No_Way_Home_poster.jpg?width=330",
-    "Zootopia 2": "https://en.wikipedia.org/wiki/Special:FilePath/Zootopia_2_%282025_film%29.jpg?width=330",
     "Pokemon: Pokopia": "https://en.wikipedia.org/wiki/Special:FilePath/Pok%C3%A9mon_Pokopia_box_art.png?width=330",
     "Madden NFL 26": "https://en.wikipedia.org/wiki/Special:FilePath/Madden_NFL_26_cover.jpg?width=330",
-    "Avatar: The Way of Water": "https://en.wikipedia.org/wiki/Special:FilePath/Avatar_The_Way_of_Water_poster.jpg?width=330",
     "Ace Combat 8: Wings of Theve": "https://en.wikipedia.org/wiki/Special:FilePath/Ace_Combat_8_cover_art.jpg?width=330",
     "Call of Duty: Modern Warfare 4": "https://en.wikipedia.org/wiki/Special:FilePath/Call_of_Duty_Modern_Warfare_4_cover_art.png?width=330",
     "Gears of War: E-Day": "https://en.wikipedia.org/wiki/Special:FilePath/Gears_of_War_E-Day_cover_art.png?width=330",
@@ -485,7 +475,18 @@
     "Final Fantasy Resonance": "https://en.wikipedia.org/wiki/Special:FilePath/Final_Fantasy_Resonance_cover_art.jpg?width=330",
     "Kingdom Hearts Collection I-III": "https://en.wikipedia.org/wiki/Special:FilePath/Kingdom_Hearts.jpg?width=330",
     "Nintendo Switch Sports Resort": "https://en.wikipedia.org/wiki/Special:FilePath/Nintendo_Switch_Sports_Resort_cover_art.png?width=330",
-    "Control: Resonant": "https://en.wikipedia.org/wiki/Special:FilePath/Control_Resonant_cover_art.png?width=330"
+    "Control: Resonant": "https://en.wikipedia.org/wiki/Special:FilePath/Control_Resonant_cover_art.png?width=330",
+    "_filmv": 2,
+    "Avengers: Endgame": "https://en.wikipedia.org/wiki/Special:FilePath/Avengers_Endgame_poster.jpg?width=330",
+    "Avatar": "https://en.wikipedia.org/wiki/Special:FilePath/Avatar_%282009_film%29_poster.jpg?width=330",
+    "Spider-Man: Brand New Day": "https://en.wikipedia.org/wiki/Special:FilePath/Spider-Man_Brand_New_Day_poster.jpg?width=330",
+    "Avatar: The Way of Water": "https://en.wikipedia.org/wiki/Special:FilePath/Avatar_The_Way_of_Water_poster.jpg?width=330",
+    "Ne Zha 2": "https://en.wikipedia.org/wiki/Special:FilePath/Ne_Zha_2_poster.jpg?width=330",
+    "Titanic": "https://en.wikipedia.org/wiki/Special:FilePath/Titanic_%281997_film%29_poster.png?width=330",
+    "Star Wars: The Force Awakens": "https://en.wikipedia.org/wiki/Special:FilePath/Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg?width=330",
+    "Avengers: Infinity War": "https://en.wikipedia.org/wiki/Special:FilePath/Avengers_Infinity_War_poster.jpg?width=330",
+    "Spider-Man: No Way Home": "https://en.wikipedia.org/wiki/Special:FilePath/Spider-Man_No_Way_Home_poster.jpg?width=330",
+    "Zootopia 2": "https://en.wikipedia.org/wiki/Special:FilePath/Zootopia_2_%282025_film%29.jpg?width=330"
   },
   "twitch": {
     "configured": true,

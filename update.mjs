@@ -129,8 +129,8 @@ try {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const wget = async u => { for (let i = 0; i < 4; i++) { const r = await fetch(u, { headers: { 'user-agent': 'LoveThyNerdStats/1.0 (stats page updater)', 'api-user-agent': 'LoveThyNerdStats/1.0' } }); if (r.status === 429) { await wait(1500 * (i + 1)); continue; } if (!r.ok) return null; return r.json(); } return null; };
   const thumb = async t => { const j = await wget('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_'))); return j && j.type === 'standard' && j.thumbnail && !/disambiguation/i.test(j.description || '') ? 'https://en.wikipedia.org/wiki/Special:FilePath/' + j.thumbnail.source.replace(/\?.*$/, '').split('/').pop() + '?width=330' : null; };
-  const resolve = async (title, kind) => {
-    const plain = title.replace(/:/g, ''); const cands = kind === 'film' ? [title + ' (film)', title, plain] : [title + ' (video game)', title, plain, plain + ' (video game)'];
+  const resolve = async (title, kind, year) => {
+    const plain = title.replace(/:/g, ''); const cands = kind === 'film' ? [title + ' (' + year + ' film)', title + ' (film)', title, plain] : [title + ' (video game)', title, plain, plain + ' (video game)'];
     for (const c of cands) { const u = await thumb(c); await wait(150); if (u) return u; }
     const q = await wget('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=1&srsearch=' + encodeURIComponent(title + (kind === 'film' ? ' film' : ' video game')));
     const hit = q && q.query && q.query.search && q.query.search[0]; if (hit) { const u = await thumb(hit.title); await wait(150); return u; }
@@ -141,8 +141,9 @@ try {
   data.circana && [...data.circana.ytd.rows, ...data.circana.month.rows].forEach(addG);
   data.topGames && data.topGames.rows.forEach(addG);
   want.push(['Grand Theft Auto VI', 'game']);
-  data.boxOffice && data.boxOffice.rows.forEach(r => want.push([r.title.replace(/Star Wars: Episode VII - /, 'Star Wars: '), 'film']));
-  for (const [t, k] of want) { if (imgs[t]) continue; const u = await resolve(t, k); if (u) imgs[t] = u; else data.errors.push('image: ' + t); }
+  data.boxOffice && data.boxOffice.rows.forEach(r => want.push([r.title.replace(/Star Wars: Episode VII - /, 'Star Wars: '), 'film', r.year]));
+  if (imgs._filmv !== 2) { want.filter(w => w[1] === 'film').forEach(w => delete imgs[w[0]]); imgs._filmv = 2; } // one-time: re-resolve film posters using the release year
+  for (const [t, k, y] of want) { if (imgs[t]) continue; const u = await resolve(t, k, y); if (u) imgs[t] = u; else data.errors.push('image: ' + t); }
   data.images = imgs;
 } catch (e) { data.errors.push('images: ' + e.message); }
 
