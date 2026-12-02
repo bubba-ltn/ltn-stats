@@ -991,6 +991,23 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
   .esrb-corner{position:absolute;top:auto;bottom:.5rem;right:.5rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
   .esrb-corner svg,.esrb-corner img,.game-cover .esrb-corner img{height:42px!important;width:auto!important;max-width:none;object-fit:contain!important;display:block}
   .tw-feature>.esrb-corner{top:.5rem;bottom:auto;right:.5rem}
+  /* combined-industries equation: equal boxes in a grid, "+" between them, a separator, then the total */
+  .combined-equation{display:block!important}
+  .eq-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;gap:1.7rem 1.4rem}
+  .eq-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:68px;padding:.7rem .4rem;border:1px solid var(--muted);background:rgba(255,255,255,.02);text-align:center;line-height:1.2}
+  .eq-box .eq-name{font-size:.68rem;letter-spacing:.06em;color:var(--sub)}
+  .eq-box strong{font-family:'Rajdhani',sans-serif;font-size:1.05rem;color:var(--text)}
+  .eq-box:nth-child(3n+1) .eq-name{color:#e040fb}
+  .eq-box:nth-child(3n+3) .eq-name{color:#8b9cff}
+  .eq-box:not(:last-child)::after{content:'+';position:absolute;top:50%;right:-.7rem;transform:translate(50%,-50%);font-family:'Rajdhani',sans-serif;font-size:1.1rem;color:var(--sub);opacity:.8}
+  .eq-sep{height:1px;margin:1.5rem 0 1.1rem;background:linear-gradient(90deg,var(--magenta),var(--purple),transparent)}
+  .eq-sum{display:flex;align-items:baseline;gap:.7rem;font-family:'Rajdhani',sans-serif;font-weight:900}
+  .eq-sum .eq-eq{font-size:1.5rem;color:var(--sub)}
+  .eq-sum strong{font-size:2rem;color:var(--text)}
+  @media(max-width:800px){
+    .eq-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 1.3rem}
+    .eq-box:nth-child(3n)::after{display:none}
+  }
   /* the card hover effect (zoom + dimming on .game-cover img) must not touch the ESRB icon */
   .game-cover .esrb-corner img,.game-card:hover .game-cover .esrb-corner img,.game-card:hover .esrb-corner img{transform:none!important;filter:none!important;transition:none!important}
   .tw-feature>.esrb-corner svg,.tw-feature>.esrb-corner img{height:42px!important}
@@ -3144,7 +3161,7 @@ document.querySelectorAll('.movie-card.reveal').forEach(el => observer.observe(e
   var cnote = $('#compare .compare-note'); if (cnote) cnote.innerHTML = 'Global video games generated <strong style="color:var(--magenta)">' + f1(G) + '</strong> in ' + g.revenueYear + ' (Newzoo) — about ' + (G / BX).toFixed(1) + '× the global box office and ' + (G / MU).toFixed(1) + '× global recorded music, and well beyond the four major U.S. sports leagues combined (' + f1(SP) + '). Only online video streaming comes close.';
   var cb = $('.callout-big'); if (cb) cb.textContent = (G / BX).toFixed(1) + '×';
   var cd = $('.callout-desc'); if (cd) cd.innerHTML = 'Global video game revenue is <strong>' + (G / BX).toFixed(1) + '× larger</strong> than the global box office (' + f1(BX) + ') and <strong>' + (G / MU).toFixed(1) + '× larger</strong> than global recorded music (' + f1(MU) + '). It is <strong>' + (G / SP).toFixed(1) + '× the NFL, NBA, MLB and NHL combined</strong>.';
-  var eq = $('.combined-equation'); if (eq) eq.innerHTML = [['Box Office', BX], ['Music', MU], ['NFL', byN('NFL')], ['NBA', byN('NBA')], ['MLB', byN('MLB')], ['NHL', byN('NHL')]].map(function (x) { return '<span class="eq-item">' + x[0] + '<br><strong>' + f1(x[1]) + '</strong></span>'; }).join('<span class="eq-op">+</span>') + '<span class="eq-op">=</span><span class="eq-total"><strong>' + f1(ALL) + '</strong></span>';
+  var eq = $('.combined-equation'); if (eq) eq.innerHTML = '<div class="eq-grid">' + [['Box Office', BX], ['Music', MU], ['NFL', byN('NFL')], ['NBA', byN('NBA')], ['MLB', byN('MLB')], ['NHL', byN('NHL')]].map(function (x) { return '<div class="eq-box"><span class="eq-name">' + x[0] + '</span><strong>' + f1(x[1]) + '</strong></div>'; }).join('') + '</div><div class="eq-sep"></div><div class="eq-sum"><span class="eq-eq">=</span><strong>' + f1(ALL) + '</strong></div>';
   var eyb = $('.combined-eyebrow'); if (eyb) eyb.textContent = 'Film, music & U.S. pro sports combined (streaming shown separately)';
   $$('.verdict-label').forEach(function (el) { if (/Others/i.test(el.textContent)) el.textContent = 'Film + Music + Sports'; });
   var vo = $('.verdict-num.other'); if (vo) vo.textContent = f1(ALL); var vg = $('.verdict-num.gaming'); if (vg) vg.textContent = f1(G);
