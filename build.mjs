@@ -92,7 +92,7 @@ rep('    gameGrid.appendChild(card);\n  });', `    if (g.live) { const im = card
   (function () {
     const C = LIVE.circana, T = LIVE.topGames;
     const trend = r => { const last = parseInt(r.last, 10); if (r.last === 'NEW' || isNaN(last)) return '<span title="New entry" style="color:var(--cyan);font-size:.75em;letter-spacing:.08em">NEW</span>'; if (last > r.rank) return '<span title="Up from #' + last + '" style="color:#22c55e">&#9650;</span>'; if (last < r.rank) return '<span title="Down from #' + last + '" style="color:#ef4444">&#9660;</span>'; return '<span title="No change" style="color:#facc15">&#61;</span>'; };
-    const toCards = (rows, label) => rows.map(r => ({ rank: r.rank, title: r.title, year: label, studio: r.publisher, genre: 'U.S. Best-Seller', l1: 'Rank', globalSales: '#' + r.rank + ' ' + trend(r), l2: 'Last Month', usSales: r.last === 'NEW' ? 'NEW' : (r.last ? '#' + r.last : '-'), covers: [''], live: true }));
+    const toCards = (rows, label) => rows.map(r => ({ rank: r.rank, title: r.title, year: label, studio: r.publisher, genre: 'U.S. Best-Seller', l1: 'Rank', globalSales: trend(r) + ' #' + r.rank, l2: 'Last Month', usSales: r.last === 'NEW' ? 'NEW' : (r.last ? '#' + r.last : '-'), covers: [''], live: true }));
     const setText = (sel, re, html) => document.querySelectorAll(sel).forEach(el => { if (re.test(el.textContent)) el.innerHTML = html; });
     if (C) {
       const y = C.ytd.year, ml = C.month.label;
@@ -177,20 +177,37 @@ rep('</body>', `<script>
   var cir = g.circana, cirTxt = cir && (cir.ytd || cir.month) ? 'In Circana charts: ' + (cir.month ? 'month #' + cir.month : '') + (cir.ytd ? ' · YTD #' + cir.ytd : '') : 'Not yet in Circana top 10 (latest report covers ' + (cir ? cir.monthLabel : 'n/a') + ', before the Nov 19 launch).';
   function twitchHtml() {
     var T = window.LIVE.twitch, fmt = function (n) { return n.toLocaleString('en-US'); };
-    var hd = '<p class="section-label" style="margin-top:2.5rem">// On Twitch right now</p>';
-    if (!T || !T.configured) return hd + '<div class="g6-note">Twitch live data is not connected yet. Add your Twitch app credentials to twitch.config.json and re-run the updater.</div>';
-    if (T.failed || !T.top5) return hd + '<div class="g6-note">Twitch data could not be refreshed on the last update.</div>';
-    var card = function (g, big) {
-      var isG = T.gta && (g.id ? g.id === T.gta.id : g.name === T.gta.name);
-      return '<div class="tw-card' + (big ? ' tw-big' : '') + (isG ? ' tw-gta' : '') + '"><div class="tw-rank">#' + g.rank + '</div>' + (g.art ? '<img src="' + g.art + '" alt="" referrerpolicy="no-referrer">' : '') + '<div class="tw-body"><div class="tw-name">' + g.name + '</div><div class="tw-stats"><div><b>' + fmt(g.viewers) + '</b><span>viewers</span></div>' + (g.channels != null ? '<div><b>' + fmt(g.channels) + '</b><span>channels</span></div>' : '') + '</div></div></div>';
-    };
-    var out = hd + '<style>.tw-card{position:relative;display:flex;gap:1rem;align-items:center;background:var(--card);border:1px solid var(--muted);padding:1rem}.tw-card img{height:96px;aspect-ratio:3/4;object-fit:cover}.tw-big img{height:150px}.tw-rank{position:absolute;top:.5rem;right:.8rem;font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.4rem;color:var(--sub)}.tw-name{font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.4rem}.tw-big .tw-name{font-size:1.8rem}.tw-stats{display:flex;gap:1.4rem}.tw-stats b{display:block;font-family:Rajdhani,sans-serif;font-size:1.4rem;color:var(--cyan)}.tw-big .tw-stats b{font-size:2.4rem}.tw-stats span{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}.tw-gta{border-color:var(--magenta);box-shadow:0 0 0 1px var(--magenta)}.tw-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}</style>';
-    out += card(T.top5[0], true) + '<div class="tw-row">' + T.top5.slice(1).map(function (g) { return card(g, false); }).join('') + '</div>';
+    var hd = '<p class="section-label" style="margin-top:2.5rem">// On Twitch right now · game categories</p>';
+    if (!T || !T.configured) return hd + '<div class="g6-note">Twitch live data is not connected yet.</div>';
+    var games = T.games || T.top5;
+    if (T.failed || !games || !games.length) return hd + '<div class="g6-note">Twitch data could not be refreshed on the last update.</div>';
+    var art = function (g) { return g.art ? '<img src="' + g.art + '" alt="' + g.name + ' box art" referrerpolicy="no-referrer">' : ''; };
+    var first = games[0], isGta = /grand theft auto vi/i.test(first.name);
+    var promo = isGta ? 'assets/gta6-vice-city.jpg' : (first.art || '');
+    var out = hd + '<style>' +
+      '.tw-feature{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--muted);min-height:280px;display:flex;align-items:center;padding:2.2rem}' +
+      '.tw-feature.tw-gta{border-color:var(--magenta);box-shadow:0 0 0 1px var(--magenta)}' +
+      '.tw-bg{position:absolute;inset:0;background-size:cover;background-position:center right;-webkit-mask-image:linear-gradient(to right,transparent 33.33%,#000 78%);mask-image:linear-gradient(to right,transparent 33.33%,#000 78%)}' +
+      '.tw-fbody{position:relative;z-index:1}' +
+      '.tw-frank{font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.1rem;color:var(--sub);letter-spacing:.12em}' +
+      '.tw-fname{font-family:Rajdhani,sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;margin:.3rem 0 .8rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}' +
+      '.tw-fnum{font-family:Rajdhani,sans-serif;font-weight:700;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;color:var(--cyan);text-shadow:0 2px 12px rgba(0,0,0,.6)}' +
+      '.tw-flbl{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}' +
+      '.tw-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--muted);border:1px solid var(--muted);margin-top:1rem}' +
+      '@media(max-width:700px){.tw-feature{flex-direction:column;align-items:stretch;padding:0;min-height:0}.tw-bg{position:static;height:190px;-webkit-mask-image:none;mask-image:none}.tw-fbody{padding:1.2rem 1.4rem 1.6rem}.tw-row{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
+      '</style>';
+    out += '<div class="tw-feature' + (isGta ? ' tw-gta' : '') + '">' + (promo ? '<div class="tw-bg" style="background-image:url(\\'' + promo + '\\')"></div>' : '') +
+      '<div class="tw-fbody"><div class="tw-frank">#1 GAME CATEGORY</div><div class="tw-fname">' + first.name + '</div><div class="tw-fnum">' + fmt(first.viewers) + '</div><div class="tw-flbl">viewers right now</div></div></div>';
+    out += '<div class="tw-row">' + games.slice(1, 5).map(function (g, k) {
+      return '<div class="game-card visible"><span class="game-card-rank">#' + (k + 2) + '</span><div class="game-cover">' + art(g) + '</div><div class="game-card-info"><div class="game-card-title">' + g.name + '</div><div class="game-card-gross-row"><div class="game-card-gross-item"><span class="game-card-gross-label">Viewers</span><span class="game-card-gross-val">' + fmt(g.viewers) + '</span></div></div></div></div>';
+    }).join('') + '</div>';
     if (T.gta) {
-      var inTop = T.top5.some(function (g) { return g.id ? g.id === T.gta.id : g.name === T.gta.name; });
-      out += '<p style="font-size:.8rem;color:#ddd;margin-top:1rem"><strong style="color:var(--cyan)">' + T.gta.name + ':</strong> ' + fmt(T.gta.viewers) + ' viewers' + (T.gta.channels != null ? ' across ' + fmt(T.gta.channels) + ' channels' : '') + (inTop ? ' — in the top 5.' : (T.gta.listRank ? ' — #' + T.gta.listRank + ' category on Twitch.' : ' — outside the top 100 categories.')) + '</p>';
-    } else out += '<p style="font-size:.8rem;color:#ddd;margin-top:1rem">Twitch has no category for this game yet.</p>';
-    return out + '<p style="font-size:.6rem;color:#555;margin-top:.8rem">Source: ' + (T.source || 'Twitch') + ' · snapshot ' + new Date(T.asOf).toLocaleString() + ' · viewers per category' + (T.mode === 'scrape' ? ' (Twitch\\'s public pages do not list channel counts)' : '') + ' · refreshes with each data update, not a continuous feed</p>';
+      var o = T.gta.overallRank, gr = T.gta.gameRank, ahead = (T.nonGameAhead || []).filter(Boolean);
+      out += '<p style="font-size:.85rem;color:#ddd;margin-top:1.1rem;line-height:1.7"><strong style="color:var(--cyan)">' + T.gta.name + '</strong> has <strong>' + fmt(T.gta.viewers) + '</strong> viewers: ' +
+        (o ? '<strong>#' + o + ' of all categories</strong> on Twitch' + (ahead.length ? ' (behind ' + ahead.join(', ') + ')' : '') : 'outside the categories captured') +
+        (gr ? ' and <strong>#' + gr + ' among game categories</strong>.' : '.') + '</p>';
+    } else out += '<p style="font-size:.85rem;color:#ddd;margin-top:1.1rem">Twitch has no category for this game yet.</p>';
+    return out + '<p style="font-size:.6rem;color:#555;margin-top:.8rem">Source: ' + (T.source || 'Twitch') + ' · snapshot ' + new Date(T.asOf).toLocaleString() + ' · viewers per category (Twitch\\\'s public pages do not list channel counts); ranks are among the top categories captured · refreshes with each data update, not a continuous feed. Game categories exclude Just Chatting, IRL, Sports, Slots and other non-game categories. Promo image: Rockstar Games.</p>';
   }
   var d = new Date(g.releaseDate + 'T12:00:00');
   root.innerHTML =

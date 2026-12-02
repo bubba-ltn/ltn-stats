@@ -446,40 +446,56 @@
   "twitch": {
     "configured": true,
     "mode": "scrape",
-    "asOf": "2026-12-02T19:44:02.568Z",
+    "asOf": "2026-12-02T20:16:14.388Z",
     "source": "twitch.tv/directory (public page)",
-    "top5": [
-      {
-        "name": "Just Chatting",
-        "viewers": 456000,
-        "rank": 1
-      },
+    "games": [
       {
         "name": "Grand Theft Auto VI",
-        "viewers": 354000,
-        "rank": 2
+        "viewers": 368000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
+        "rank": 1,
+        "overallRank": 2
       },
       {
         "name": "League of Legends",
-        "viewers": 116000,
-        "rank": 3
+        "viewers": 107000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
+        "rank": 2,
+        "overallRank": 3
       },
       {
         "name": "World of Warcraft",
-        "viewers": 112000,
-        "rank": 4
+        "viewers": 107000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
+        "rank": 3,
+        "overallRank": 4
       },
       {
         "name": "Dota 2",
-        "viewers": 98800,
-        "rank": 5
+        "viewers": 87700,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/29595-285x380.jpg",
+        "rank": 4,
+        "overallRank": 5
+      },
+      {
+        "name": "ROB RUN",
+        "viewers": 73600,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1753787976_IGDB-285x380.jpg",
+        "rank": 5,
+        "overallRank": 6
       }
     ],
     "gta": {
       "name": "Grand Theft Auto VI",
-      "viewers": 354000,
-      "listRank": 2
-    }
+      "viewers": 368000,
+      "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
+      "overallRank": 2,
+      "gameRank": 1
+    },
+    "nonGameAhead": [
+      "Just Chatting"
+    ],
+    "categoriesCaptured": 20
   },
   "facts": {
     "asOf": "2026-12-02",
