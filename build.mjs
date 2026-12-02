@@ -206,7 +206,7 @@ rep('</body>', `<script>
     if (T.failed || !games || !games.length) return hd + '<div class="g6-note">Twitch data could not be refreshed on the last update.</div>';
     var art = function (g) { return g.art ? '<img src="' + g.art + '" alt="' + g.name + ' box art" referrerpolicy="no-referrer">' : ''; };
     var first = games[0], isGta = /grand theft auto vi/i.test(first.name);
-    var promo = isGta ? 'assets/gta6-vice-city.jpg' : (first.art || '');
+    var promo = isGta ? 'assets/gta6-vice-city.jpg?v=' + (window.BUILD_V || '') : (first.art || '');
     var out = hd + '<style>' +
       '.tw-feature{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--muted);min-height:280px;display:flex;align-items:center;padding:2.2rem}' +
       '.tw-feature.tw-gta{border-color:var(--magenta);box-shadow:0 0 0 1px var(--magenta)}' +
@@ -470,7 +470,7 @@ rep('</head>', '<script>' + String.raw`
 window.ESRB_FILES = { 'E': 'E', 'E10+': 'E10plus', 'T': 'T', 'M': 'M', 'AO': 'AO', 'RP': 'RP' };
 window.esrbIconSvg = function (rating, label) { // name kept for callers; returns the ESRB vector icon (assets/esrb/*.svg) as an <img>
   var f = window.ESRB_FILES[rating] || 'RP';
-  return '<img src="assets/esrb/' + f + '.svg" alt="ESRB rating ' + String(label).replace(/"/g, '') + '" draggable="false">';
+  return '<img src="assets/esrb/' + f + '.svg?v=' + (window.BUILD_V || '') + '" alt="ESRB rating ' + String(label).replace(/"/g, '') + '" draggable="false">';
 };
 window.esrbCorner = function (title) {
   var r = (window.LIVE && window.LIVE.esrb || {})[title];
@@ -520,5 +520,9 @@ rep('<style>', `<style>
   }`);
 
 h = h.replace(/(loading="lazy">)(\s*<\/div>\s*<div class="game-card-info">)/, '$1${window.esrbCorner(g.title)}$2');
+
+// 9. build stamp
+const BUILD = new Date().toISOString();
+h = h.replace('</head>', () => '<meta name="build" content="' + BUILD + '"><script>window.BUILD_V="' + BUILD.replace(/\D/g, '') + '";console.info("stats build ' + BUILD + '");</script></head>');
 fs.writeFileSync(new URL('./index.html', import.meta.url), h);
 console.log('built', h.length);

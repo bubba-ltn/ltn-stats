@@ -1,6 +1,7 @@
 {
-  "updated": "2026-12-02T22:14:48.569Z",
+  "updated": "2026-12-02T22:33:03.702Z",
   "errors": [
+    "images: v.replace is not a function",
     "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs",
     "esrb lookup: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\lookup-esrb.mjs"
   ],
