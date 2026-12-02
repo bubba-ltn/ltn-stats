@@ -178,6 +178,9 @@ rep('<style>', `<style>
   .g6-bar{margin:.8rem 0}.g6-bar .m{display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.3rem}
   .g6-bar .t{height:12px;background:rgba(255,255,255,.07)}.g6-bar .f{height:100%;background:var(--grad)}
   .g6-note{font-size:.68rem;color:var(--sub);line-height:1.7;border-left:2px solid var(--magenta);padding-left:1rem;margin:1.5rem 0}
+  /* dark glow so the gradient headline stands out against the photo (drop-shadow works with gradient-clipped text; text-shadow would show through it) */
+  .img-divider-text{filter:drop-shadow(0 0 12px rgba(5,5,15,.95)) drop-shadow(0 0 30px rgba(5,5,15,.85)) drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+  .img-divider-sub{text-shadow:0 0 12px rgba(5,5,15,.95),0 2px 6px rgba(0,0,0,.7)}
   .movie-info .movie-gross-row,.game-card-info .game-card-gross-row{margin-top:auto!important}
   .movie-info,.game-card-info{min-height:0}
   .powered{display:flex;justify-content:center;align-items:center;gap:.8rem;padding:2.5rem 1rem 1.5rem;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.25em;font-size:.95rem;color:#fff;text-transform:uppercase;border-top:1px solid var(--muted)}
