@@ -2,7 +2,7 @@ name: Refresh data and deploy
 
 on:
   schedule:
-    # 05:00 and 04:00 UTC; the guard step below only continues when it is 12 AM in New York
+    # 04:00 and 05:00 UTC; the guard step only continues when it is 12 AM in New York
     - cron: "0 4 * * *"
     - cron: "0 5 * * *"
   workflow_dispatch: {}
@@ -21,8 +21,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
+    outputs:
+      run: ${{ steps.guard.outputs.run }}
     steps:
       - name: Only run at midnight Eastern (for scheduled runs)
         id: guard
@@ -52,7 +52,10 @@ jobs:
         run: |
           node update.mjs
           node build.mjs
-          mkdir -p public && cp index.html data.json public/
+          mkdir -p public/assets
+          cp index.html data.json public/
+          cp assets/* public/assets/
+          cp CNAME public/ 2>/dev/null || true
       - name: Commit refreshed data
         if: steps.guard.outputs.run == 'true' && github.event_name != 'push'
         run: |
@@ -65,5 +68,14 @@ jobs:
         if: steps.guard.outputs.run == 'true'
         with:
           path: public
-      - uses: actions/deploy-pages@v4
-        if: steps.guard.outputs.run == 'true'
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
