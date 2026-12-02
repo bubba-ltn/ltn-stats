@@ -2466,7 +2466,8 @@ document.querySelectorAll('.movie-card.reveal').forEach(el => observer.observe(e
   });
   (function () {
     const C = LIVE.circana, T = LIVE.topGames;
-    const toCards = (rows, label) => rows.map(r => ({ rank: r.rank, title: r.title, year: label, studio: r.publisher, genre: 'U.S. Best-Seller', l1: 'Rank', globalSales: '#' + r.rank, l2: 'Last Month', usSales: r.last === 'NEW' ? 'NEW' : (r.last ? '#' + r.last : '-'), covers: [''], live: true }));
+    const trend = r => { const last = parseInt(r.last, 10); if (r.last === 'NEW' || isNaN(last)) return '<span title="New entry" style="color:var(--cyan);font-size:.75em;letter-spacing:.08em">NEW</span>'; if (last > r.rank) return '<span title="Up from #' + last + '" style="color:#22c55e">&#9650;</span>'; if (last < r.rank) return '<span title="Down from #' + last + '" style="color:#ef4444">&#9660;</span>'; return '<span title="No change" style="color:#facc15">&#61;</span>'; };
+    const toCards = (rows, label) => rows.map(r => ({ rank: r.rank, title: r.title, year: label, studio: r.publisher, genre: 'U.S. Best-Seller', l1: 'Rank', globalSales: '#' + r.rank + ' ' + trend(r), l2: 'Last Month', usSales: r.last === 'NEW' ? 'NEW' : (r.last ? '#' + r.last : '-'), covers: [''], live: true }));
     const setText = (sel, re, html) => document.querySelectorAll(sel).forEach(el => { if (re.test(el.textContent)) el.innerHTML = html; });
     if (C) {
       const y = C.ytd.year, ml = C.month.label;
