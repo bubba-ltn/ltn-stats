@@ -336,19 +336,19 @@ rep('</body>', `<script>
   if (fg) {
     var nums = $$('.faith-num', fg), lbls = $$('.faith-label', fg), bars = $$('.faith-bar-fill', fg), subs = $$('.faith-bar-subtext', fg);
     nums[0].textContent = g.playersB.toFixed(2) + ' Billion'; lbls[0].textContent = 'Video game players worldwide (' + g.forecastYear + ' forecast, Newzoo)'; bars[0].dataset.width = 100; subs[0].textContent = 'Played a digital game in the last six months';
-    nums[1].textContent = g.christiansB + ' Billion'; lbls[1].textContent = 'Christians worldwide (' + g.christiansYear + ' data, Pew, published 2025)'; bars[1].dataset.width = Math.round(g.christiansB / g.playersB * 100); subs[1].textContent = g.christiansPct + '% of world population · ' + Math.round(g.christiansB / g.playersB * 100) + '% the size of the gamer community';
-    $('.faith-verdict', fg).innerHTML = 'There are <span class="highlight">' + fmt((g.playersB - g.christiansB) * 1000, 0) + ' million more</span> gamers than Christians on Earth, using Newzoo\\'s forecast and Pew\\'s latest global count. Different dates and definitions — treat as an order-of-magnitude comparison.';
+    nums[1].textContent = g.christiansB + ' Billion'; lbls[1].textContent = 'Christians worldwide (' + g.christiansYear + ', ' + g.christiansSource + ')'; bars[1].dataset.width = Math.round(g.christiansB / g.playersB * 100); subs[1].textContent = g.christiansPct + '% of world population · ' + Math.round(g.christiansB / g.playersB * 100) + '% the size of the gamer community';
+    $('.faith-verdict', fg).innerHTML = 'There are <span class="highlight">' + fmt((g.playersB - g.christiansB) * 1000, 0) + ' million more</span> gamers than Christians on Earth, using Newzoo\\'s ' + g.forecastYear + ' forecast and the ' + g.christiansSource + '\\'s ' + g.christiansYear + ' estimate. Different dates and definitions — treat as an order-of-magnitude comparison.';
   }
   if (fu) {
     var n2 = $$('.faith-num', fu), l2 = $$('.faith-label', fu), b2 = $$('.faith-bar-fill', fu), s2 = $$('.faith-bar-subtext', fu);
     var pctG = Math.round(e.playersM / g.usPopM * 100);
     n2[0].textContent = fmt(e.playersM) + ' Million'; l2[0].textContent = 'U.S. video game players (ESA ' + e.edition + ')'; b2[0].dataset.width = pctG; s2[0].textContent = pctG + '% of U.S. population (' + fmt(g.usPopM) + 'M, Census ' + g.usPopYear + ')';
-    n2[1].textContent = g.usChristianAdultPct + '% of adults'; l2[1].textContent = 'U.S. adults who are Christian (Pew RLS 2023–24)'; b2[1].dataset.width = g.usChristianAdultPct; s2[1].textContent = 'Share of U.S. adults, as published by Pew';
+    n2[1].textContent = g.usChristianAdultPct + '% of adults'; l2[1].textContent = 'U.S. adults who are Christian (Pew RLS 2023–24)'; b2[1].dataset.width = g.usChristianAdultPct; s2[1].textContent = 'Share of U.S. adults (Pew\\'s 2026 survey shows about 61%)';
     $('.faith-verdict', fu).innerHTML = 'Roughly <span class="highlight">' + pctG + '%</span> of Americans play video games and <span class="highlight">' + g.usChristianAdultPct + '%</span> of adults identify as Christian — the two shares are now about level. (Different bases: all residents vs. adults.)';
   }
   $$('#faith p').forEach(function (el) {
-    if (/Christianity is the world/.test(el.textContent)) el.textContent = 'Christianity is the world\\'s most followed religion with about ' + g.christiansB + ' billion adherents (Pew, ' + g.christiansYear + ' data). The global gaming community is larger — and in the U.S., the two audiences are now about the same size.';
-    if (/^\\s*Sources: ESA/.test(el.textContent)) el.innerHTML = 'Sources: <a style="color:inherit" href="' + e.url + '">ESA Essential Facts ' + e.edition + '</a> · <a style="color:inherit" href="' + g.urls[1] + '">Newzoo ' + g.forecastYear + ' (via GamesBeat)</a> · <a style="color:inherit" href="' + g.urls[3] + '">Pew global religious landscape</a> · <a style="color:inherit" href="' + g.urls[4] + '">Pew Religious Landscape Study</a> · U.S. Census Bureau. "Gamers" = anyone who plays video games; "Christians" = self-identified adherents. These groups overlap.';
+    if (/Christianity is the world/.test(el.textContent)) el.textContent = 'Christianity is the world\\'s most followed religion with about ' + g.christiansB + ' billion adherents (' + g.christiansSource + ', ' + g.christiansYear + '). The global gaming community is larger — and in the U.S., the two audiences are now about the same size.';
+    if (/^\\s*Sources: ESA/.test(el.textContent)) el.innerHTML = 'Sources: <a style="color:inherit" href="' + e.url + '">ESA Essential Facts ' + e.edition + '</a> · <a style="color:inherit" href="' + g.urls[1] + '">Newzoo ' + g.forecastYear + ' (via GamesBeat)</a> · <a style="color:inherit" href="' + g.urls[3] + '">World Christian Database</a> · <a style="color:inherit" href="' + g.urls[4] + '">Pew Religious Landscape Study</a> · U.S. Census Bureau. "Gamers" = anyone who plays video games; "Christians" = self-identified adherents. These groups overlap.';
   });
 
   // economy
@@ -384,7 +384,7 @@ rep('</body>', `<script>
 
   // footer
   var fn = $$('.footer-note'); if (fn[0]) fn[0].innerHTML = 'Data: ESA Essential Facts ' + e.edition + ' and ' + ec.year + ' Economic Impact Report (theesa.com) · Circana · Newzoo · Box Office Mojo · Take-Two / Rockstar. Each section lists its own sources and dates.';
-  if (fn[1]) fn[1].innerHTML = 'Religion data: Pew Research Center, Global Religious Landscape (' + g.christiansYear + ' data, published 2025) and Religious Landscape Study 2023–24. pewresearch.org';
+  if (fn[1]) fn[1].innerHTML = 'Religion data: World Christian Database (' + g.christiansYear + ' estimate, Oct 2026 update) and Pew Research Center Religious Landscape Study 2023–24 with its 2026 follow-up survey.';
 })();
 </script>
 </body>`);

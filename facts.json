@@ -87,9 +87,9 @@
     "switchM": 157.2,
     "switch2M": 26.35,
     "unitsAsOf": "Sept 30, 2026",
-    "christiansB": 2.3,
-    "christiansPct": 28.8,
-    "christiansYear": 2020,
+    "christiansB": 2.5,
+    "christiansPct": 30.9,
+    "christiansYear": 2025,
     "usChristianAdultPct": 62,
     "usPopM": 341.8,
     "usPopYear": 2025,
@@ -97,9 +97,12 @@
       "https://www.pocketgamer.biz/global-games-revenue-surpasses-200bn-for-the-first-time-mobile-generates-113bn/",
       "https://gamesbeat.com/global-players-could-reach-4-billion-by-2029-newzoo/",
       "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html",
-      "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
-      "https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-executive-summary/"
-    ]
+      "https://worldchristiandatabase.org/updates/",
+      "https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-executive-summary/",
+      "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"
+    ],
+    "christiansSource": "World Christian Database",
+    "usNote": "Pew Religious Landscape Study 2023-24. Pew's 2026 NPORS survey (Jan-Jun 2026) shows Protestants 40% + Catholics 21% = about 61%, a different survey design."
   },
   "industry": {
     "items": [
