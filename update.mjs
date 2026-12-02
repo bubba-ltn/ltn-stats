@@ -1,0 +1,169 @@
+// Refreshes data.json from live sources. Run: node update.mjs  (schedule daily/weekly)
+import fs from 'node:fs/promises';
+const UA = { 'user-agent': 'Mozilla/5.0 (stats-updater)' };
+const get = async u => { const r = await fetch(u, { headers: UA }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); };
+const text = h => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&#038;|&amp;/g, '&').replace(/&#8217;/g, "'").replace(/\s+/g, ' ');
+const fmt = n => n >= 1e9 ? '$' + (n / 1e9).toFixed(3) + 'B' : '$' + (n / 1e6).toFixed(1) + 'M';
+const NERDY = /avatar|avengers|spider-man|star wars|jurassic|marvel|batman|dune|lord of the rings|harry potter|transformers|frozen|lion king|incredibles|toy story|wicked|minecraft|barbie|deadpool|guardians|black panther|captain|thor|iron man|joker|hail mary/i;
+const NOT = /titanic|odyssey|michael|inside out|lion king|barbie|frozen/i;
+const old = JSON.parse(await fs.readFile(new URL('./data.json', import.meta.url), 'utf8').catch(() => '{}'));
+const data = { ...old, updated: new Date().toISOString(), errors: [] };
+
+try { // Box Office Mojo — all-time worldwide
+  const h = await get('https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/');
+  const rows = [...h.matchAll(/<tr>[\s\S]*?<\/tr>/g)].slice(1, 11).map(m => {
+    const c = [...m[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(x => x[1].replace(/<[^>]+>/g, '').trim());
+    const n = s => Number(s.replace(/[^0-9]/g, ''));
+    return { rank: +c[0], title: c[1], global: fmt(n(c[2])), domestic: fmt(n(c[3])), year: +c[7], nerdy: NERDY.test(c[1]) && !/^(titanic|inside out|the lion king)/i.test(c[1]) };
+  });
+  if (rows.length === 10) data.boxOffice = { source: 'Box Office Mojo', url: 'https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/', rows };
+} catch (e) { data.errors.push('boxoffice: ' + e.message); }
+
+try { // ESA Essential Facts — newest edition that exists
+  const yr = new Date().getFullYear();
+  let t, used;
+  for (const y of [yr + 1, yr, yr - 1]) {
+    try { const u = `https://www.theesa.com/resources/essential-facts-about-the-us-video-game-industry/${y}-data/`; t = text(await get(u)); used = { y, u }; break; } catch {}
+  }
+  const pct = re => { const m = t.match(re); return m ? +m[1] : null; };
+  const eth = {};
+  for (const [k, re] of Object.entries({ White: /White\/Caucasian (\d+) %/, Hispanic: /Hispanic (\d+) %/, Black: /Black\/African American (\d+) %/, 'Asian/Pacific Isl.': /Asian and Pacific Islander (\d+) %/, 'Native American': /Native American\/Alaskan (\d+) %/ })) { const v = pct(re); if (v != null) eth[k] = v; }
+  const g = { male: pct(/(\d+) % Male/), female: pct(/(\d+) % Female/) };
+  const ben = { joy: pct(/Bring people joy through play (\d+) %/), mental: pct(/Provide mental stimulation (\d+) %/), stress: pct(/Provide stress relief (\d+) %/) };
+  const m50 = pct(/(\d+) % of players are age 50/);
+  if (g.male && Object.keys(eth).length >= 4) data.esa = { edition: used.y, url: used.u, gender: g, ethnicity: eth, benefits: ben, players50plus: m50 ?? old.esa?.players50plus };
+} catch (e) { data.errors.push('esa: ' + e.message); }
+
+try { // Weekly U.S. players: newest ESA edition that states it in page text
+  for (const y of [new Date().getFullYear() + 1, new Date().getFullYear(), new Date().getFullYear() - 1]) {
+    try {
+      const u = `https://www.theesa.com/resources/essential-facts-about-the-us-video-game-industry/${y}-data/`;
+      const m = text(await get(u)).match(/(?:More than|Over)\s+(\d+(?:\.\d+)?) million Americans play/i);
+      if (m) { data.players = { edition: y, millions: +m[1], url: u }; break; }
+    } catch {}
+  }
+} catch (e) { data.errors.push('players: ' + e.message); }
+
+try { // Best-selling U.S. games (Circana ranking) - newest COMPLETE year, via Wikipedia wikitext
+  const j = JSON.parse(await get('https://en.wikipedia.org/w/api.php?action=parse&page=List_of_best-selling_video_games_in_the_United_States_by_year&prop=wikitext&format=json&formatversion=2'));
+  const w = j.parse.wikitext;
+  const clean = x => x.replace(/<ref[\s\S]*?<\/ref>|<ref[^>]*\/>/g, '').replace(/\{\{[^}]*\}\}/g, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/''+/g, '').replace(/rowspan="\d+"\s*\|/g, '').trim();
+  const secs = [...w.matchAll(/===\s*(\d{4})\s*===\n([\s\S]*?)(?=\n===|$)/g)].map(m => ({ y: +m[1], body: m[2] })).sort((a, b) => b.y - a.y);
+  const done = secs.find(sc => !/as of|so far|year to date|ytd/i.test(sc.body.split('\n')[0]) && (sc.body.match(/^\|\d+\.?\s*$/gm) || []).length >= 10);
+  const rows = []; const carry = {};
+  for (const bl of done.body.split(/\n\|-\n/).slice(1)) {
+    const c = bl.split('\n').map(l => l.replace(/^\|/, '')).filter(l => l.trim() && !l.startsWith('}') && !l.startsWith('{'));
+    const rank = parseInt(c[0]); if (!rank || rank > 10) continue;
+    let k = 2; const out = [];
+    for (const col of [2, 3]) {
+      if (carry[col] && carry[col].left > 0) { out.push(carry[col].val); carry[col].left--; continue; }
+      const raw = c[k++] || ''; const rs = raw.match(/rowspan="(\d+)"/);
+      const val = clean(raw);
+      if (rs) carry[col] = { val, left: +rs[1] - 1 };
+      out.push(val);
+    }
+    rows[rank - 1] = { rank, title: clean(c[1]), developer: out[0], publisher: out[1] };
+  }
+  if (rows.filter(Boolean).length === 10) data.topGames = { year: done.y, source: 'Circana U.S. annual ranking (via Wikipedia)', url: 'https://en.wikipedia.org/wiki/List_of_best-selling_video_games_in_the_United_States_by_year', rows };
+  else data.errors.push('topGames: parsed ' + rows.filter(Boolean).length);
+} catch (e) { data.errors.push('topGames: ' + e.message); }
+
+try { // Circana "Top 10 Video Games" - monthly + year-to-date (rolling page, always the latest report)
+  const url = 'https://www.circana.com/post/top-10-video-games';
+  const h = await get(url);
+  const dec = x => x.replace(/&#x27;|&#39;|&rsquo;|&#8217;/g, "'").replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const tables = [];
+  for (const m of h.matchAll(/<table[\s\S]*?<\/table>/g)) {
+    const before = h.slice(0, m.index);
+    const hd = [...before.matchAll(/Top 10 Selling Video Games[^<]*/g)].pop();
+    const rows = [...m[0].matchAll(/<tr[\s\S]*?<\/tr>/g)].map(r => [...r[0].matchAll(/<td[\s\S]*?<\/td>/g)].map(c => dec(c[0].replace(/<[^>]+>/g, ' '))));
+    tables.push({ heading: hd ? dec(hd[0]) : '', rows });
+  }
+  const toList = t => t.rows.slice(1).filter(r => r.length >= 4).map(r => ({ rank: +r[0], last: r[1], title: r[2].replace(/[\^*]+$/g, '').trim(), publisher: r[3] })).filter(r => r.rank >= 1 && r.rank <= 10);
+  const mt = tables.find(t => /Month Ending/i.test(t.heading)), yt = tables.find(t => /Year-to-Date/i.test(t.heading));
+  const txt = text(h);
+  const mon = mt && mt.heading.match(/Month Ending (\w+) (\d{4})/);
+  const posted = txt.match(/Posted in:[\s\S]*?([A-Z][a-z]{2} \d{1,2}, \d{4})/);
+  const sp = txt.match(/(\w+ \d{4}) Spending \(USD, Millions\) Total: \$([\d,]+) \(([+-]?\d+)% vs YA\) Content: \$([\d,]+) \(([+-]?\d+)%\) Hardware: \$([\d,]+) \(([+-]?\d+)%\) Accessories: \$([\d,]+) \(([+-]?\d+)%\)/);
+  const hl = txt.match(/Accessories: \$[\d,]+ \([+-]?\d+%\) (.*?) US Video Game Sales/);
+  if (mt && yt && toList(mt).length === 10 && toList(yt).length === 10) {
+    data.circana = {
+      source: 'Circana (Mat Piscatella) — Top 10 Video Games', url, posted: posted ? posted[1] : null,
+      headline: hl ? hl[1] : null,
+      month: { label: mon ? `${mon[1]} ${mon[2]}` : '', rows: toList(mt) },
+      ytd: { year: +(yt.heading.match(/Year-to-Date (\d{4})/) || [])[1], rows: toList(yt) },
+      spending: sp ? { period: sp[1], totalM: +sp[2].replace(/,/g, ''), totalYoY: +sp[3], contentM: +sp[4].replace(/,/g, ''), contentYoY: +sp[5], hardwareM: +sp[6].replace(/,/g, ''), hardwareYoY: +sp[7], accessoriesM: +sp[8].replace(/,/g, ''), accessoriesYoY: +sp[9] } : null,
+    };
+    try { // month-by-month history (the Circana page only ever shows the latest month)
+      const f = JSON.parse(await fs.readFile(new URL('./facts.json', import.meta.url), 'utf8'));
+      const h = { ...(f.circanaSeed || {}), ...(old.circanaHistory || {}) };
+      const s = data.circana.spending;
+      if (s) h[s.period] = { totalM: s.totalM, contentM: s.contentM, hardwareM: s.hardwareM, accessoriesM: s.accessoriesM };
+      data.circanaHistory = h;
+    } catch (e) { data.errors.push('circana history: ' + e.message); }
+  } else data.errors.push('circana: could not parse tables (' + tables.length + ' found)');
+} catch (e) { data.errors.push('circana: ' + e.message); }
+
+try { // GTA VI: hand-curated facts (gta.json) + whether Circana's charts include it yet
+  const g = JSON.parse(await fs.readFile(new URL('./gta.json', import.meta.url), 'utf8'));
+  const find = l => l && l.rows.find(r => /grand theft auto vi|gta vi/i.test(r.title));
+  g.circana = data.circana ? { month: find(data.circana.month)?.rank ?? null, ytd: find(data.circana.ytd)?.rank ?? null, monthLabel: data.circana.month.label } : null;
+  data.gta = g;
+} catch (e) { data.errors.push('gta: ' + e.message); }
+
+// Cover / poster images: resolved here (not in the browser) so page loads never hit Wikipedia's rate limit.
+try {
+  const imgs = Object.fromEntries(Object.entries(old.images || {}).map(([k, v]) => [k, /Special:FilePath/.test(v) ? v : 'https://en.wikipedia.org/wiki/Special:FilePath/' + v.replace(/\?.*$/, '').split('/').pop() + '?width=330']));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const wget = async u => { for (let i = 0; i < 4; i++) { const r = await fetch(u, { headers: { 'user-agent': 'LoveThyNerdStats/1.0 (stats page updater)', 'api-user-agent': 'LoveThyNerdStats/1.0' } }); if (r.status === 429) { await wait(1500 * (i + 1)); continue; } if (!r.ok) return null; return r.json(); } return null; };
+  const thumb = async t => { const j = await wget('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_'))); return j && j.type === 'standard' && j.thumbnail && !/disambiguation/i.test(j.description || '') ? 'https://en.wikipedia.org/wiki/Special:FilePath/' + j.thumbnail.source.replace(/\?.*$/, '').split('/').pop() + '?width=330' : null; };
+  const resolve = async (title, kind) => {
+    const cands = kind === 'film' ? [title + ' (film)', title] : [title + ' (video game)', title];
+    for (const c of cands) { const u = await thumb(c); await wait(150); if (u) return u; }
+    const q = await wget('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=1&srsearch=' + encodeURIComponent(title + (kind === 'film' ? ' film' : ' video game')));
+    const hit = q && q.query && q.query.search && q.query.search[0]; if (hit) { const u = await thumb(hit.title); await wait(150); return u; }
+    return null;
+  };
+  const want = [];
+  const addG = r => want.push([r.title, 'game']);
+  data.circana && [...data.circana.ytd.rows, ...data.circana.month.rows].forEach(addG);
+  data.topGames && data.topGames.rows.forEach(addG);
+  want.push(['Grand Theft Auto VI', 'game']);
+  data.boxOffice && data.boxOffice.rows.forEach(r => want.push([r.title.replace(/Star Wars: Episode VII - /, 'Star Wars: '), 'film']));
+  for (const [t, k] of want) { if (imgs[t]) continue; const u = await resolve(t, k); if (u) imgs[t] = u; else data.errors.push('image: ' + t); }
+  data.images = imgs;
+} catch (e) { data.errors.push('images: ' + e.message); }
+
+// Twitch: first try a headless-browser scrape of twitch.tv (viewers per category); keep the last snapshot if it fails.
+let twitchFresh = false;
+try { const { scrapeTwitch } = await import('./scrape-twitch.mjs'); data.twitch = await scrapeTwitch({ gameName: 'Grand Theft Auto VI' }); twitchFresh = true; } catch (e) { data.errors.push('twitch scrape: ' + String(e.message).split(String.fromCharCode(10))[0]); }
+
+// Twitch (official Helix API). Needs your own app credentials in twitch.config.json (see twitch.config.example.json).
+try {
+  let cfg = null; try { cfg = JSON.parse(await fs.readFile(new URL('./twitch.config.json', import.meta.url), 'utf8')); } catch {}
+  if (!cfg && process.env.TWITCH_CLIENT_ID) cfg = { clientId: process.env.TWITCH_CLIENT_ID, clientSecret: process.env.TWITCH_CLIENT_SECRET, gameName: process.env.TWITCH_GAME || 'Grand Theft Auto VI' };
+  if (!cfg || !cfg.clientId || !cfg.clientSecret || /YOUR_/.test(cfg.clientId)) { if (!old.twitch || !old.twitch.configured) data.twitch = { configured: false }; }
+  else {
+    const tr = await fetch(`https://id.twitch.tv/oauth2/token?client_id=${encodeURIComponent(cfg.clientId)}&client_secret=${encodeURIComponent(cfg.clientSecret)}&grant_type=client_credentials`, { method: 'POST' });
+    if (!tr.ok) throw new Error('token ' + tr.status);
+    const H = { 'Client-Id': cfg.clientId, Authorization: 'Bearer ' + (await tr.json()).access_token };
+    const api = async path => { const r = await fetch('https://api.twitch.tv/helix/' + path, { headers: H }); if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); };
+    const top = (await api('games/top?first=100')).data;
+    const gameName = cfg.gameName || 'Grand Theft Auto VI';
+    const gj = (await api('games?name=' + encodeURIComponent(gameName))).data[0];
+    const count = async id => { let cursor = '', ch = 0, v = 0, pages = 0; do { const j = await api(`streams?game_id=${id}&first=100${cursor ? '&after=' + cursor : ''}`); ch += j.data.length; v += j.data.reduce((a, x) => a + x.viewer_count, 0); cursor = j.pagination && j.pagination.cursor; pages++; } while (cursor && pages < 80); return { channels: ch, viewers: v, capped: !!cursor }; };
+    const art = u => (u || '').replace('{width}', '285').replace('{height}', '380');
+    const five = [];
+    for (const g of top.slice(0, 5)) five.push({ id: g.id, name: g.name, art: art(g.box_art_url), ...(await count(g.id)) });
+    five.sort((a, b) => b.viewers - a.viewers);
+    five.forEach((g, i) => g.rank = i + 1);
+    let gta = null;
+    if (gj) { const idx = top.findIndex(g => g.id === gj.id); gta = { id: gj.id, name: gj.name, art: art(gj.box_art_url), listRank: idx >= 0 ? idx + 1 : null, ...(await count(gj.id)) }; }
+    data.twitch = { configured: true, asOf: new Date().toISOString(), top5: five, gta, source: 'Twitch Helix API' };
+  }
+} catch (e) { if (e.message !== '__skip__') { data.errors.push('twitch: ' + e.message); if (!(old.twitch && old.twitch.configured)) data.twitch = { configured: !!(data.twitch && data.twitch.configured), failed: true }; } }
+
+try { data.facts = JSON.parse(await fs.readFile(new URL('./facts.json', import.meta.url), 'utf8')); } catch (e) { data.errors.push('facts: ' + e.message); }
+
+await fs.writeFile(new URL('./data.json', import.meta.url), JSON.stringify(data, null, 2));
+console.log(JSON.stringify(data, null, 1).slice(0, 1800), '\nerrors:', data.errors);

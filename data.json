@@ -1,0 +1,672 @@
+{
+  "updated": "2026-12-02T19:54:42.343Z",
+  "errors": [
+    "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs"
+  ],
+  "boxOffice": {
+    "source": "Box Office Mojo",
+    "url": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/",
+    "rows": [
+      {
+        "rank": 1,
+        "title": "Avengers: Endgame",
+        "global": "$2.943B",
+        "domestic": "$898.5M",
+        "year": 2019,
+        "nerdy": true
+      },
+      {
+        "rank": 2,
+        "title": "Avatar",
+        "global": "$2.924B",
+        "domestic": "$785.2M",
+        "year": 2009,
+        "nerdy": true
+      },
+      {
+        "rank": 3,
+        "title": "Spider-Man: Brand New Day",
+        "global": "$2.524B",
+        "domestic": "$959.1M",
+        "year": 2026,
+        "nerdy": true
+      },
+      {
+        "rank": 4,
+        "title": "Avatar: The Way of Water",
+        "global": "$2.334B",
+        "domestic": "$688.5M",
+        "year": 2022,
+        "nerdy": true
+      },
+      {
+        "rank": 5,
+        "title": "Ne Zha 2",
+        "global": "$2.271B",
+        "domestic": "$23.3M",
+        "year": 2025,
+        "nerdy": false
+      },
+      {
+        "rank": 6,
+        "title": "Titanic",
+        "global": "$2.265B",
+        "domestic": "$674.4M",
+        "year": 1997,
+        "nerdy": false
+      },
+      {
+        "rank": 7,
+        "title": "Star Wars: Episode VII - The Force Awakens",
+        "global": "$2.071B",
+        "domestic": "$936.7M",
+        "year": 2015,
+        "nerdy": true
+      },
+      {
+        "rank": 8,
+        "title": "Avengers: Infinity War",
+        "global": "$2.052B",
+        "domestic": "$678.8M",
+        "year": 2018,
+        "nerdy": true
+      },
+      {
+        "rank": 9,
+        "title": "Spider-Man: No Way Home",
+        "global": "$1.921B",
+        "domestic": "$814.9M",
+        "year": 2021,
+        "nerdy": true
+      },
+      {
+        "rank": 10,
+        "title": "Zootopia 2",
+        "global": "$1.870B",
+        "domestic": "$428.1M",
+        "year": 2025,
+        "nerdy": false
+      }
+    ]
+  },
+  "esa": {
+    "edition": 2026,
+    "url": "https://www.theesa.com/resources/essential-facts-about-the-us-video-game-industry/2026-data/",
+    "gender": {
+      "male": 53,
+      "female": 46
+    },
+    "ethnicity": {
+      "White": 68,
+      "Hispanic": 22,
+      "Black": 15,
+      "Asian/Pacific Isl.": 2,
+      "Native American": 4
+    },
+    "benefits": {
+      "joy": 81,
+      "mental": 79,
+      "stress": 78
+    }
+  },
+  "players": {
+    "edition": 2025,
+    "millions": 205,
+    "url": "https://www.theesa.com/resources/essential-facts-about-the-us-video-game-industry/2025-data/"
+  },
+  "topGames": {
+    "year": 2025,
+    "source": "Circana U.S. annual ranking (via Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games_in_the_United_States_by_year",
+    "rows": [
+      {
+        "rank": 1,
+        "title": "Battlefield 6",
+        "developer": "Battlefield Studios",
+        "publisher": "Electronic Arts"
+      },
+      {
+        "rank": 2,
+        "title": "NBA 2K26",
+        "developer": "Visual Concepts",
+        "publisher": "Take-Two Interactive"
+      },
+      {
+        "rank": 3,
+        "title": "Borderlands 4",
+        "developer": "Gearbox Software",
+        "publisher": "Take-Two Interactive"
+      },
+      {
+        "rank": 4,
+        "title": "Monster Hunter Wilds",
+        "developer": "Capcom",
+        "publisher": "Capcom"
+      },
+      {
+        "rank": 5,
+        "title": "Call of Duty: Black Ops 7",
+        "developer": "Treyarch, Raven Software",
+        "publisher": "Microsoft"
+      },
+      {
+        "rank": 6,
+        "title": "Madden NFL 26",
+        "developer": "EA Orlando",
+        "publisher": "Electronic Arts"
+      },
+      {
+        "rank": 7,
+        "title": "EA Sports College Football 26",
+        "developer": "EA Orlando",
+        "publisher": "Electronic Arts"
+      },
+      {
+        "rank": 8,
+        "title": "EA Sports FC 26",
+        "developer": "EA Vancouver, EA Romania",
+        "publisher": "Electronic Arts"
+      },
+      {
+        "rank": 9,
+        "title": "The Elder Scrolls IV: Oblivion Remastered",
+        "developer": "Virtuos, Bethesda Game Studios",
+        "publisher": "Microsoft"
+      },
+      {
+        "rank": 10,
+        "title": "Call of Duty: Black Ops 6",
+        "developer": "Treyarch, Raven Software",
+        "publisher": "Microsoft"
+      }
+    ]
+  },
+  "circana": {
+    "source": "Circana (Mat Piscatella) — Top 10 Video Games",
+    "url": "https://www.circana.com/post/top-10-video-games",
+    "posted": "Oct 28, 2026",
+    "headline": "Marvel’s Wolverine Helped PlayStation Claw Big Gains in September",
+    "month": {
+      "label": "September 2026",
+      "rows": [
+        {
+          "rank": 1,
+          "last": "NEW",
+          "title": "Marvel's Wolverine",
+          "publisher": "Sony (Corp)"
+        },
+        {
+          "rank": 2,
+          "last": "1",
+          "title": "NBA 2K27",
+          "publisher": "Take-Two Interactive"
+        },
+        {
+          "rank": 3,
+          "last": "NEW",
+          "title": "EA Sports FC 27",
+          "publisher": "Electronic Arts"
+        },
+        {
+          "rank": 4,
+          "last": "NEW",
+          "title": "Fire Emblem: Fortune's Weave",
+          "publisher": "Nintendo"
+        },
+        {
+          "rank": 5,
+          "last": "NEW",
+          "title": "The Blood of Dawnwalker",
+          "publisher": "Bandai Namco Entertainment"
+        },
+        {
+          "rank": 6,
+          "last": "NEW",
+          "title": "Wardogs",
+          "publisher": "Team17"
+        },
+        {
+          "rank": 7,
+          "last": "NEW",
+          "title": "Onimusha: Way of the Sword",
+          "publisher": "Capcom USA"
+        },
+        {
+          "rank": 8,
+          "last": "NEW",
+          "title": "Halloween: The Game",
+          "publisher": "IllFonic Publishing"
+        },
+        {
+          "rank": 9,
+          "last": "NEW",
+          "title": "Ace Combat 8: Wings of Theve",
+          "publisher": "Bandai Namco Entertainment"
+        },
+        {
+          "rank": 10,
+          "last": "2",
+          "title": "Madden NFL 27",
+          "publisher": "Electronic Arts"
+        }
+      ]
+    },
+    "ytd": {
+      "year": 2026,
+      "rows": [
+        {
+          "rank": 1,
+          "last": "3",
+          "title": "NBA 2K27",
+          "publisher": "Take-Two Interactive"
+        },
+        {
+          "rank": 2,
+          "last": "1",
+          "title": "Resident Evil: Requiem",
+          "publisher": "Capcom USA"
+        },
+        {
+          "rank": 3,
+          "last": "2",
+          "title": "007 First Light",
+          "publisher": "IO Interactive"
+        },
+        {
+          "rank": 4,
+          "last": "4",
+          "title": "MLB: The Show 26",
+          "publisher": "Multiple Video Game Publishers"
+        },
+        {
+          "rank": 5,
+          "last": "5",
+          "title": "Crimson Desert",
+          "publisher": "Pearl Abyss"
+        },
+        {
+          "rank": 6,
+          "last": "6",
+          "title": "Call of Duty: Black Ops II",
+          "publisher": "Microsoft (Corp)"
+        },
+        {
+          "rank": 7,
+          "last": "7",
+          "title": "Forza Horizon 6",
+          "publisher": "Microsoft (Corp)"
+        },
+        {
+          "rank": 8,
+          "last": "8",
+          "title": "Tomodachi Life: Living the Dream",
+          "publisher": "Nintendo"
+        },
+        {
+          "rank": 9,
+          "last": "9",
+          "title": "LEGO Batman: Legacy of the Dark Knight",
+          "publisher": "Warner Bros. Games"
+        },
+        {
+          "rank": 10,
+          "last": "10",
+          "title": "Pokemon: Pokopia",
+          "publisher": "Nintendo"
+        }
+      ]
+    },
+    "spending": {
+      "period": "September 2026",
+      "totalM": 4756,
+      "totalYoY": -1,
+      "contentM": 4177,
+      "contentYoY": -2,
+      "hardwareM": 362,
+      "hardwareYoY": 12,
+      "accessoriesM": 218,
+      "accessoriesYoY": 10
+    }
+  },
+  "gta": {
+    "asOf": "2026-12-02",
+    "title": "Grand Theft Auto VI",
+    "developer": "Rockstar Games",
+    "publisher": "Take-Two Interactive",
+    "releaseDate": "2026-11-19",
+    "platforms": "PS5 · Xbox Series X|S (Xbox One via cloud) — no PC version announced",
+    "price": "$80 standard · $100 ultimate",
+    "metacritic": 99,
+    "preorderOpened": "June 25, 2026",
+    "official": {
+      "dayOneRetailUSD": 3.79,
+      "preReleaseUnitsM": 32.5,
+      "note": "Rockstar/Take-Two company estimate of worldwide retail spending through the end of launch day (Nov 19, 2026), announced Nov 20. Some outlets (e.g. Variety) describe the $3.79B as combined pre-order and first-day sales; the release itself separates the 32.5M pre-release units. It is retail spending, not Take-Two revenue — platform holders keep a share. Take-Two declined to give post-launch unit counts."
+    },
+    "independent": {
+      "source": "Sensor Tower",
+      "revenueUSD": 2.36,
+      "unitsM": 24.6,
+      "ps5Share": 0.75,
+      "note": "Digital-only estimate through Nov 19, including pre-orders; measures less than Rockstar's figure."
+    },
+    "comparisons": [
+      {
+        "label": "GTA V — day one (2013)",
+        "usd": 0.8,
+        "note": "company estimate, excluded Japan & Brazil"
+      },
+      {
+        "label": "GTA V — first 3 days",
+        "usd": 1,
+        "note": "retail sales"
+      }
+    ],
+    "preSales": [
+      "Pre-orders opened June 25, 2026.",
+      "PlayStation said GTA VI is the most pre-ordered game in the history of its store; it added preloading 9 days early because of demand.",
+      "Sensor Tower estimates the August 'Extended Look' trailer on Netflix drove a sixfold jump in pre-orders.",
+      "Rockstar reports 32.5 million units sold before release — a record across platforms.",
+      "On Take-Two's Nov 9 earnings call, CEO Strauss Zelnick called pre-orders 'unprecedented' but gave no number."
+    ],
+    "launchDay": [
+      "Launched Thursday, Nov 19, 2026 on PS5 and Xbox Series X|S.",
+      "Rockstar estimates $3.79B in worldwide retail sales through the end of launch day — nearly 5x GTA V's ~$800M first day.",
+      "Take-Two calls it a record for entertainment across any medium and the biggest entertainment launch in history.",
+      "Metacritic: 99, tying the highest-rated game of all time; nominated for Game of the Year at The Game Awards.",
+      "GTA series now at nearly 480 million units sold."
+    ],
+    "next": "No official post-launch unit count yet; the next official update is expected with Take-Two's fiscal Q3 results (February 2027). A PC version and the online mode are widely expected in 2027 but unannounced.",
+    "sources": [
+      {
+        "t": "AP via Yahoo Finance — first-day retail sales",
+        "u": "https://ca.finance.yahoo.com/news/sales-grand-theft-auto-vi-160451917.html"
+      },
+      {
+        "t": "Variety — $3.79B first-day sales",
+        "u": "https://variety.com/2026/gaming/news/gta-6-sales-billions-first-day-1236954198/"
+      },
+      {
+        "t": "CNBC — Take-Two sales record",
+        "u": "https://www.cnbc.com/2026/11/20/take-two-sales-as-gta-vi-launches-to-massive-fanfare.html"
+      },
+      {
+        "t": "The Escapist — day-one estimate in context",
+        "u": "https://www.escapistmagazine.com/take-two-estimates-gta-vi-hit-3-79-billion-in-day-one-retail-sales/"
+      }
+    ],
+    "circana": {
+      "month": null,
+      "ytd": null,
+      "monthLabel": "September 2026"
+    }
+  },
+  "images": {
+    "NBA 2K27": "https://en.wikipedia.org/wiki/Special:FilePath/NBA2K27_Standard_Cover.png?width=330",
+    "Resident Evil: Requiem": "https://en.wikipedia.org/wiki/Special:FilePath/Resident_Evil_Requiem_Cover_Art.jpg?width=330",
+    "007 First Light": "https://en.wikipedia.org/wiki/Special:FilePath/007_First_Light_%282026%29_cover.jpg?width=330",
+    "MLB: The Show 26": "https://en.wikipedia.org/wiki/Special:FilePath/MLBTheShow26Cover.webp?width=330",
+    "Crimson Desert": "https://en.wikipedia.org/wiki/Special:FilePath/Crimson_Desert_Steam_Cover.jpg?width=330",
+    "Call of Duty: Black Ops II": "https://en.wikipedia.org/wiki/Special:FilePath/CoD_Black_Ops_cover.png?width=330",
+    "Forza Horizon 6": "https://en.wikipedia.org/wiki/Special:FilePath/Forza_Horizon_6_key_art.jpeg?width=330",
+    "Tomodachi Life: Living the Dream": "https://en.wikipedia.org/wiki/Special:FilePath/Tomodachi_Life_-_Living_The_Dream.jpeg?width=330",
+    "LEGO Batman: Legacy of the Dark Knight": "https://en.wikipedia.org/wiki/Special:FilePath/Lego_Batman_Legacy_of_the_Dark_Knight_cover_art.jpg?width=330",
+    "Marvel's Wolverine": "https://en.wikipedia.org/wiki/Special:FilePath/Marvel%27s_Wolverine_cover_art.jpg?width=330",
+    "EA Sports FC 27": "https://en.wikipedia.org/wiki/Special:FilePath/FC_27_Cover.png?width=330",
+    "Fire Emblem: Fortune's Weave": "https://en.wikipedia.org/wiki/Special:FilePath/Fire_Emblem_Fortune%27s_Weave_cover.jpg?width=330",
+    "The Blood of Dawnwalker": "https://en.wikipedia.org/wiki/Special:FilePath/The_Blood_of_Dawnwalker_cover_art.jpg?width=330",
+    "Wardogs": "https://en.wikipedia.org/wiki/Special:FilePath/Wardogs_cover_art.jpg?width=330",
+    "Onimusha: Way of the Sword": "https://en.wikipedia.org/wiki/Special:FilePath/Onimusha_Way_of_the_Sword.jpg?width=330",
+    "Halloween: The Game": "https://en.wikipedia.org/wiki/Special:FilePath/Halloween_The_Game_cover_art.jpg?width=330",
+    "Madden NFL 27": "https://en.wikipedia.org/wiki/Special:FilePath/Madden_NFL_27_standard_cover.jpg?width=330",
+    "Battlefield 6": "https://en.wikipedia.org/wiki/Special:FilePath/Battlefield_6_cover_art.jpg?width=330",
+    "NBA 2K26": "https://en.wikipedia.org/wiki/Special:FilePath/NBA_2K26_Leave_No_Doubt_edition_cover.jpg?width=330",
+    "Borderlands 4": "https://en.wikipedia.org/wiki/Special:FilePath/Borderlands_4_cover_art.jpg?width=330",
+    "Monster Hunter Wilds": "https://en.wikipedia.org/wiki/Special:FilePath/Monster_Hunter_Wilds_cover.png?width=330",
+    "Call of Duty: Black Ops 7": "https://en.wikipedia.org/wiki/Special:FilePath/Call_of_Duty_Black_Ops_7_Key_Art.png?width=330",
+    "EA Sports College Football 26": "https://en.wikipedia.org/wiki/Special:FilePath/EA_Sports_College_Football_26_Cover.jpg?width=330",
+    "EA Sports FC 26": "https://en.wikipedia.org/wiki/Special:FilePath/FC_26_Cover.png?width=330",
+    "The Elder Scrolls IV: Oblivion Remastered": "https://en.wikipedia.org/wiki/Special:FilePath/The_Elder_Scrolls_IV_Oblivion_Remastered_cover_art.webp?width=330",
+    "Call of Duty: Black Ops 6": "https://en.wikipedia.org/wiki/Special:FilePath/Call_of_Duty_Black_Ops_6_Key_Art.png?width=330",
+    "Grand Theft Auto VI": "https://en.wikipedia.org/wiki/Special:FilePath/Grand_Theft_Auto_VI.png?width=330",
+    "Avengers: Endgame": "https://en.wikipedia.org/wiki/Special:FilePath/Avengers_Endgame_poster.jpg?width=330",
+    "Avatar": "https://en.wikipedia.org/wiki/Special:FilePath/330px-Vishnu_Avatars.jpg?width=330",
+    "Spider-Man: Brand New Day": "https://en.wikipedia.org/wiki/Special:FilePath/Spider-Man_Brand_New_Day_poster.jpg?width=330",
+    "Ne Zha 2": "https://en.wikipedia.org/wiki/Special:FilePath/Ne_Zha_2_poster.jpg?width=330",
+    "Titanic": "https://en.wikipedia.org/wiki/Special:FilePath/330px-RMS_Titanic_3_%28cropped_to_ship%29.jpg?width=330",
+    "Star Wars: The Force Awakens": "https://en.wikipedia.org/wiki/Special:FilePath/Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg?width=330",
+    "Avengers: Infinity War": "https://en.wikipedia.org/wiki/Special:FilePath/Avengers_Infinity_War_poster.jpg?width=330",
+    "Spider-Man: No Way Home": "https://en.wikipedia.org/wiki/Special:FilePath/Spider-Man_No_Way_Home_poster.jpg?width=330",
+    "Zootopia 2": "https://en.wikipedia.org/wiki/Special:FilePath/Zootopia_2_%282025_film%29.jpg?width=330",
+    "Pokemon: Pokopia": "https://en.wikipedia.org/wiki/Special:FilePath/Pok%C3%A9mon_Pokopia_box_art.png?width=330",
+    "Madden NFL 26": "https://en.wikipedia.org/wiki/Special:FilePath/Madden_NFL_26_cover.jpg?width=330",
+    "Avatar: The Way of Water": "https://en.wikipedia.org/wiki/Special:FilePath/Avatar_The_Way_of_Water_poster.jpg?width=330",
+    "Ace Combat 8: Wings of Theve": "https://en.wikipedia.org/wiki/Special:FilePath/Ace_Combat_8_cover_art.jpg?width=330"
+  },
+  "twitch": {
+    "configured": true,
+    "mode": "scrape",
+    "asOf": "2026-12-02T19:44:02.568Z",
+    "source": "twitch.tv/directory (public page)",
+    "top5": [
+      {
+        "name": "Just Chatting",
+        "viewers": 456000,
+        "rank": 1
+      },
+      {
+        "name": "Grand Theft Auto VI",
+        "viewers": 354000,
+        "rank": 2
+      },
+      {
+        "name": "League of Legends",
+        "viewers": 116000,
+        "rank": 3
+      },
+      {
+        "name": "World of Warcraft",
+        "viewers": 112000,
+        "rank": 4
+      },
+      {
+        "name": "Dota 2",
+        "viewers": 98800,
+        "rank": 5
+      }
+    ],
+    "gta": {
+      "name": "Grand Theft Auto VI",
+      "viewers": 354000,
+      "listRank": 2
+    }
+  },
+  "facts": {
+    "asOf": "2026-12-02",
+    "note": "Hand-curated figures that have no machine-readable feed. Each carries its period and source; edit here when a newer report is published, then run update + build.",
+    "esa": {
+      "edition": 2026,
+      "playersM": 212.3,
+      "weeklyPct": 67,
+      "avgAge": 37,
+      "parentsPlayPct": 75,
+      "parentsPlayWithKidsPct": 81,
+      "playWithOthersPct": 70,
+      "parentsMoreBenefitsThanSocialPct": 70,
+      "funPct": 85,
+      "why": [
+        [
+          "Pass the time / relax",
+          66
+        ],
+        [
+          "Have fun",
+          66
+        ],
+        [
+          "Keep my mind sharp",
+          32
+        ]
+      ],
+      "spend2025B": 60.7,
+      "contentSpend2025B": 52.3,
+      "url": "https://www.theesa.com/resources/essential-facts-about-the-us-video-game-industry/2026-data/"
+    },
+    "economy": {
+      "year": 2025,
+      "impactB": 95.8,
+      "gdpB": 65.5,
+      "jobs": 250838,
+      "directJobs": 82930,
+      "states": [
+        [
+          "California",
+          43.7
+        ],
+        [
+          "Washington",
+          11.8
+        ],
+        [
+          "Texas",
+          9.8
+        ],
+        [
+          "New York",
+          4.9
+        ],
+        [
+          "Florida",
+          3.7
+        ]
+      ],
+      "url": "https://www.theesa.com/wp-content/uploads/2026/04/EIR_2026_FINAL.pdf"
+    },
+    "global": {
+      "source": "Newzoo Global Games Market Report (via PocketGamer.biz and GamesBeat)",
+      "revenueYear": 2025,
+      "totalRevB": 201.6,
+      "forecastYear": 2026,
+      "forecastTotalRevB": 213.9,
+      "playersB": 3.7,
+      "mobile": {
+        "playersB": 3.1,
+        "revB": 113.3,
+        "forecastRevB": 121.1
+      },
+      "pc": {
+        "playersB": 0.977,
+        "revB": 43.6,
+        "forecastRevB": 45.9
+      },
+      "console": {
+        "playersB": 0.651,
+        "revB": 44.7,
+        "forecastRevB": 46.9
+      },
+      "steamPeakM": 43.5,
+      "steamPeakDate": "Oct 11, 2026",
+      "ps5M": 97.9,
+      "switchM": 157.2,
+      "switch2M": 26.35,
+      "unitsAsOf": "Sept 30, 2026",
+      "christiansB": 2.3,
+      "christiansPct": 28.8,
+      "christiansYear": 2020,
+      "usChristianAdultPct": 62,
+      "usPopM": 341.8,
+      "usPopYear": 2025,
+      "urls": [
+        "https://www.pocketgamer.biz/global-games-revenue-surpasses-200bn-for-the-first-time-mobile-generates-113bn/",
+        "https://gamesbeat.com/global-players-could-reach-4-billion-by-2029-newzoo/",
+        "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html",
+        "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+        "https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-executive-summary/"
+      ]
+    },
+    "industry": {
+      "items": [
+        {
+          "name": "Global Video Games",
+          "val": 201.6,
+          "type": "is-gaming",
+          "period": "2025, Newzoo"
+        },
+        {
+          "name": "Global Online Video (streaming)",
+          "val": 176,
+          "type": "is-stream",
+          "period": "2025, Omdia; subscription + transactional, excl. ads"
+        },
+        {
+          "name": "Global Box Office",
+          "val": 33.55,
+          "type": "is-other",
+          "period": "2025, Gower Street"
+        },
+        {
+          "name": "Global Recorded Music",
+          "val": 31.7,
+          "type": "is-music",
+          "period": "2025, IFPI"
+        },
+        {
+          "name": "NFL",
+          "val": 22,
+          "type": "is-sports",
+          "period": "2025 season, Forbes (22B+)"
+        },
+        {
+          "name": "NBA",
+          "val": 14,
+          "type": "is-sports",
+          "period": "2025-26, Forbes (approx.)"
+        },
+        {
+          "name": "MLB",
+          "val": 12.1,
+          "type": "is-sports",
+          "period": "2024, latest official league figure"
+        },
+        {
+          "name": "NHL",
+          "val": 7.5,
+          "type": "is-sports",
+          "period": "2025-26 projection, Bettman (7.5-8B)"
+        }
+      ],
+      "urls": [
+        "https://gower.st/articles/tag/december/",
+        "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/",
+        "https://cyprus-mail.com/2026/06/14/online-video-revenues-surpass-pay-tv-for-first-time-in-2025",
+        "https://www.cbssports.com/mlb/news/mlb-reports-record-12-1-billion-in-revenues-for-2024-season"
+      ]
+    },
+    "circanaSeed": {
+      "August 2026": {
+        "totalM": 4259,
+        "contentM": 3780,
+        "hardwareM": 302,
+        "accessoriesM": 177,
+        "note": "Total, content and hardware as published by Circana (via Game Developer Reports, Oct 12 2026). Accessories is derived (total - content - hardware) because the report gives no dollar figure.",
+        "url": "https://gamedevreports.substack.com/p/circana-the-us-video-game-market-eb5"
+      }
+    }
+  },
+  "circanaHistory": {
+    "August 2026": {
+      "totalM": 4259,
+      "contentM": 3780,
+      "hardwareM": 302,
+      "accessoriesM": 177,
+      "note": "Total, content and hardware as published by Circana (via Game Developer Reports, Oct 12 2026). Accessories is derived (total - content - hardware) because the report gives no dollar figure.",
+      "url": "https://gamedevreports.substack.com/p/circana-the-us-video-game-market-eb5"
+    },
+    "September 2026": {
+      "totalM": 4756,
+      "contentM": 4177,
+      "hardwareM": 362,
+      "accessoriesM": 218
+    }
+  }
+}

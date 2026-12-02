@@ -1,0 +1,65 @@
+{
+"item1": {
+ "players_worldwide": {"value":"3.70B players (forecast for 2026)","period":"2026 forecast (Newzoo Global Games Market Report 2026, Aug/Sep 2026)","source":"Newzoo, as reported by GamesBeat (newzoo.com blocked to fetch)","url":"https://gamesbeat.com/global-players-could-reach-4-billion-by-2029-newzoo/","confidence":"medium (secondary report of Newzoo; forecast not actual)","notes":"Article dated 2026-08-25. Newzoo defines player as having played a digital game in last 6 months. Older Sept-2025 coverage gave 3.58B for 2025 (search snippet only, not fetched)."},
+ "world_population": {"value":"not updated (8.1B kept)","period":"n/a","source":"Census Bureau World Population Clock notes page says 8B reached in 2023; no dated 2026 figure on page","url":"https://www.census.gov/data/data-tools/population-clock/world-notes.html","confidence":"low","notes":"Search snippets suggested UN ~8.30B mid-2026 and Census/PRB ~8.2B, but no primary page stating this was read. Verify before using."}
+},
+"item2": {
+ "value":"Total 2025: $201.6B (+9.1%). Mobile $113.3B, PC $43.6B, console $44.7B. 2026 forecast: total $213.9B (+6.1%); mobile $121.1B, PC $45.9B, console $46.9B. Players 2026 forecast: mobile 3.10B, PC 977M, console 651M (total 3.70B).",
+ "period":"CY2025 (final estimate) and CY2026 (forecast)",
+ "source":"Newzoo Global Games Market Report (via PocketGamer.biz 2026-06-19 for 2025; GamesBeat 2026-08-25 for 2026 forecast and players)",
+ "url":"https://www.pocketgamer.biz/global-games-revenue-surpasses-200bn-for-the-first-time-mobile-generates-113bn/ ; https://gamesbeat.com/global-players-could-reach-4-billion-by-2029-newzoo/",
+ "confidence":"medium-high for revenue; medium for player counts",
+ "notes":"newzoo.com not fetchable. PocketGamer article gave no player counts. Platform player counts overlap so exceed total. Dentsu/PwC not checked. Old $224B etc. were different-definition figures; use Newzoo series consistently."
+},
+"item3": {
+ "value":"43.5M (43,505,724) concurrent users","period":"Peak on 2026-10-11 (SteamDB)","source":"SteamDB as cited by news outlets (SteamDB returned 403; Steam stats page does not show an all-time peak)","url":"https://www.tweaktown.com/news/114033/steam-tops-43-5-million-concurrent-users-breaking-previous-record (search result; fetch 403). Steam stats page read: https://store.steampowered.com/stats/ (no all-time figure)",
+ "confidence":"medium (many outlets agree via search; no primary page read)","notes":"Earlier 2026 records: 42.04M (Jan 11), ~42.3-42.7M (Mar). GamesRadar fetched confirms 'over 43 million' but no date. No newer record found after October 2026."
+},
+"item4": {
+ "ps5": {"value":"97.9M","period":"Cumulative to 2026-09-30 (Sony FY2026 Q2, reported 2026-11-05)","source":"Sony Q2 FY2026 earnings via Shacknews (Sony IR blocked)","url":"https://www.shacknews.com/article/151289/ps5-console-sales-2026","confidence":"medium-high (secondary; consistent across several search results; Sony figure is shipments/sell-in)","notes":"Q2 2.6M, Q1 1.6M."},
+ "switch":{"value":"157.20M","period":"Cumulative to 2026-09-30","source":"Nintendo IR - Dedicated Video Game Sales Units","url":"https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html","confidence":"high (primary page read)","notes":"Old 143M outdated."},
+ "switch2":{"value":"26.35M","period":"Cumulative to 2026-09-30","source":"Nintendo IR - Dedicated Video Game Sales Units","url":"https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html","confidence":"high","notes":"FY target 16.5M for year to Mar 2027."}
+},
+"item5": {
+ "christians_worldwide":{"value":"2.3B (28.8% of world population)","period":"2020 data (Pew, published 2025-06-09)","source":"Pew Research Center - How the Global Religious Landscape Changed from 2010 to 2020","url":"https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/","confidence":"high","notes":"Pew page gives no world pop total; implies ~8.0B. No newer Pew global estimate found."},
+ "us_christians":{"value":"62% of U.S. adults (2023-24 RLS). Absolute count (~213M) not on page read; count not updated","period":"Fieldwork 2023-24, published 2025-02-26","source":"Pew Religious Landscape Study executive summary","url":"https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-executive-summary/","confidence":"high for 62%","notes":"Pew range 60-64% since 2019; 62% is of adults, old '64% of US pop' was a different base."},
+ "us_population":{"value":"341.8M (341,784,857 per search snippet of Census)","period":"Census Vintage 2025 estimate, July 1, 2025 (released 2026-01-27)","source":"U.S. Census Bureau press release","url":"https://census.gov/newsroom/press-releases/2026/population-growth-slows.html","confidence":"high for 341.8M","notes":"A snippet also mentioned 342.6M for July 1, 2026; unverified, do not use."}
+},
+"item6": {
+ "box_office":{"value":"$33.55B","period":"CY2025","source":"Gower Street Analytics (published 2026-01-06)","url":"https://gower.st/articles/tag/december/","confidence":"high","notes":"2023 $33.9B, 2024 ~$30B per secondary."},
+ "recorded_music":{"value":"$31.7B (+6.4%)","period":"CY2025","source":"IFPI Global Music Report 2026 (2026-03-18)","url":"https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/","confidence":"high","notes":"Trade revenue."},
+ "streaming_video":{"value":"$176B online video subscription+transactional (Omdia, +13.5%); Ampere: ~$157B subscription only, $177B incl. ads","period":"CY2025","source":"Omdia (via press coverage; businesswire release returned 403)","url":"https://cyprus-mail.com/2026/06/14/online-video-revenues-surpass-pay-tv-for-first-time-in-2025","confidence":"low-medium (search snippet only, not fetched; definition differs from old $95B)","notes":"Old $95B not comparable. Label carefully or keep old value marked not updated."},
+ "nfl":{"value":">$22B","period":"2025 season","source":"Forbes NFL valuations 2026 (Forbes Australia syndication, orig 2026-09-09)","url":"https://www.forbes.com.au/?p=205992","confidence":"medium-high","notes":"Includes non-NFL stadium events."},
+ "nba":{"value":"~$14B ('approached $14B', +12%)","period":"2025-26 regular season","source":"Forbes NBA valuations 2026 (Forbes Brasil syndication, orig 2026-10-16)","url":"https://forbes.com.br/forbes-life/forbes-sport/2026/10/warriors-knicks-e-lakers-os-times-mais-valiosos-da-nba-em-2026/","confidence":"medium-high","notes":"Includes non-NBA arena events."},
+ "mlb":{"value":"not updated (12.1B kept, S&P Global 2024). Unverified candidate: ~$13.1B for 2025 (Sportico, search snippet only)","period":"n/a","source":"Sportico 2026 valuations (not confirmed by any page read)","url":"https://baseball.realgm.com/wiretap/60781/MLB-Average-Franchise-Value-Rises-12-Percent-To-$317-Billion (403)","confidence":"low","notes":"Bleacher Report page fetched only confirms Dodgers hit $1B revenue."},
+ "nhl":{"value":"not updated (6.6B kept)","period":"n/a","source":"No league-wide revenue found for 2025-26 in pages read","url":"https://www.dailyfaceoff.com/news/record-20-nhl-teams-valued-over-2-billion-toronto-maple-leafs-new-york-rangers-montreal-canadiens","confidence":"n/a","notes":"Daily Faceoff cites Sportico team valuations only. A snippet mentioned ~$6.8B (Bettman projection), unverified."}
+},
+"item7": {
+ "value":"Total economic impact $95.8B; contribution to US GDP $65.5B; total jobs supported 250,838; direct industry jobs 82,930; 8,998 sites",
+ "period":"CY2025 data (ESA 2026 Economic Impact Report by TEConomy, PDF April 2026)",
+ "source":"ESA 2026 Economic Impact Report PDF (downloaded and parsed)",
+ "url":"https://www.theesa.com/wp-content/uploads/2026/04/EIR_2026_FINAL.pdf",
+ "confidence":"high for totals; medium for state shares (table column parse)",
+ "state_breakdown":{
+  "direct_jobs":{"California":"36,217 (43.7%; ESA text says 44%)","Washington":"9,795 (11.8%)","Texas":"8,124 (9.8%)","New York":"4,036 (4.9%)","Florida":"3,034 (3.7%)","note":"Shares computed from ESA table / 82,930. ESA text: California 44% of industry employment; WA, TX, NY, FL round out top five."},
+  "total_impact_jobs":{"California":"119,033 (47.5% of 250,838)","Washington":"28,451 (11.3%)","Texas":"22,108 (8.8%)","New York":"11,473 (4.6%)","Florida":"8,688 (3.5%)","note":"Computed shares; table columns ambiguous in text extraction."}},
+ "notes":"Old CA 42/WA 8/TX 7/NY 7/FL 6 superseded. GDP slightly below 2023 ($65.8B). Jobs 250,838 (not 350K)."
+},
+"item8": {
+ "source":"ESA 2026 Essential Facts booklet PDF (parsed) and 2026-data web page",
+ "url":"https://www.theesa.com/wp-content/uploads/2026/06/2026-Essential-Facts-Booklet-05-27-26.pdf ; https://www.theesa.com/resources/essential-facts-about-the-us-video-game-industry/2026-data/",
+ "period":"ESA 2026 report (spending CY2025)",
+ "confidence":"high where stated; medium for chart-parsed items",
+ "us_players":{"value":"212.3 million (ages 5-90)","confidence":"high"},
+ "weekly_play":{"value":"67% of Americans play 1+ hours per week","confidence":"high","notes":"Old 61% replaced."},
+ "avg_age":{"value":"37","confidence":"high"},
+ "age_groups":{"value":"Under 18: 21%; 18-34: 29%; 35-49: 29%; 50+: 20%","confidence":"medium (chart text order; sums to 99%)","notes":"Old 50+ 29% now 20%."},
+ "kids_5_17":{"value":"84% of kids 5-17 play 1+ hr/week (adults 56%), inferred from sorted chart values, not labelled in text","confidence":"low-medium","notes":"Old 76% not confirmed; verify visually."},
+ "benefits":{"value":"No single 'Americans see games as beneficial' figure; adults agree: fun 85%, joy 81%, mental stimulation 79%, stress relief 78%; 70% of parents say games offer more benefits than social media","confidence":"high","notes":"Old 96% not updated."},
+ "consumer_spending_2025":{"value":"$60.7B ($52.3B content, $5.4B hardware, $2.95B accessories)","confidence":"high","notes":"Same as old value."},
+ "years_playing":{"value":"not found - not updated","confidence":"n/a"},
+ "pct_mobile":{"value":"not found as single figure - not updated (old 78%)","confidence":"n/a"},
+ "pct_online":{"value":"not found as single figure; 70% of players 8+ play with others (online or offline) - not updated","confidence":"n/a"},
+ "other":"75% of American parents play; 81% of parent players play with kids."
+}
+}

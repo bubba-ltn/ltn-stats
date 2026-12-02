@@ -1,0 +1,373 @@
+// Builds index.html from original.html by wiring the data to data.json. Run: node build.mjs
+import fs from 'node:fs';
+let h = fs.readFileSync(new URL('./original.html', import.meta.url), 'utf8');
+const rep = (a, b) => { if (!h.includes(a)) throw new Error('missing: ' + a.slice(0, 60)); h = h.replace(a, () => b); };
+
+// 1. Load data.json before anything renders (sync so inline scripts can use it); falls back to the original numbers.
+rep('<style>', `<script>
+window.LIVE = ${fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8')};
+try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Date.now()/600000), false); x.send(); if (x.status === 200) window.LIVE = JSON.parse(x.responseText); } catch (e) {}
+</script>
+<style>`);
+rep('<title>NERD CULTURE STATS // 2024</title>', '<title>NERD CULTURE STATS // LIVE</title>');
+
+// 2. Box office from live data
+rep("const grid = document.getElementById('movie-grid');", `const clean = t => t.replace(/Star Wars: Episode VII - /, 'Star Wars: ');
+const posters = Object.fromEntries(movies.map(m => [m.title, m.tmdb]));
+const directors = Object.fromEntries(movies.map(m => [m.title, m.director]));
+if (LIVE.boxOffice) {
+  movies.length = 0;
+  LIVE.boxOffice.rows.forEach(r => movies.push({ rank: r.rank, title: clean(r.title), year: r.year, director: directors[clean(r.title)] || '', global: r.global, domestic: r.domestic, nerdy: r.nerdy, tmdb: posters[clean(r.title)] }));
+}
+const grid = document.getElementById('movie-grid');`);
+rep('  grid.appendChild(card);', `  const img = card.querySelector('img');
+  const known = (LIVE.images || {})[m.title];
+  img.src = known || m.tmdb || posterFallbacks[i];
+  grid.appendChild(card);`);
+rep('<div class="movie-year">${m.year} · ${m.director}</div>', '<div class="movie-year">${m.year}${m.director ? " · " + m.director : ""}</div>');
+rep('Source: Box Office Mojo / The Numbers, as of 2024', 'Source: <a href="https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/" style="color:inherit">Box Office Mojo</a> · <span id="bo-updated">live</span>');
+rep(/Note: Global gross figures[\s\S]*?qualify\./.exec(h)[0], 'Note: Global gross figures are nominal (not inflation-adjusted). Rankings refresh automatically from Box Office Mojo; the “nerdy” tag is a keyword rule (franchises rooted in comics, sci-fi, fantasy or games).');
+
+// 3. ESA-driven sections: age/race bars, donut
+rep(`{ cat: 'Asian/Pacific Isl.', val: 4 }, { cat: 'Native American', val: 3 }
+  ].forEach`, `{ cat: 'Asian/Pacific Isl.', val: 4 }, { cat: 'Native American', val: 3 }
+  ].map(b => (LIVE.esa && LIVE.esa.ethnicity[b.cat] != null) ? { cat: b.cat, val: LIVE.esa.ethnicity[b.cat] } : b).forEach`);
+rep(`{ cat: 'Ages 50+', val: 29 },`, `{ cat: 'Ages 50+', val: (LIVE.esa && LIVE.esa.players50plus) || 29 },`);
+rep(`        document.getElementById('arc-male').style.strokeDasharray   = '133.2 251.3';
+        document.getElementById('arc-female').style.strokeDasharray = '115.6 251.3';
+        document.getElementById('arc-nb').style.strokeDasharray     = '2.5 251.3';`, `        const gm = LIVE.esa ? LIVE.esa.gender.male : 53, gf = LIVE.esa ? LIVE.esa.gender.female : 46, C = 251.3;
+        const am = C * gm / 100, af = C * gf / 100, an = Math.max(C - am - af, 0);
+        document.getElementById('arc-female').setAttribute('stroke-dashoffset', -am);
+        document.getElementById('arc-nb').setAttribute('stroke-dashoffset', -(am + af));
+        document.getElementById('arc-male').style.strokeDasharray   = am + ' ' + C;
+        document.getElementById('arc-female').style.strokeDasharray = af + ' ' + C;
+        document.getElementById('arc-nb').style.strokeDasharray     = an + ' ' + C;
+        document.querySelectorAll('.legend-val').forEach((el, i) => el.textContent = [gm, gf, Math.round(an / C * 100)][i] + '%');
+        document.querySelector('.donut-svg text').textContent = gm + '%';`);
+
+// 4. Runtime hydration of static text + freshness footer
+rep('</body>', `<script>
+(function () {
+  var L = window.LIVE, e = L.esa;
+  if (e && e.benefits) {
+    var c = document.querySelectorAll('.sentiment-card .sentiment-pct');
+    if (e.benefits.joy) c[0].textContent = e.benefits.joy + '%';
+    if (e.benefits.mental) c[1].textContent = e.benefits.mental + '%';
+    if (e.benefits.stress) c[2].textContent = e.benefits.stress + '%';
+  }
+  var P = L.players, yr = e ? e.edition : null;
+  if (P) {
+    var pct = Math.round(P.millions / 335 * 100);
+    var c0 = document.querySelector('.counter[data-target="190.6"]'); if (c0) c0.dataset.target = P.millions;
+    var hs = document.querySelector('.hero-sub'); if (hs) hs.textContent = hs.textContent.replace('190.6 million', P.millions + ' million');
+    var fn = document.querySelector('.faith-num.gamers'); if (fn) fn.textContent = P.millions + ' Million';
+    var fl = fn && fn.nextElementSibling; if (fl) fl.textContent = 'U.S. video game players (' + P.edition + ', ESA)';
+    var fb = document.querySelector('.faith-bar-fill.gamers'); if (fb) fb.dataset.width = pct;
+    var fs = fn && fn.parentNode.querySelector('.faith-bar-subtext'); if (fs) fs.textContent = pct + '% of U.S. population (335M)';
+    var ch = document.querySelector('.counter[data-target="' + P.millions + '"]'); if (ch) ch.closest('.stat-card').querySelector('.desc').textContent = 'Americans who play video games at least one hour per week in the U.S. (ESA ' + P.edition + ').';
+  }
+  if (yr) {
+    var logo = document.querySelector('.nav-logo'); if (logo) logo.lastChild.textContent = ' NERD CULTURE STATS // ' + yr + ' ';
+    var fl2 = document.querySelector('.footer-logo'); if (fl2) fl2.textContent = 'Nerd Culture Stats // ' + yr;
+    var fnote = document.querySelector('.footer-note'); if (fnote) fnote.innerHTML = "Demographic and sentiment data: ESA's Essential Facts About the U.S. Video Game Industry (" + yr + "). Box office: Box Office Mojo (live). Platform, industry, game-sales and economic figures are from the dated reports cited in each section. theesa.com";
+    var ts = document.querySelector('.hero-tag'); if (ts) ts.textContent = 'Stats to back up the stories · data through ' + yr;
+    document.title = 'NERD CULTURE STATS // ' + yr;
+  }
+  var tag = document.createElement('p');
+  tag.style.cssText = 'text-align:center;font-size:.65rem;color:#888;padding:1rem;letter-spacing:.05em';
+  tag.innerHTML = 'Live data refreshed ' + (L.updated ? new Date(L.updated).toLocaleString() : 'n/a') + (e ? ' · ESA Essential Facts ' + e.edition + ' (<a style="color:inherit" href="' + e.url + '">source</a>)' : '');
+  document.body.appendChild(tag);
+  var bu = document.getElementById('bo-updated'); if (bu && L.updated) bu.textContent = 'refreshed ' + new Date(L.updated).toLocaleDateString();
+})();
+</script>
+</body>`);
+
+// 5. Best-selling games: Circana year-to-date (replaces annual list) + Circana monthly list
+rep('  topGames.forEach((g, i) => {', '  const renderGames = (list, gameGrid) => list.forEach((g, i) => {');
+rep('<span class="game-card-gross-label">Global</span>', '<span class="game-card-gross-label">${g.l1 || "Global"}</span>');
+rep('<span class="game-card-gross-label">U.S. Sales</span>', '<span class="game-card-gross-label">${g.l2 || "U.S. Sales"}</span>');
+rep('    gameGrid.appendChild(card);\n  });', `    if (g.live) { const im = card.querySelector('img'); const u = (LIVE.images || {})[g.title]; if (u) im.src = u; else im.removeAttribute('src'); }
+    gameGrid.appendChild(card);
+  });
+  (function () {
+    const C = LIVE.circana, T = LIVE.topGames;
+    const toCards = (rows, label) => rows.map(r => ({ rank: r.rank, title: r.title, year: label, studio: r.publisher, genre: 'U.S. Best-Seller', l1: 'Rank', globalSales: '#' + r.rank, l2: 'Last Month', usSales: r.last === 'NEW' ? 'NEW' : (r.last ? '#' + r.last : '-'), covers: [''], live: true }));
+    const setText = (sel, re, html) => document.querySelectorAll(sel).forEach(el => { if (re.test(el.textContent)) el.innerHTML = html; });
+    if (C) {
+      const y = C.ytd.year, ml = C.month.label;
+      topGames.length = 0; toCards(C.ytd.rows, 'YTD ' + y).forEach(g => topGames.push(g));
+      setText('.section-label', /Top 10 Best-Selling Games/i, '// Top 10 Best-Selling Games of ' + y + ' · Year to Date');
+      document.getElementById('game-source').innerHTML = 'Source: <a href="' + C.url + '" style="color:inherit">Circana — Top 10 Video Games</a> · Retail + digital, U.S. · year-to-date through ' + ml + ' (posted ' + C.posted + ')';
+      document.getElementById('monthly-label').textContent = '// Top 10 Best-Selling Games · ' + ml;
+      document.getElementById('monthly-source').innerHTML = 'Source: <a href="' + C.url + '" style="color:inherit">Circana — Top 10 Video Games</a> · Retail + digital, U.S. · month ending ' + ml;
+      if (C.spending) {
+        const sp = C.spending, H = LIVE.circanaHistory || {};
+        const prevKey = (function () { const d = new Date(sp.period + ' 1'); d.setMonth(d.getMonth() - 1); return d.toLocaleString('en-US', { month: 'long', year: 'numeric' }); })();
+        const pv = H[prevKey];
+        const money = m => '$' + (m >= 1000 ? (m / 1000).toFixed(2) + 'B' : m + 'M');
+        const chg = (cur, prev) => { if (!prev) return null; const c = Math.round((cur - prev) / prev * 100); return '<span style="font-size:.7em;color:' + (c >= 0 ? 'var(--cyan)' : '#ff6b81') + '">' + (c > 0 ? '+' : '') + c + '%</span>'; };
+        const yoy = c => '<span style="font-size:.7em;color:' + (c >= 0 ? 'var(--cyan)' : '#ff6b81') + '">' + (c > 0 ? '+' : '') + c + '%</span>';
+        const cells = [['Total spend', sp.totalM, 'totalM', sp.totalYoY], ['Content', sp.contentM, 'contentM', sp.contentYoY], ['Hardware', sp.hardwareM, 'hardwareM', sp.hardwareYoY], ['Accessories', sp.accessoriesM, 'accessoriesM', sp.accessoriesYoY]];
+        document.getElementById('monthly-spend').innerHTML = cells.map(x => {
+          const mom = pv ? chg(x[1], pv[x[2]]) : null;
+          return '<div class="sentiment-card visible" style="min-width:0"><div class="sentiment-pct" style="font-size:1.6rem">' + money(x[1]) + ' ' + (mom || yoy(x[3])) + '</div><div class="sentiment-label">' + x[0] + ' · ' + sp.period + ' ' + (mom ? 'vs ' + prevKey : 'vs year ago') + '</div></div>';
+        }).join('');
+        if (pv) { const n = document.createElement('p'); n.style.cssText = 'font-size:.6rem;color:#555;line-height:1.8;letter-spacing:.05em;margin-top:.6rem'; n.textContent = 'Month-over-month change vs ' + prevKey + (H[prevKey] && (LIVE.facts && LIVE.facts.circanaSeed && LIVE.facts.circanaSeed[prevKey]) ? ' (prior-month accessories is derived: total − content − hardware).' : '.'); document.getElementById('monthly-spend').after(n); }
+      }
+      window.__monthlyCards = toCards(C.month.rows, ml);
+    } else if (T) {
+      topGames.length = 0; T.rows.forEach(r => topGames.push({ rank: r.rank, title: r.title, year: T.year, studio: r.developer, genre: 'U.S. Top 10', l1: 'Publisher', globalSales: r.publisher, l2: 'U.S. Rank', usSales: '#' + r.rank + ' of ' + T.year, covers: [''], live: true }));
+      setText('.section-label', /Top 10 Best-Selling Games/i, '// Top 10 Best-Selling Games of ' + T.year);
+      document.getElementById('game-source').innerHTML = 'Source: <a href="' + T.url + '" style="color:inherit">' + T.source + '</a> · ' + T.year;
+    }
+  })();
+  renderGames(topGames, document.getElementById('game-grid'));
+  if (window.__monthlyCards) renderGames(window.__monthlyCards, document.getElementById('monthly-grid'));`);
+rep('<div class="game-grid" id="game-grid"></div>', '<div class="game-grid" id="game-grid"></div>@@GS@@');
+h = h.replace(/@@GS@@\s*<p style="margin-top:1rem;font-size:0\.6rem;color:#555;line-height:1\.8;letter-spacing:0\.05em;">Source: NPD Group[\s\S]*?<\/p>/, `
+      <p id="game-source" style="margin-top:1rem;font-size:0.6rem;color:#555;line-height:1.8;letter-spacing:0.05em;"></p>
+      <div style="margin-top:4rem;">
+        <p class="section-label" id="monthly-label">// Top 10 Best-Selling Games · Month</p>
+        <div class="game-grid" id="monthly-grid"></div>
+        <style>#monthly-spend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:2rem 0 0}@media(max-width:700px){#monthly-spend{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+        <div id="monthly-spend"></div>
+        <p id="monthly-source" style="margin-top:1rem;font-size:0.6rem;color:#555;line-height:1.8;letter-spacing:0.05em;"></p>
+      </div>`);
+if (h.includes('@@GS@@')) throw new Error('source paragraph not replaced');
+
+// 6. GTA VI section (rendered from data.json -> gta), nav links, footer "Powered by"
+const logoSvg = /<svg style="height:24px[\s\S]*?<\/svg>/.exec(h)[0];
+rep('<section id="sentiment">', `<section id="gta6" style="background:linear-gradient(160deg,#1f1030 0%,#16213e 100%);border-top:1px solid var(--muted);">
+  <div class="section-inner" id="gta6-root"></div>
+</section>
+
+<section id="sentiment">`);
+h = h.replace('<li><a href="#sentiment">Sentiment</a></li>', '<li><a href="#gta6">GTA VI</a></li>\n    <li><a href="#sentiment">Sentiment</a></li>');
+h = h.replace('<li><a href="#sentiment" class="nav-close-link">Sentiment</a></li>', '<li><a href="#gta6" class="nav-close-link">GTA VI</a></li>\n  <li><a href="#sentiment" class="nav-close-link">Sentiment</a></li>');
+rep('<style>', `<style>
+  .g6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:2rem 0}
+  .g6-card{background:var(--card);border:1px solid var(--muted);padding:1.4rem}
+  .g6-num{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .g6-lbl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-top:.6rem}
+  .g6-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin:2rem 0}
+  .g6-cols h3{font-family:'Rajdhani',sans-serif;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem}
+  .g6-cols li{font-size:.85rem;line-height:1.7;color:#ddd;margin:0 0 .7rem 1.1rem}
+  .g6-head{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+  .g6-cover{width:150px;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--muted);background:var(--card)}
+  .g6-bar{margin:.8rem 0}.g6-bar .m{display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.3rem}
+  .g6-bar .t{height:12px;background:rgba(255,255,255,.07)}.g6-bar .f{height:100%;background:var(--grad)}
+  .g6-note{font-size:.68rem;color:var(--sub);line-height:1.7;border-left:2px solid var(--magenta);padding-left:1rem;margin:1.5rem 0}
+  .powered{display:flex;justify-content:center;align-items:center;gap:.8rem;padding:2.5rem 1rem 1.5rem;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.25em;font-size:.95rem;color:#fff;text-transform:uppercase;border-top:1px solid var(--muted)}
+`);
+rep('</footer>', `</footer>
+<div class="powered"><span>Powered by</span>${logoSvg.replace('height:24px', 'height:34px')}<span>Love Thy Nerd</span></div>`);
+rep('</body>', `<script>
+(function () {
+  var g = (window.LIVE || {}).gta, root = document.getElementById('gta6-root');
+  if (!g || !root) { var s = document.getElementById('gta6'); if (s) s.style.display = 'none'; return; }
+  var BO = ((window.LIVE.boxOffice || {}).rows || [])[0];
+  var boVal = BO ? parseFloat(BO.global.replace(/[^0-9.]/g, '')) : null;
+  var bars = [{ l: 'GTA VI — day one (company est.)', v: g.official.dayOneRetailUSD, hi: true }];
+  if (BO) bars.push({ l: BO.title + ' — entire box office run', v: boVal });
+  g.comparisons.forEach(function (c) { bars.push({ l: c.label, v: c.usd }); });
+  var max = Math.max.apply(null, bars.map(function (b) { return b.v; }));
+  var cir = g.circana, cirTxt = cir && (cir.ytd || cir.month) ? 'In Circana charts: ' + (cir.month ? 'month #' + cir.month : '') + (cir.ytd ? ' · YTD #' + cir.ytd : '') : 'Not yet in Circana top 10 (latest report covers ' + (cir ? cir.monthLabel : 'n/a') + ', before the Nov 19 launch).';
+  function twitchHtml() {
+    var T = window.LIVE.twitch, fmt = function (n) { return n.toLocaleString('en-US'); };
+    var hd = '<p class="section-label" style="margin-top:2.5rem">// On Twitch right now</p>';
+    if (!T || !T.configured) return hd + '<div class="g6-note">Twitch live data is not connected yet. Add your Twitch app credentials to twitch.config.json and re-run the updater.</div>';
+    if (T.failed || !T.top5) return hd + '<div class="g6-note">Twitch data could not be refreshed on the last update.</div>';
+    var card = function (g, big) {
+      var isG = T.gta && (g.id ? g.id === T.gta.id : g.name === T.gta.name);
+      return '<div class="tw-card' + (big ? ' tw-big' : '') + (isG ? ' tw-gta' : '') + '"><div class="tw-rank">#' + g.rank + '</div>' + (g.art ? '<img src="' + g.art + '" alt="" referrerpolicy="no-referrer">' : '') + '<div class="tw-body"><div class="tw-name">' + g.name + '</div><div class="tw-stats"><div><b>' + fmt(g.viewers) + '</b><span>viewers</span></div>' + (g.channels != null ? '<div><b>' + fmt(g.channels) + '</b><span>channels</span></div>' : '') + '</div></div></div>';
+    };
+    var out = hd + '<style>.tw-card{position:relative;display:flex;gap:1rem;align-items:center;background:var(--card);border:1px solid var(--muted);padding:1rem}.tw-card img{height:96px;aspect-ratio:3/4;object-fit:cover}.tw-big img{height:150px}.tw-rank{position:absolute;top:.5rem;right:.8rem;font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.4rem;color:var(--sub)}.tw-name{font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.4rem}.tw-big .tw-name{font-size:1.8rem}.tw-stats{display:flex;gap:1.4rem}.tw-stats b{display:block;font-family:Rajdhani,sans-serif;font-size:1.4rem;color:var(--cyan)}.tw-big .tw-stats b{font-size:2.4rem}.tw-stats span{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}.tw-gta{border-color:var(--magenta);box-shadow:0 0 0 1px var(--magenta)}.tw-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}</style>';
+    out += card(T.top5[0], true) + '<div class="tw-row">' + T.top5.slice(1).map(function (g) { return card(g, false); }).join('') + '</div>';
+    if (T.gta) {
+      var inTop = T.top5.some(function (g) { return g.id ? g.id === T.gta.id : g.name === T.gta.name; });
+      out += '<p style="font-size:.8rem;color:#ddd;margin-top:1rem"><strong style="color:var(--cyan)">' + T.gta.name + ':</strong> ' + fmt(T.gta.viewers) + ' viewers' + (T.gta.channels != null ? ' across ' + fmt(T.gta.channels) + ' channels' : '') + (inTop ? ' — in the top 5.' : (T.gta.listRank ? ' — #' + T.gta.listRank + ' category on Twitch.' : ' — outside the top 100 categories.')) + '</p>';
+    } else out += '<p style="font-size:.8rem;color:#ddd;margin-top:1rem">Twitch has no category for this game yet.</p>';
+    return out + '<p style="font-size:.6rem;color:#555;margin-top:.8rem">Source: ' + (T.source || 'Twitch') + ' · snapshot ' + new Date(T.asOf).toLocaleString() + ' · viewers per category' + (T.mode === 'scrape' ? ' (Twitch\\'s public pages do not list channel counts)' : '') + ' · refreshes with each data update, not a continuous feed</p>';
+  }
+  var d = new Date(g.releaseDate + 'T12:00:00');
+  root.innerHTML =
+    '<p class="section-label">// Grand Theft Auto VI</p>' +
+    '<div class="g6-head"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><div><h2 class="demo-title">The Biggest<br>Launch Ever.</h2><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p></div></div>' +
+    '<div class="g6-grid">' +
+    '<div class="g6-card"><div class="g6-num">$' + g.official.dayOneRetailUSD + 'B</div><div class="g6-lbl">Day-one retail sales (Rockstar est.)</div></div>' +
+    '<div class="g6-card"><div class="g6-num">' + g.official.preReleaseUnitsM + 'M</div><div class="g6-lbl">Units sold pre-release</div></div>' +
+    '<div class="g6-card"><div class="g6-num">' + g.metacritic + '</div><div class="g6-lbl">Metacritic score</div></div>' +
+    '<div class="g6-card"><div class="g6-num">' + (g.official.dayOneRetailUSD / 0.8).toFixed(1) + '×</div><div class="g6-lbl">GTA V day one (~$0.8B)</div></div></div>' +
+    '<div class="g6-cols"><div><h3>Pre-sales</h3><ul>' + g.preSales.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+    '<div><h3>Launch day</h3><ul>' + g.launchDay.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
+    '<p class="section-label" style="margin-top:2rem">// In context (USD billions)</p>' +
+    bars.map(function (b) { return '<div class="g6-bar"><div class="m"><span>' + b.l + '</span><span>$' + b.v.toFixed(2) + 'B</span></div><div class="t"><div class="f" style="width:' + (b.v / max * 100).toFixed(1) + '%' + (b.hi ? '' : ';opacity:.55') + '"></div></div></div>'; }).join('') +
+    twitchHtml() +
+    '<div class="g6-note"><strong>Independent estimate:</strong> Sensor Tower put digital sales through Nov 19 at about $' + g.independent.revenueUSD + 'B on about ' + g.independent.unitsM + 'M copies (about ' + Math.round(g.independent.ps5Share * 100) + '% PS5). ' + g.independent.note + '<br><br><strong>Read with care:</strong> ' + g.official.note + '</div>' +
+    '<p style="font-size:.78rem;color:#ddd;line-height:1.7"><strong style="color:var(--cyan)">What is next:</strong> ' + g.next + '</p>' +
+    '<p style="font-size:.7rem;color:var(--sub);margin-top:.8rem">' + cirTxt + '</p>' +
+    '<p style="margin-top:1rem;font-size:.6rem;color:#555;line-height:1.8;letter-spacing:.05em">Sources (as of ' + g.asOf + '): ' + g.sources.map(function (s) { return '<a href="' + s.u + '" style="color:inherit">' + s.t + '</a>'; }).join(' · ') + '</p>';
+  var gi = (window.LIVE.images || {})['Grand Theft Auto VI']; if (gi) document.getElementById('g6-cover').src = gi;
+})();
+</script>
+</body>`);
+
+// 7. Facts-driven sections (curated facts.json): platforms, scale, economy, industry, timeline, hero
+rep('  const playerData = [', '  const F0 = (LIVE.facts || null);\n  const playerData = [');
+h = h.replace(/(const playerData = \[[\s\S]*?\];)/, `$1
+  if (F0) { const g = F0.global, b = v => v >= 1 ? v.toFixed(2) + 'B' : Math.round(v * 1000) + 'M';
+    playerData[0] = { name: '📱 Mobile', val: g.mobile.playersB, max: g.mobile.playersB, color: 'var(--magenta)', label: b(g.mobile.playersB) };
+    playerData[1] = { name: '🖥️ PC', val: g.pc.playersB, max: g.mobile.playersB, color: '#7c3aed', label: b(g.pc.playersB) };
+    playerData[2] = { name: '🎮 Console', val: g.console.playersB, max: g.mobile.playersB, color: 'var(--cyan)', label: b(g.console.playersB) }; }`);
+h = h.replace(/(const revenueData = \[[\s\S]*?\];)/, `$1
+  if (F0) { const g = F0.global, d = v => '$$' + v.toFixed(1) + 'B';
+    revenueData[0] = { name: '📱 Mobile', val: g.mobile.revB, max: g.mobile.revB, color: 'var(--magenta)', label: d(g.mobile.revB) };
+    revenueData[1] = { name: '🎮 Console', val: g.console.revB, max: g.mobile.revB, color: 'var(--cyan)', label: d(g.console.revB) };
+    revenueData[2] = { name: '🖥️ PC', val: g.pc.revB, max: g.mobile.revB, color: '#7c3aed', label: d(g.pc.revB) }; }`);
+
+
+// age bars -> motivations (ESA 2026 text)
+h = h.replace(/(\/\/ AGE BARS\s*)\[[\s\S]*?\]\.forEach\(b => \{/, `$1(LIVE.facts ? LIVE.facts.esa.why.map(w => ({ cat: w[0], val: w[1] })) : [
+    { cat: 'Ages 18–34', val: 38 }, { cat: 'Ages 35–49', val: 29 }, { cat: 'Ages 50+', val: 29 }]).forEach(b => {`);
+
+// jobs by state (direct industry jobs, ESA 2026 Economic Impact Report)
+h = h.replace(/(const jobsCont = document\.getElementById\('jobs-bars'\);\s*)\[[\s\S]*?\]\.forEach\(j => \{/, `$1(LIVE.facts ? LIVE.facts.economy.states.map(s => ({ state: s[0], pct: Math.round(s[1] * 10) / 10 })).concat([{ state: 'All Others', pct: Math.round((100 - LIVE.facts.economy.states.reduce((a, s) => a + s[1], 0)) * 10) / 10 }]) : [
+    { state: 'California', pct: 42 }, { state: 'Washington', pct: 8 }, { state: 'Texas', pct: 7 }, { state: 'New York', pct: 7 }, { state: 'Florida', pct: 6 }, { state: 'All Others', pct: 30 }]).forEach(j => {`);
+
+// industry chart
+h = h.replace(/const cmpTotal = [^\n]*\n\s*\[[\s\S]*?\]\.forEach\(\(ind, i\) => \{/, `const FI = LIVE.facts && LIVE.facts.industry.items;
+  const cmpItems = FI ? (function () {
+    const by = n => FI.find(x => x.name === n), mus = by('Global Recorded Music').val, box = by('Global Box Office').val;
+    const sp = ['NFL', 'NBA', 'MLB', 'NHL'].reduce((a, n) => a + by(n).val, 0);
+    const f = v => '$$' + (Math.round(v * 10) / 10) + 'B';
+    const out = [];
+    FI.slice(0, 2).forEach(x => out.push({ name: x.name, val: x.val, type: x.type, label: f(x.val), period: x.period }));
+    out.push({ name: 'Music + Box Office Combined', val: mus + box, type: 'is-music', label: f(mus + box), divider: true });
+    FI.slice(2).forEach(x => out.push({ name: x.name, val: x.val, type: x.type, label: f(x.val), period: x.period }));
+    out.push({ name: 'Top 4 Sports Leagues (Total)', val: sp, type: 'is-sports', label: f(sp), divider: true });
+    return out; })() : [
+    { name: 'Global Video Games', val: 224, type: 'is-gaming', label: '$224B' }, { name: 'Global Streaming (OTT)', val: 95, type: 'is-stream', label: '$95B' }];
+  const CMPMAX = Math.max.apply(null, cmpItems.map(x => x.val));
+  const cmpTotal = FI ? FI.reduce((a, x) => a + x.val, 0) : 224 + 95 + 62.6 + 33 + 29.6 + 23 + 13 + 12.1 + 6.6;
+  cmpItems.forEach((ind, i) => {`);
+rep('data-pct="${(ind.val/224)*100}"', 'data-pct="${(ind.val/CMPMAX)*100}"');
+h = h.replace(/<span class="cmp-name\$\{isG \? ' highlight' : ''\}">\$\{ind\.name\}<\/span>/, `<span class="cmp-name\${isG ? ' highlight' : ''}" title="\${ind.period || ''}">\${ind.name}\${ind.period ? '<small style="display:block;font-size:.55rem;color:var(--sub);opacity:.7">' + ind.period + '</small>' : ''}</span>`);
+
+// --- runtime text hydration for static markup
+rep('</body>', `<script>
+(function () {
+  var F = (window.LIVE || {}).facts; if (!F) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var fmt = function (n, d) { return n.toLocaleString('en-US', { maximumFractionDigits: d == null ? 1 : d }); };
+  var e = F.esa, g = F.global, ec = F.economy, ind = F.industry.items;
+  var byN = function (n) { return ind.filter(function (x) { return x.name === n; })[0].val; };
+
+  // hero
+  var hs = $$('.hero-stat');
+  if (hs[0]) { $('.val', hs[0]).textContent = e.weeklyPct + '%'; $('.lbl', hs[0]).textContent = 'play weekly (ESA ' + e.edition + ')'; }
+  if (hs[1]) { $('.val', hs[1]).textContent = '$' + e.spend2025B + 'B'; $('.lbl', hs[1]).textContent = '2025 U.S. spending'; }
+  if (hs[2]) $('.val', hs[2]).textContent = String(e.avgAge);
+  if (hs[3]) { $('.val', hs[3]).textContent = Math.round(ec.jobs / 1000) + 'K'; $('.lbl', hs[3]).textContent = 'U.S. jobs supported'; }
+  var sub = $('.hero-sub'); if (sub) sub.textContent = fmt(e.playersM) + ' million Americans play video games, and ' + e.weeklyPct + '% play every week. The industry has transformed from a niche hobby into one of the nation\\'s most powerful cultural and economic forces.';
+
+  // key stats cards
+  var cards = $$('#players .stat-card'), set = function (i, target, suffix, title, desc) { var c = cards[i]; if (!c) return; var s = $('.counter', c); s.dataset.target = target; s.dataset.suffix = suffix; $('.title', c).textContent = title; $('.desc', c).textContent = desc; };
+  set(0, e.playersM, 'M', 'U.S. Players', 'Americans aged 5–90 who play video games (ESA ' + e.edition + ' Essential Facts).');
+  set(1, e.avgAge, ' yrs', 'Average Player Age', 'The average U.S. player is ' + e.avgAge + ' years old — gaming is a lifelong habit.');
+  set(2, e.parentsPlayPct, '%', 'Parents Who Play', 'of American parents play video games; ' + e.parentsPlayWithKidsPct + '% of them have played with their children.');
+  set(3, e.playWithOthersPct, '%', 'Play With Others', 'of players 8+ play with others, online or in person.');
+  var BEN = (window.LIVE.esa || {}).benefits || {};
+  set(4, BEN.stress || 78, '%', 'Say Games Relieve Stress', 'of U.S. adults agree video games provide stress relief.');
+  set(5, BEN.mental || 79, '%', 'Say Games Stimulate the Mind', 'of U.S. adults agree video games provide mental stimulation.');
+
+  // "who's playing": replace age bars with motivations (verified text)
+  var ab = $('#age-bars'); if (ab) { $('p', ab).textContent = 'Why Adults Play (ESA ' + e.edition + ')'; }
+  var s1 = $$('.sentiment-card .sentiment-label');
+  if (s1[3]) { s1[3].innerHTML = 'of adults agree<br>games are fun'; $('.sentiment-pct', s1[3].parentNode).textContent = e.funPct + '%'; }
+  if (s1[4]) { s1[4].innerHTML = 'of parents say games offer more<br>benefits than social media'; $('.sentiment-pct', s1[4].parentNode).textContent = e.parentsMoreBenefitsThanSocialPct + '%'; }
+  var sp = $$('#sentiment p').filter(function (p) { return /U\\.S\\. adults overwhelmingly/.test(p.textContent); })[0]; if (sp) sp.textContent = 'U.S. adults overwhelmingly agree that video games provide real social and emotional value (ESA ' + e.edition + ').';
+
+  // platforms
+  var pl = $$('.platform-cards-grid .stat-card'), P = [g.mobile, g.console, g.pc];
+  var tot = g.totalRevB, row = function (c, i, label, val) { var r = $$('.desc > div', c)[i]; if (r) { $$('span', r)[0].textContent = label; $$('span', r)[1].textContent = val; } };
+  var bn = function (v) { return v >= 1 ? v.toFixed(2) + 'B' : Math.round(v * 1000) + 'M'; };
+  pl.forEach(function (c, i) {
+    var p = P[i]; $('.number', c).textContent = bn(p.playersB); $('.title', c).textContent = 'Players Worldwide (' + g.forecastYear + ' forecast)';
+    row(c, 0, 'Global Revenue ' + g.revenueYear, '$' + p.revB + 'B'); row(c, 1, 'Share of Revenue', '~' + Math.round(p.revB / tot * 100) + '%');
+  });
+  row(pl[0], 2, 'Revenue ' + g.forecastYear + ' (forecast)', '$' + g.mobile.forecastRevB + 'B');
+  row(pl[1], 2, 'PS5 Units Shipped', fmt(g.ps5M) + 'M');
+  row(pl[2], 2, 'Steam Peak Users', fmt(g.steamPeakM) + 'M');
+  var pd = $$('.platform-cards-grid .stat-card > div:last-child');
+  if (pd[0]) pd[0].textContent = 'Largest platform by players and revenue, with $' + g.mobile.revB + 'B in ' + g.revenueYear + ' sales. Casual and hypercasual genres dominate; growth is led by Southeast Asia, India and Latin America.';
+  if (pd[1]) pd[1].textContent = 'PlayStation 5 has shipped ' + fmt(g.ps5M) + 'M units; Nintendo Switch has passed ' + fmt(g.switchM) + 'M and Switch 2 is at ' + fmt(g.switch2M) + 'M (as of ' + g.unitsAsOf + ').';
+  if (pd[2]) pd[2].textContent = 'Steam set an all-time concurrent-user record of ' + fmt(g.steamPeakM) + 'M on ' + g.steamPeakDate + '. PC dominates esports, MMORPGs and strategy genres.';
+  $$('#platforms .section-label').forEach(function (el) { if (/Gaming Platforms/.test(el.textContent)) el.textContent = '// Gaming Platforms ' + g.revenueYear + '–' + g.forecastYear; });
+  $$('#platforms p').forEach(function (el) {
+    if (/Platform Comparison/.test(el.textContent)) el.textContent = 'Platform Comparison — players ' + g.forecastYear + ' (forecast) · revenue ' + g.revenueYear;
+    if (/^Sources: Newzoo/.test(el.textContent.trim())) el.innerHTML = 'Sources: <a style="color:inherit" href="' + g.urls[0] + '">Newzoo via PocketGamer.biz</a> · <a style="color:inherit" href="' + g.urls[1] + '">Newzoo via GamesBeat</a> · <a style="color:inherit" href="' + g.urls[2] + '">Nintendo IR</a> · Sony FY2026 Q2 · Steam. Player counts overlap across platforms (a player = played a digital game in the last six months).';
+  });
+  var cn = $('#platforms .compare-note'); if (cn) cn.innerHTML = 'Mobile dominates in players and revenue, but console and PC are far from small: ' + '$' + g.console.revB + 'B and $' + g.pc.revB + 'B in ' + g.revenueYear + '. The global market reached <strong style="color:var(--text)">$' + g.totalRevB + 'B</strong> (+9.1%) and is forecast at $' + g.forecastTotalRevB + 'B in ' + g.forecastYear + '.';
+
+  // scale / faith
+  var dv = $('.img-divider-text'); if (dv) dv.textContent = g.playersB.toFixed(2) + ' Billion';
+  var ds = $('.img-divider-sub'); if (ds) ds.textContent = 'Gamers worldwide (Newzoo ' + g.forecastYear + ' forecast) — more than Christianity\\'s total following';
+  var fg = $('#faith-global'), fu = $('#faith-us');
+  if (fg) {
+    var nums = $$('.faith-num', fg), lbls = $$('.faith-label', fg), bars = $$('.faith-bar-fill', fg), subs = $$('.faith-bar-subtext', fg);
+    nums[0].textContent = g.playersB.toFixed(2) + ' Billion'; lbls[0].textContent = 'Video game players worldwide (' + g.forecastYear + ' forecast, Newzoo)'; bars[0].dataset.width = 100; subs[0].textContent = 'Played a digital game in the last six months';
+    nums[1].textContent = g.christiansB + ' Billion'; lbls[1].textContent = 'Christians worldwide (' + g.christiansYear + ' data, Pew, published 2025)'; bars[1].dataset.width = Math.round(g.christiansB / g.playersB * 100); subs[1].textContent = g.christiansPct + '% of world population · ' + Math.round(g.christiansB / g.playersB * 100) + '% the size of the gamer community';
+    $('.faith-verdict', fg).innerHTML = 'There are <span class="highlight">' + fmt((g.playersB - g.christiansB) * 1000, 0) + ' million more</span> gamers than Christians on Earth, using Newzoo\\'s forecast and Pew\\'s latest global count. Different dates and definitions — treat as an order-of-magnitude comparison.';
+  }
+  if (fu) {
+    var n2 = $$('.faith-num', fu), l2 = $$('.faith-label', fu), b2 = $$('.faith-bar-fill', fu), s2 = $$('.faith-bar-subtext', fu);
+    var pctG = Math.round(e.playersM / g.usPopM * 100);
+    n2[0].textContent = fmt(e.playersM) + ' Million'; l2[0].textContent = 'U.S. video game players (ESA ' + e.edition + ')'; b2[0].dataset.width = pctG; s2[0].textContent = pctG + '% of U.S. population (' + fmt(g.usPopM) + 'M, Census ' + g.usPopYear + ')';
+    n2[1].textContent = g.usChristianAdultPct + '% of adults'; l2[1].textContent = 'U.S. adults who are Christian (Pew RLS 2023–24)'; b2[1].dataset.width = g.usChristianAdultPct; s2[1].textContent = 'Share of U.S. adults, as published by Pew';
+    $('.faith-verdict', fu).innerHTML = 'Roughly <span class="highlight">' + pctG + '%</span> of Americans play video games and <span class="highlight">' + g.usChristianAdultPct + '%</span> of adults identify as Christian — the two shares are now about level. (Different bases: all residents vs. adults.)';
+  }
+  $$('#faith p').forEach(function (el) {
+    if (/Christianity is the world/.test(el.textContent)) el.textContent = 'Christianity is the world\\'s most followed religion with about ' + g.christiansB + ' billion adherents (Pew, ' + g.christiansYear + ' data). The global gaming community is larger — and in the U.S., the two audiences are now about the same size.';
+    if (/^\\s*Sources: ESA/.test(el.textContent)) el.innerHTML = 'Sources: <a style="color:inherit" href="' + e.url + '">ESA Essential Facts ' + e.edition + '</a> · <a style="color:inherit" href="' + g.urls[1] + '">Newzoo ' + g.forecastYear + ' (via GamesBeat)</a> · <a style="color:inherit" href="' + g.urls[3] + '">Pew global religious landscape</a> · <a style="color:inherit" href="' + g.urls[4] + '">Pew Religious Landscape Study</a> · U.S. Census Bureau. "Gamers" = anyone who plays video games; "Christians" = self-identified adherents. These groups overlap.';
+  });
+
+  // economy
+  var eb = $('.eco-big'); if (eb) eb.textContent = '$' + ec.impactB + 'B';
+  var el2 = $('.eco-label'); if (el2) el2.textContent = 'Total economic impact generated by the U.S. video game industry in ' + ec.year + ', contributing $' + ec.gdpB + ' billion to U.S. GDP — while supporting ' + fmt(ec.jobs, 0) + ' American jobs (' + fmt(ec.directJobs, 0) + ' directly in the industry).';
+  var ev = $$('#economy .hero-stat'); if (ev[0]) { $('.val', ev[0]).textContent = '$' + e.spend2025B + 'B'; $('.lbl', ev[0]).textContent = 'Consumer spending 2025'; } if (ev[1]) { $('.val', ev[1]).textContent = '$' + e.contentSpend2025B + 'B'; $('.lbl', ev[1]).textContent = 'Of which: game content'; }
+  $$('#economy p').forEach(function (el) { if (/Jobs by State/.test(el.textContent)) el.textContent = 'Direct Industry Jobs by State (% of ' + fmt(ec.directJobs, 0) + ', ESA ' + ec.year + ')'; });
+
+  // industry comparison
+  var G = ind[0].val, ST = ind[1].val, BX = byN('Global Box Office'), MU = byN('Global Recorded Music');
+  var SP = byN('NFL') + byN('NBA') + byN('MLB') + byN('NHL'), ALL = ind.filter(function (x) { return x.type !== 'is-gaming' && x.type !== 'is-stream'; }).reduce(function (a, x) { return a + x.val; }, 0), diff = G - ALL;
+  var f1 = function (v) { return '$' + (Math.round(v * 10) / 10) + 'B'; };
+  var h2 = $('#compare .demo-title'); if (h2) h2.innerHTML = 'Gaming vs.<br>The Rest.';
+  var cnote = $('#compare .compare-note'); if (cnote) cnote.innerHTML = 'Global video games generated <strong style="color:var(--magenta)">' + f1(G) + '</strong> in ' + g.revenueYear + ' (Newzoo) — about ' + (G / BX).toFixed(1) + '× the global box office and ' + (G / MU).toFixed(1) + '× global recorded music, and well beyond the four major U.S. sports leagues combined (' + f1(SP) + '). Only online video streaming comes close.';
+  var cb = $('.callout-big'); if (cb) cb.textContent = (G / BX).toFixed(1) + '×';
+  var cd = $('.callout-desc'); if (cd) cd.innerHTML = 'Global video game revenue is <strong>' + (G / BX).toFixed(1) + '× larger</strong> than the global box office (' + f1(BX) + ') and <strong>' + (G / MU).toFixed(1) + '× larger</strong> than global recorded music (' + f1(MU) + '). It is <strong>' + (G / SP).toFixed(1) + '× the NFL, NBA, MLB and NHL combined</strong>.';
+  var eq = $('.combined-equation'); if (eq) eq.innerHTML = [['Box Office', BX], ['Music', MU], ['NFL', byN('NFL')], ['NBA', byN('NBA')], ['MLB', byN('MLB')], ['NHL', byN('NHL')]].map(function (x) { return '<span class="eq-item">' + x[0] + '<br><strong>' + f1(x[1]) + '</strong></span>'; }).join('<span class="eq-op">+</span>') + '<span class="eq-op">=</span><span class="eq-total"><strong>' + f1(ALL) + '</strong></span>';
+  var eyb = $('.combined-eyebrow'); if (eyb) eyb.textContent = 'Film, music & U.S. pro sports combined (streaming shown separately)';
+  $$('.verdict-label').forEach(function (el) { if (/Others/i.test(el.textContent)) el.textContent = 'Film + Music + Sports'; });
+  var vo = $('.verdict-num.other'); if (vo) vo.textContent = f1(ALL); var vg = $('.verdict-num.gaming'); if (vg) vg.textContent = f1(G);
+  var vs = $('.verdict-summary'); if (vs) vs.innerHTML = 'Video games generate <strong style="color:var(--magenta)">' + f1(diff) + ' more</strong> than the global box office, all recorded music, and the four major U.S. sports leagues <em>put together</em>. Online video streaming (' + f1(ST) + ', a different measure: subscription + transactional revenue) is charted above but left out of this total.';
+  var cs = $('.compare-source'); if (cs) cs.innerHTML = 'Sources: Newzoo (via PocketGamer.biz) · <a style="color:inherit" href="' + F.industry.urls[0] + '">Gower Street</a> · <a style="color:inherit" href="' + F.industry.urls[1] + '">IFPI Global Music Report 2026</a> · <a style="color:inherit" href="' + F.industry.urls[2] + '">Omdia</a> · Forbes league valuations (NFL, NBA) · <a style="color:inherit" href="' + F.industry.urls[3] + '">MLB 2024 (latest official total)</a> · NHL 2025–26 projection (Bettman). Periods are shown under each bar; sources use different definitions.';
+
+  // timeline
+  var tl = $('.timeline'); if (tl) {
+    var items = $$('.timeline-item', tl);
+    items.forEach(function (it) { var y = $('.timeline-year', it).textContent; if (y === '2024') $('.timeline-fact', it).innerHTML = 'Average player age was <strong>36</strong>. Mobile gaming reached <strong>78%</strong> of U.S. players and online play <strong>90%</strong>. Global player count reached about 3.1 billion.'; if (y === '2025') $('.timeline-fact', it).innerHTML = 'U.S. consumer spending reached <strong>$' + e.spend2025B + ' billion</strong> (+1.4%), led by subscriptions and mobile. Global games revenue passed <strong>$' + g.totalRevB + ' billion</strong> for the first time.'; });
+    var n = items[items.length - 1].cloneNode(true); $('.timeline-year', n).textContent = '2026';
+    var gt = (window.LIVE.gta || {}), gs = gt.official ? ' Grand Theft Auto VI launched Nov 19 with an estimated <strong>$' + gt.official.dayOneRetailUSD + ' billion</strong> in day-one retail sales.' : '';
+    $('.timeline-fact', n).innerHTML = 'ESA reports <strong>' + fmt(e.playersM) + ' million</strong> U.S. players (' + e.weeklyPct + '% play weekly) with an average age of <strong>' + e.avgAge + '</strong>. Steam hit <strong>' + fmt(g.steamPeakM) + ' million</strong> concurrent users and Nintendo Switch 2 passed ' + fmt(g.switch2M) + ' million units.' + gs;
+    tl.appendChild(n); n.classList.add('visible');
+  }
+
+  // footer
+  var fn = $$('.footer-note'); if (fn[0]) fn[0].innerHTML = 'Data: ESA Essential Facts ' + e.edition + ' and ' + ec.year + ' Economic Impact Report (theesa.com) · Circana · Newzoo · Box Office Mojo · Take-Two / Rockstar. Each section lists its own sources and dates.';
+  if (fn[1]) fn[1].innerHTML = 'Religion data: Pew Research Center, Global Religious Landscape (' + g.christiansYear + ' data, published 2025) and Religious Landscape Study 2023–24. pewresearch.org';
+})();
+</script>
+</body>`);
+
+fs.writeFileSync(new URL('./index.html', import.meta.url), h);
+console.log('built', h.length);

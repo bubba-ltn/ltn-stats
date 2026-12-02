@@ -1,0 +1,48 @@
+{
+  "asOf": "2026-12-02",
+  "title": "Grand Theft Auto VI",
+  "developer": "Rockstar Games",
+  "publisher": "Take-Two Interactive",
+  "releaseDate": "2026-11-19",
+  "platforms": "PS5 · Xbox Series X|S (Xbox One via cloud) — no PC version announced",
+  "price": "$80 standard · $100 ultimate",
+  "metacritic": 99,
+  "preorderOpened": "June 25, 2026",
+  "official": {
+    "dayOneRetailUSD": 3.79,
+    "preReleaseUnitsM": 32.5,
+    "note": "Rockstar/Take-Two company estimate of worldwide retail spending through the end of launch day (Nov 19, 2026), announced Nov 20. Some outlets (e.g. Variety) describe the $3.79B as combined pre-order and first-day sales; the release itself separates the 32.5M pre-release units. It is retail spending, not Take-Two revenue — platform holders keep a share. Take-Two declined to give post-launch unit counts."
+  },
+  "independent": {
+    "source": "Sensor Tower",
+    "revenueUSD": 2.36,
+    "unitsM": 24.6,
+    "ps5Share": 0.75,
+    "note": "Digital-only estimate through Nov 19, including pre-orders; measures less than Rockstar's figure."
+  },
+  "comparisons": [
+    { "label": "GTA V — day one (2013)", "usd": 0.8, "note": "company estimate, excluded Japan & Brazil" },
+    { "label": "GTA V — first 3 days", "usd": 1.0, "note": "retail sales" }
+  ],
+  "preSales": [
+    "Pre-orders opened June 25, 2026.",
+    "PlayStation said GTA VI is the most pre-ordered game in the history of its store; it added preloading 9 days early because of demand.",
+    "Sensor Tower estimates the August 'Extended Look' trailer on Netflix drove a sixfold jump in pre-orders.",
+    "Rockstar reports 32.5 million units sold before release — a record across platforms.",
+    "On Take-Two's Nov 9 earnings call, CEO Strauss Zelnick called pre-orders 'unprecedented' but gave no number."
+  ],
+  "launchDay": [
+    "Launched Thursday, Nov 19, 2026 on PS5 and Xbox Series X|S.",
+    "Rockstar estimates $3.79B in worldwide retail sales through the end of launch day — nearly 5x GTA V's ~$800M first day.",
+    "Take-Two calls it a record for entertainment across any medium and the biggest entertainment launch in history.",
+    "Metacritic: 99, tying the highest-rated game of all time; nominated for Game of the Year at The Game Awards.",
+    "GTA series now at nearly 480 million units sold."
+  ],
+  "next": "No official post-launch unit count yet; the next official update is expected with Take-Two's fiscal Q3 results (February 2027). A PC version and the online mode are widely expected in 2027 but unannounced.",
+  "sources": [
+    { "t": "AP via Yahoo Finance — first-day retail sales", "u": "https://ca.finance.yahoo.com/news/sales-grand-theft-auto-vi-160451917.html" },
+    { "t": "Variety — $3.79B first-day sales", "u": "https://variety.com/2026/gaming/news/gta-6-sales-billions-first-day-1236954198/" },
+    { "t": "CNBC — Take-Two sales record", "u": "https://www.cnbc.com/2026/11/20/take-two-sales-as-gta-vi-launches-to-massive-fanfare.html" },
+    { "t": "The Escapist — day-one estimate in context", "u": "https://www.escapistmagazine.com/take-two-estimates-gta-vi-hit-3-79-billion-in-day-one-retail-sales/" }
+  ]
+}

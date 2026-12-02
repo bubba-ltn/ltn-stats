@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NERD CULTURE STATS // 2024</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --lime:    #e040fb;
+    --dark:    #1a1a2e;
+    --mid:     #16213e;
+    --card:    #1f1f3a;
+    --muted:   #3d2e5e;
+    --text:    #ffffff;
+    --sub:     #c084fc;
+    --cyan:    #00e5ff;
+    --purple:  #7c3aed;
+    --magenta: #e040fb;
+    --grad: linear-gradient(135deg, #e040fb 0%, #7c3aed 45%, #00e5ff 100%);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── HERO ───────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 6vw, 6rem);
+    position: relative;
+    overflow: hidden;
+    background: var(--dark);
+    border-bottom: 1px solid var(--muted);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 75% 45%, rgba(224,64,251,0.08) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 15% 85%, rgba(0,229,255,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 50% 10%, rgba(124,58,237,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.012) 3px, rgba(255,255,255,0.012) 4px);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag::after { content: ''; width: 60px; height: 1px; background: linear-gradient(90deg, var(--cyan), transparent); }
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(3rem, 10vw, 10rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 span {
+    display: block;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 40px rgba(224,64,251,0.25));
+  }
+  .hero-sub {
+    max-width: 42ch;
+    margin-top: 2.5rem;
+    font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+    line-height: 1.8;
+    color: var(--sub);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--muted);
+    border: 1px solid var(--muted);
+    margin-top: 4rem;
+    max-width: 100%;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+    position: relative;
+    z-index: 1;
+  }
+  @media(max-width: 700px) { .hero-stat-strip { grid-template-columns: repeat(2, 1fr); } }
+  .hero-stat {
+    background: var(--card);
+    padding: 1.2rem 1.5rem;
+    transition: background 0.2s;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-stat::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--magenta), var(--cyan)); transition: width 0.4s ease; }
+  .hero-stat:hover { background: var(--mid); }
+  .hero-stat:hover::after { width: 100%; }
+  .hero-stat .val { font-family: 'Rajdhani', sans-serif; font-size: clamp(1.1rem, 2vw, 1.75rem); font-weight: 700; color: var(--magenta); white-space: nowrap; }
+  .hero-stat .lbl { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sub); margin-top: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scroll-hint { position: absolute; bottom: 2rem; right: clamp(2rem, 6vw, 6rem); display: flex; align-items: center; gap: 0.75rem; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sub); opacity: 0; animation: fadeIn 1s 1.5s forwards; z-index: 1; }
+  .scroll-hint .line { width: 40px; height: 1px; background: var(--muted); animation: pulse 2s 2s infinite; }
+
+  /* Platform cards — 1 per row on mobile */
+  .platform-cards-grid { grid-template-columns: repeat(3, 1fr); }
+  @media(max-width: 700px) {
+    .platform-cards-grid { grid-template-columns: 1fr !important; }
+  }
+
+  section { padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 6vw, 6rem); overflow-x: hidden; }
+  .section-inner { max-width: 80%; margin: 0 auto; }
+  @media(max-width: 900px) { .section-inner { max-width: 95%; } }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--cyan), transparent); max-width: 80px; }
+
+  /* ── IMAGE BANDS ────────────────────────────────────────── */
+  .img-band { display: grid; gap: 2px; overflow: hidden; }
+  .img-band.cols-3 { grid-template-columns: 2fr 1fr 1fr; }
+  .img-band.cols-2 { grid-template-columns: 1fr 1fr; }
+  @media(max-width: 700px) {
+    .img-band.cols-3, .img-band.cols-2 { grid-template-columns: 1fr; }
+    .img-band figure:not(:first-child) { display: none; }
+  }
+  .img-band figure { position: relative; overflow: hidden; margin: 0; }
+  .img-band figure img { width: 100%; height: 300px; object-fit: cover; display: block; filter: saturate(0.55) brightness(0.7); transition: filter 0.5s, transform 0.6s; }
+  .img-band figure:hover img { filter: saturate(0.9) brightness(0.88); transform: scale(1.03); }
+  .img-band figure figcaption { position: absolute; bottom: 0; left: 0; right: 0; padding: 0.5rem 0.8rem; font-size: 0.52rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); background: linear-gradient(transparent, rgba(0,0,0,0.55)); }
+
+  /* Full-bleed image divider */
+  .img-divider { width: 100%; height: 400px; overflow: hidden; position: relative; border-top: 1px solid var(--muted); border-bottom: 1px solid var(--muted); }
+  .img-divider img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.35) brightness(0.45); display: block; }
+  .img-divider-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,26,46,0.72) 0%, rgba(124,58,237,0.12) 50%, rgba(26,26,46,0.72) 100%);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.6rem;
+  }
+  .img-divider-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 5.5rem);
+    font-weight: 900;
+    background: var(--grad);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    letter-spacing: -0.02em; text-align: center; line-height: 1;
+  }
+  .img-divider-sub { font-size: clamp(0.65rem, 1.2vw, 0.82rem); color: rgba(255,255,255,0.55); letter-spacing: 0.22em; text-transform: uppercase; text-align: center; max-width: 40ch; }
+
+  /* ── COUNTER CARDS ──────────────────────────────────────── */
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--muted); border: 1px solid var(--muted); }
+  @media(max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width: 500px) { .stats-grid { grid-template-columns: 1fr; } }
+  .stat-card { background: var(--card); padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background 0.3s; }
+  .stat-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--magenta), var(--cyan)); transition: width 0.5s ease; }
+  .stat-card:hover { background: var(--mid); }
+  .stat-card:hover::after { width: 100%; }
+  .stat-card .number { font-family: 'Rajdhani', sans-serif; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 900; color: var(--magenta); line-height: 1.1; margin-bottom: 0.5rem; word-break: break-word; }
+  .stat-card .desc { font-size: 0.8rem; line-height: 1.6; color: var(--sub); margin-top: 0.75rem; }
+  .stat-card .title { font-size: 0.9rem; color: var(--text); font-weight: 400; margin-bottom: 0.25rem; }
+
+  /* ── DEMOGRAPHICS ───────────────────────────────────────── */
+  .demo-section { background: linear-gradient(160deg, #16213e 0%, #1a1a2e 100%); }
+  .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .demo-grid > * { min-width: 0; }
+  @media(max-width: 700px) { .demo-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+  .demo-title { font-family: 'Rajdhani', sans-serif; font-size: clamp(1.5rem, 3.5vw, 2.8rem); font-weight: 700; line-height: 1.1; margin-bottom: 2rem; color: var(--text); }
+  .bar-chart { display: flex; flex-direction: column; gap: 1rem; }
+  .bar-row { display: flex; flex-direction: column; gap: 0.4rem; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--sub); }
+  .bar-meta .cat { color: var(--text); }
+  .bar-track { height: 6px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--magenta), var(--cyan)); width: 0; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+  .donut-svg { overflow: visible; width: 100%; max-width: 440px; height: auto; }
+  .donut-legend { display: flex; flex-direction: column; gap: 0.6rem; width: 100%; max-width: 260px; }
+  .legend-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 0.6rem; flex-shrink: 0; }
+  .legend-left { display: flex; align-items: center; }
+  .legend-val { color: var(--cyan); }
+  .donut-arc { stroke-dasharray: 0 251.2; transition: stroke-dasharray 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+  /* ── GAMERS vs CHRISTIANS ───────────────────────────────── */
+  .compare-faith { background: linear-gradient(160deg, #1f1030 0%, #16213e 100%); border-top: 1px solid var(--muted); }
+  .faith-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media(max-width: 800px) { .faith-grid { grid-template-columns: 1fr; } }
+  .faith-panel { background: var(--card); border: 1px solid var(--muted); padding: 2rem; position: relative; overflow: hidden; }
+  .faith-panel::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--magenta), var(--cyan)); }
+  .faith-scope { font-family: 'Rajdhani', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1.5rem; }
+  .faith-row { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.4rem; }
+  .faith-icon { font-size: 1.4rem; flex-shrink: 0; width: 2rem; text-align: center; margin-top: 0.1rem; }
+  .faith-info { flex: 1; }
+  .faith-num { font-family: 'Rajdhani', sans-serif; font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 900; line-height: 1; }
+  .faith-num.gamers { color: var(--magenta); }
+  .faith-num.christians { color: #a78bfa; }
+  .faith-label { font-size: 0.7rem; color: var(--sub); margin-top: 0.25rem; }
+  .faith-bar-track { height: 4px; background: rgba(255,255,255,0.1); margin-top: 0.5rem; }
+  .faith-bar-subtext { font-size: 0.58rem; color: var(--sub); margin-top: 0.35rem; }
+  .faith-bar-fill { height: 100%; width: 0; transition: width 1.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .faith-bar-fill.gamers { background: linear-gradient(90deg, var(--magenta), var(--cyan)); }
+  .faith-bar-fill.christians { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+  .faith-divider { height: 1px; background: var(--muted); margin: 1.2rem 0; }
+  .faith-verdict { background: rgba(224,64,251,0.05); border: 1px solid rgba(224,64,251,0.18); padding: 1rem 1.2rem; margin-top: 1.5rem; font-size: 0.78rem; line-height: 1.75; color: var(--sub); }
+  .faith-verdict strong { color: var(--text); }
+  .faith-verdict .highlight { color: var(--magenta); font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.05rem; }
+
+  /* ── TIMELINE ───────────────────────────────────────────── */
+  .timeline-section { border-top: 1px solid var(--muted); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--muted); }
+  .timeline-item { position: relative; padding: 0 0 3rem 2rem; opacity: 0; transform: translateX(-10px); transition: opacity 0.6s, transform 0.6s; }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-item::before { content: ''; position: absolute; left: -0.3rem; top: 0.3rem; width: 7px; height: 7px; background: var(--magenta); }
+  .timeline-year { font-family: 'Rajdhani', sans-serif; font-size: 0.7rem; color: var(--cyan); letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .timeline-fact { font-size: 0.88rem; line-height: 1.7; color: var(--sub); }
+  .timeline-fact strong { color: var(--text); }
+
+  /* ── SENTIMENT ──────────────────────────────────────────── */
+  .sentiment-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--muted); border: 1px solid var(--muted); margin-top: 2rem; }
+  .sentiment-card { background: var(--card); padding: 2rem 1.5rem; text-align: center; transition: background 0.3s; }
+  .sentiment-card:hover { background: var(--mid); }
+  .sentiment-pct { font-family: 'Rajdhani', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; color: var(--magenta); margin-bottom: 0.5rem; }
+  .sentiment-label { font-size: 0.72rem; line-height: 1.6; color: var(--sub); letter-spacing: 0.05em; }
+  .games-list { display: flex; flex-direction: column; }
+  .game-row { display: flex; align-items: center; padding: 1.2rem 0; border-bottom: 1px solid var(--muted); gap: 1.5rem; transition: padding-left 0.2s; cursor: default; }
+  .game-row:hover { padding-left: 0.75rem; }
+  .game-row:hover .game-title { color: var(--cyan); }
+  .game-rank { font-family: 'Rajdhani', sans-serif; font-size: 0.65rem; color: var(--muted); width: 1.5rem; flex-shrink: 0; }
+  .game-title { font-size: 0.9rem; flex: 1; transition: color 0.2s; }
+  .game-genre { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sub); border: 1px solid var(--muted); padding: 0.2rem 0.5rem; }
+
+  /* ── ECONOMY ────────────────────────────────────────────── */
+  .eco-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  @media(max-width: 700px) { .eco-wrap { grid-template-columns: 1fr; gap: 2rem; } }
+  .eco-big { font-family: 'Rajdhani', sans-serif; font-size: clamp(3rem, 8vw, 7rem); font-weight: 900; line-height: 0.9; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .eco-label { font-size: 0.8rem; color: var(--sub); margin-top: 1rem; line-height: 1.7; max-width: 36ch; }
+  .jobs-bars { display: flex; flex-direction: column; gap: 1.2rem; }
+  .job-row-label { display: flex; justify-content: space-between; font-size: 0.72rem; margin-bottom: 0.35rem; }
+  .job-state { color: var(--text); }
+  .job-pct { color: var(--cyan); }
+  .job-bar-track { height: 4px; background: rgba(255,255,255,0.1); }
+  .job-bar-fill { height: 100%; background: linear-gradient(90deg, var(--magenta), var(--cyan)); width: 0; transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+  /* ── INDUSTRY COMPARE ───────────────────────────────────── */
+  .compare-section { border-top: 1px solid var(--muted); }
+  .compare-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+  @media(max-width: 700px) { .compare-intro { grid-template-columns: 1fr; gap: 1.5rem; } }
+  .compare-note { font-size: 0.75rem; color: var(--sub); line-height: 1.8; max-width: 44ch; }
+  .compare-chart { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
+  .cmp-row { display: grid; grid-template-columns: 160px 1fr 80px; align-items: center; gap: 1rem; opacity: 0; transform: translateX(-12px); transition: opacity 0.5s, transform 0.5s; }
+  .cmp-row.visible { opacity: 1; transform: translateX(0); }
+  .cmp-name { font-size: 0.72rem; color: var(--sub); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmp-name.highlight { color: var(--magenta); }
+  .cmp-track { height: 35px; background: rgba(255,255,255,0.07); position: relative; overflow: visible; }
+  .cmp-fill { height: 100%; width: 0; transition: width 1.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; padding-left: 0.6rem; font-size: 0.75rem; letter-spacing: 0.08em; white-space: nowrap; overflow: visible; color: #fff; }
+  .cmp-fill.is-gaming { background: linear-gradient(90deg, var(--magenta), var(--cyan)); color: #fff; font-weight: 700; }
+  .cmp-fill.is-other  { background: #2a1f4a; color: #a78bfa; }
+  .cmp-fill.is-sports { background: #251a45; color: #a78bfa; }
+  .cmp-fill.is-music  { background: #201540; color: #c084fc; }
+  .cmp-fill.is-stream { background: #152050; color: #67e8f9; }
+  .cmp-val { font-family: 'Rajdhani', sans-serif; font-size: 0.7rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .cmp-val.highlight { color: var(--magenta); }
+  .cmp-divider { height: 1px; background: var(--muted); margin: 0.4rem 0; grid-column: 1 / -1; opacity: 0.4; }
+  .compare-callout { margin-top: 3.5rem; border: 1px solid var(--lime); padding: 2rem 2.5rem; display: flex; gap: 3rem; flex-wrap: wrap; align-items: center; background: rgba(224,64,251,0.08); }
+  .callout-big { font-family: 'Rajdhani', sans-serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; white-space: nowrap; }
+  .callout-desc { font-size: 0.82rem; line-height: 1.7; color: var(--sub); flex: 1; }
+  .callout-desc strong { color: var(--text); }
+  .combined-summary { margin-top: 3rem; border: 1px solid var(--muted); padding: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  @media(max-width: 800px) { .combined-summary { grid-template-columns: 1fr; gap: 2rem; } }
+  .combined-eyebrow { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--sub); margin-bottom: 1.5rem; }
+  .combined-equation { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .eq-item { font-size: 0.65rem; text-align: center; line-height: 1.5; color: var(--sub); border: 1px solid var(--muted); padding: 0.4rem 0.6rem; }
+  .eq-item strong { display: block; color: var(--text); font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; }
+  .eq-op { font-family: 'Rajdhani', sans-serif; font-size: 0.8rem; color: var(--muted); flex-shrink: 0; }
+  .eq-total { font-family: 'Rajdhani', sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--text); padding-left: 0.5rem; }
+  .verdict-vs { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .verdict-col { flex: 1; }
+  .verdict-col:last-child { text-align: right; }
+  .verdict-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sub); margin-bottom: 0.4rem; }
+  .verdict-num { font-family: 'Rajdhani', sans-serif; font-size: clamp(1.4rem, 2.5vw, 2.2rem); font-weight: 900; line-height: 1; }
+  .verdict-num.other { color: var(--text); }
+  .verdict-num.gaming { color: var(--magenta); }
+  .verdict-divider { font-family: 'Rajdhani', sans-serif; font-size: 0.7rem; font-weight: 900; color: var(--sub); border: 1px solid var(--muted); padding: 0.4rem 0.6rem; flex-shrink: 0; }
+  .verdict-summary { font-size: 0.8rem; line-height: 1.8; color: var(--sub); border-top: 1px solid var(--muted); padding-top: 1.2rem; }
+  .verdict-summary strong { color: var(--text); }
+  .compare-source { margin-top: 1.5rem; font-size: 0.6rem; color: #555; letter-spacing: 0.05em; line-height: 1.8; }
+
+  /* ── GAME CARDS (top 10 grid) ───────────────────────────── */
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--muted);
+    border: 1px solid var(--muted);
+    margin-top: 2rem;
+  }
+  @media(max-width: 1100px) { .game-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media(max-width: 850px)  { .game-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media(max-width: 600px)  { .game-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .game-card {
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .game-card:hover { background: var(--mid); }
+  .game-card:hover .game-cover img { filter: saturate(0.85) brightness(0.9); transform: scale(1.05); }
+
+  .game-card-rank {
+    position: absolute;
+    top: 0.6rem; left: 0.6rem;
+    z-index: 2;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: rgba(26,26,46,0.85);
+    border: 1px solid var(--muted);
+    padding: 0.2rem 0.45rem;
+    letter-spacing: 0.08em;
+    color: var(--sub);
+    backdrop-filter: blur(4px);
+  }
+
+  .game-cover {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--mid);
+    position: relative;
+  }
+  .game-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.7) brightness(0.82);
+    transition: filter 0.4s, transform 0.5s;
+  }
+  .game-cover::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(transparent, var(--card));
+    pointer-events: none;
+  }
+  .game-card:hover .game-cover::after { background: linear-gradient(transparent, var(--mid)); }
+
+  .game-card-info { padding: 0.8rem 0.85rem 1rem; flex: 1; display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .game-card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(0.72rem, 1.05vw, 0.9rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .game-card-meta {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sub);
+    opacity: 0.8;
+    line-height: 1.5;
+  }
+
+  .game-card-gross-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--muted);
+  }
+  .game-card-gross-item { display: flex; justify-content: space-between; align-items: baseline; }
+  .game-card-gross-label { font-size: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); opacity: 0.7; }
+  .game-card-gross-val { font-family: 'Rajdhani', sans-serif; font-size: 0.76rem; font-weight: 700; color: var(--cyan); }
+
+  .game-genre-tag {
+    display: inline-block;
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--magenta);
+    border: 1px solid rgba(224,64,251,0.3);
+    padding: 0.15rem 0.4rem;
+    margin-top: 0.3rem;
+    width: fit-content;
+  }
+
+  /* ── BOX OFFICE SECTION ─────────────────────────────────── */
+  .boxoffice-section { border-top: 1px solid var(--muted); background: linear-gradient(160deg, #16213e 0%, #1a1a2e 100%); }
+
+  .boxoffice-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 3rem;
+  }
+  @media(max-width: 700px) { .boxoffice-intro { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+  .boxoffice-note { font-size: 0.78rem; color: var(--sub); line-height: 1.8; max-width: 44ch; }
+  .boxoffice-note strong { color: var(--text); }
+
+  .movie-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--muted);
+    border: 1px solid var(--muted);
+  }
+  @media(max-width: 1100px) { .movie-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media(max-width: 850px)  { .movie-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media(max-width: 600px)  { .movie-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .movie-card {
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .movie-card:hover { background: var(--mid); }
+  .movie-card:hover .movie-poster img { filter: saturate(0.85) brightness(0.9); transform: scale(1.05); }
+
+  /* Rank badge */
+  .movie-rank {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    z-index: 2;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: rgba(26,26,46,0.85);
+    border: 1px solid var(--muted);
+    padding: 0.2rem 0.45rem;
+    letter-spacing: 0.08em;
+    color: var(--sub);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Nerdy badge */
+  .movie-nerdy-badge {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 2;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid var(--magenta);
+    background: rgba(224,64,251,0.18);
+    color: var(--magenta);
+    backdrop-filter: blur(4px);
+    display: none; /* shown via JS when nerdy:true */
+  }
+  .movie-card.is-nerdy .movie-nerdy-badge { display: block; }
+  .movie-card.is-nerdy .movie-rank { border-color: var(--magenta); color: var(--magenta); }
+  .movie-card.is-nerdy::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(224,64,251,0.25);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .movie-poster {
+    width: 100%;
+    aspect-ratio: 2/3;
+    overflow: hidden;
+    background: var(--mid);
+    position: relative;
+  }
+  .movie-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.7) brightness(0.82);
+    transition: filter 0.4s, transform 0.5s;
+  }
+  /* Non-nerdy movies: fully greyscale */
+  .movie-card:not(.is-nerdy) .movie-poster img {
+    filter: saturate(0) brightness(0.72);
+  }
+  .movie-card:not(.is-nerdy):hover .movie-poster img {
+    filter: saturate(0) brightness(0.82);
+    transform: scale(1.05);
+  }
+  /* Gradient fade from poster into card */
+  .movie-poster::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(transparent, var(--card));
+    pointer-events: none;
+  }
+  .movie-card:hover .movie-poster::after { background: linear-gradient(transparent, var(--mid)); }
+
+  .movie-info { padding: 0.8rem 0.85rem 1rem; flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+
+  .movie-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(0.75rem, 1.1vw, 0.92rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .movie-card.is-nerdy .movie-title { color: var(--magenta); }
+
+  .movie-year {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sub);
+  }
+
+  .movie-gross-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--muted);
+  }
+
+  .movie-gross-item { display: flex; justify-content: space-between; align-items: baseline; }
+  .movie-gross-label { font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); opacity: 0.7; }
+  .movie-gross-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+  .movie-card.is-nerdy .movie-gross-val { color: var(--magenta); }
+
+  /* Legend strip */
+  .boxoffice-legend {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--muted);
+    background: rgba(255,255,255,0.02);
+    font-size: 0.7rem;
+    color: var(--sub);
+    flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.5rem; }
+  .legend-swatch-nerdy {
+    width: 10px; height: 10px;
+    border: 1px solid var(--magenta);
+    background: rgba(224,64,251,0.18);
+    flex-shrink: 0;
+  }
+  .legend-swatch-other {
+    width: 10px; height: 10px;
+    border: 1px solid var(--muted);
+    background: var(--card);
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--muted); padding: 3rem clamp(2rem, 6vw, 6rem); display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  .footer-right { display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-logo { font-family: 'Rajdhani', sans-serif; font-size: 0.8rem; font-weight: 700; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 0.1em; }
+  .footer-note { font-size: 0.65rem; color: var(--sub); line-height: 1.7; max-width: 50ch; text-align: right; }
+  @media(max-width: 600px) {
+    footer { flex-direction: column; align-items: center; text-align: center; }
+    .footer-right { align-items: center; }
+    .footer-note { text-align: center; }
+  }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 150; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem clamp(2rem, 6vw, 6rem); border-bottom: 1px solid transparent; transition: background 0.3s, border-color 0.3s; }
+  nav.scrolled { background: rgba(26,26,46,0.96); border-color: var(--muted); backdrop-filter: blur(12px); }
+  .nav-logo { font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
+  .nav-links { list-style: none; }
+  .nav-links a { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sub); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cyan); }
+  /* Desktop list — visible inline in nav */
+  .nav-links-desktop { display: flex; gap: 2rem; }
+  /* Mobile overlay — hidden by default, lives at body level */
+  .nav-links-mobile {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(26,26,46,0.98);
+    backdrop-filter: blur(16px);
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-12px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .nav-links-mobile.open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+  .nav-links-mobile a {
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    color: var(--sub);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s ease, transform 0.4s ease, color 0.2s;
+  }
+  .nav-links-mobile.open a { opacity: 1; transform: translateY(0); }
+  .nav-links-mobile.open li:nth-child(1) a { transition-delay: 0.08s; }
+  .nav-links-mobile.open li:nth-child(2) a { transition-delay: 0.13s; }
+  .nav-links-mobile.open li:nth-child(3) a { transition-delay: 0.18s; }
+  .nav-links-mobile.open li:nth-child(4) a { transition-delay: 0.23s; }
+  .nav-links-mobile.open li:nth-child(5) a { transition-delay: 0.28s; }
+  .nav-links-mobile.open li:nth-child(6) a { transition-delay: 0.33s; }
+  .nav-links-mobile.open li:nth-child(7) a { transition-delay: 0.38s; }
+  .nav-links-mobile.open li:nth-child(8) a { transition-delay: 0.43s; }
+  .nav-links-mobile.open a:hover { color: var(--cyan); }
+  @media(max-width: 700px) {
+    .nav-links-desktop { display: none; }
+  }
+  @media(min-width: 701px) {
+    .nav-links-mobile { display: none !important; }
+  }
+
+  /* Hamburger button */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    position: fixed;
+    top: 1.2rem;
+    right: clamp(2rem, 6vw, 6rem);
+    z-index: 201;
+  }
+  .nav-hamburger span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--sub);
+    transition: transform 0.3s, opacity 0.3s, background 0.2s;
+    transform-origin: center;
+  }
+  .nav-hamburger:hover span { background: var(--cyan); }
+  /* X state when open */
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  @media(max-width: 700px) { .nav-hamburger { display: flex; } }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  @keyframes pulse { 0%,100% { opacity:0.4; } 50% { opacity:1; } }
+  .counter { display: inline-block; }
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg style="height:24px;width:auto;display:inline-block;vertical-align:middle;flex-shrink:0;fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" viewBox="0 0 2000 1991" xmlns="http://www.w3.org/2000/svg">
+      <g transform="matrix(1,0,0,1,0,-4.934211)">
+        <g transform="matrix(13.422819,0,0,13.356588,1584.563758,434.348508)">
+          <path d="M0,84.7C0,85.8 -0.7,86.6 -1.8,86.6L-13,86.6C-13.6,86.6 -14.2,86.2 -14.6,85.5L-25.3,61.5C-25.8,60.4 -27.5,60.7 -27.5,62L-27.5,84.8C-27.5,85.9 -28.2,86.7 -29.3,86.7L-40.7,86.7C-41.7,86.7 -42.5,85.9 -42.5,84.8L-42.5,20.9C-42.5,19.9 -41.7,19.2 -40.8,19.2L-29,19.2C-28.4,19.2 -27.8,19.6 -27.5,20.1L-17.5,43.2C-17,44.3 -15.3,44 -15.3,42.7L-15.3,-0.3C-15.3,-1.3 -14.5,-2 -13.6,-2L-2.1,-2C-1.1,-2 -0.3,-1.2 -0.3,-0.2L0,-0.2L0,84.7ZM-49.6,15.2L-49.6,63.7C-49.6,64.8 -50.3,65.6 -51.3,65.6L-62.9,65.6C-63.9,65.6 -64.7,64.8 -64.7,63.7L-64.7,15.2C-64.7,13.6 -66,12.3 -67.6,12.3L-85.2,12.3C-86.2,12.3 -87,11.5 -87,10.4L-87,-0.2C-87,-1.2 -86.2,-1.9 -85.3,-1.9L-23.5,-1.9C-22.4,-1.9 -21.6,-1.2 -21.6,-0.2L-21.6,10.4C-21.6,11.37 -22.35,12.24 -23.4,12.3L-46.7,12.3C-48.3,12.3 -49.6,13.6 -49.6,15.2M-49.7,84.7C-49.7,85.8 -50.4,86.6 -51.5,86.6L-85.3,86.6C-86.3,86.6 -87.1,85.8 -87.1,84.7L-87.1,20.8C-87.1,19.8 -86.3,19.1 -85.4,19.1L-74,19.1C-73,19.1 -72.2,19.9 -72.2,20.9L-72.2,69.1C-72.2,70.8 -70.8,72.1 -69.2,72.1L-51.6,72.1C-51.1,72.1 -49.8,72.3 -49.8,74L-49.7,74L-49.7,84.7ZM-28.25,-32.15L-58.85,-32.15C-108.05,-32.15 -118.05,-22.15 -118.05,27.05L-118.05,57.65C-118.05,106.85 -108.05,116.85 -58.85,116.85L-28.25,116.85C20.95,116.85 30.95,106.85 30.95,57.65L30.95,27.05C30.95,-22.15 20.95,-32.15 -28.25,-32.15" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+      </g>
+    </svg>
+    NERD CULTURE STATS // 2024
+  </a>
+  <ul class="nav-links nav-links-desktop">
+    <li><a href="#players">Players</a></li>
+    <li><a href="#demographics">Demographics</a></li>
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#faith">Scale</a></li>
+    <li><a href="#sentiment">Sentiment</a></li>
+    <li><a href="#economy">Economy</a></li>
+    <li><a href="#boxoffice">Box Office</a></li>
+    <li><a href="#compare">VS. Industry</a></li>
+    <li><a href="#history">History</a></li>
+  </ul>
+</nav>
+
+<!-- Hamburger button — at body level so it's never trapped by nav stacking context -->
+<button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- Mobile nav overlay — at body level, outside nav stacking context -->
+<ul class="nav-links nav-links-mobile" id="nav-links">
+  <li><a href="#players" class="nav-close-link">Players</a></li>
+  <li><a href="#demographics" class="nav-close-link">Demographics</a></li>
+  <li><a href="#platforms" class="nav-close-link">Platforms</a></li>
+  <li><a href="#faith" class="nav-close-link">Scale</a></li>
+  <li><a href="#sentiment" class="nav-close-link">Sentiment</a></li>
+  <li><a href="#economy" class="nav-close-link">Economy</a></li>
+  <li><a href="#boxoffice" class="nav-close-link">Box Office</a></li>
+  <li><a href="#compare" class="nav-close-link">VS. Industry</a></li>
+  <li><a href="#history" class="nav-close-link">History</a></li>
+</ul>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <p class="hero-tag">Stats to back up the stories</p>
+  <h1>Nerd Culture<span>Matters.</span></h1>
+  <p class="hero-sub">190.6 million Americans play video games every week. The industry has transformed from a niche hobby into one of the nation's most powerful cultural and economic forces.</p>
+  <div class="hero-stat-strip">
+    <div class="hero-stat"><div class="val">61%</div><div class="lbl">of Americans play</div></div>
+    <div class="hero-stat"><div class="val">$60.7B</div><div class="lbl">2025 spending</div></div>
+    <div class="hero-stat"><div class="val">36</div><div class="lbl">Average player age</div></div>
+    <div class="hero-stat"><div class="val">350K</div><div class="lbl">U.S. jobs supported</div></div>
+  </div>
+  <div class="scroll-hint"><span class="line"></span>Scroll to explore</div>
+</section>
+
+<!-- IMAGE BAND 1 -->
+<div class="img-band cols-3">
+  <figure>
+    <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&q=80&fit=crop" alt="Gaming setup with RGB lighting">
+  </figure>
+  <figure>
+    <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600&q=80&fit=crop" alt="Game controller close-up">
+  </figure>
+  <figure>
+    <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80&fit=crop" alt="Esports arena">
+  </figure>
+</div>
+
+<!-- KEY STATS -->
+<section id="players">
+  <div class="section-inner">
+    <p class="section-label">// Key Statistics</p>
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="number"><span class="counter" data-target="190.6" data-suffix="M">0</span></div>
+        <div class="title">Weekly Players</div>
+        <div class="desc">Americans aged 5–90 who play video games at least one hour per week in the U.S.</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="number"><span class="counter" data-target="17" data-suffix=" yrs">0</span></div>
+        <div class="title">Average Play History</div>
+        <div class="desc">The average adult gamer has been playing for 17 years — video games are a lifelong habit.</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="number"><span class="counter" data-target="78" data-suffix="%">0</span></div>
+        <div class="title">Mobile Gamers</div>
+        <div class="desc">Players who game on mobile devices in 2024, up from just 33% in 2012.</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="number"><span class="counter" data-target="90" data-suffix="%">0</span></div>
+        <div class="title">Online Players</div>
+        <div class="desc">Nearly 9 in 10 players enjoy some form of online gameplay — up from 18% in 1999.</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="number"><span class="counter" data-target="29" data-suffix="%">0</span></div>
+        <div class="title">Players 50+</div>
+        <div class="desc">Almost a third of all players are 50 or older, up from just 9% in 1999.</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="number"><span class="counter" data-target="96" data-suffix="%">0</span></div>
+        <div class="title">See Games as Beneficial</div>
+        <div class="desc">Of all Americans — including non-players — who recognize the positive value of video games.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMOGRAPHICS -->
+<section class="demo-section" id="demographics">
+  <div class="section-inner">
+    <p class="section-label">// Who's Playing</p>
+    <div class="demo-grid">
+      <div>
+        <h2 class="demo-title reveal">Players Span Every<br>Age & Background.</h2>
+        <div class="bar-chart" id="age-bars">
+          <p style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sub);margin-bottom:0.5rem;">Age Groups</p>
+        </div>
+        <div style="margin-top:2.5rem;" class="bar-chart" id="race-bars">
+          <p style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sub);margin-bottom:0.5rem;">Ethnicity of Adult Players</p>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sub);margin-bottom:1.5rem;">Gender Split</p>
+        <div class="donut-wrap reveal" id="donut-section">
+          <svg class="donut-svg" viewBox="0 0 120 120">
+            <!-- circumference = 2π×40 = 251.3 -->
+            <!-- Male 53%: arc=133.2, starts at 0 (top after rotate-90) -->
+            <!-- Female 46%: arc=115.6, starts after male -->
+            <!-- NB 1%: arc=2.5, starts after female -->
+            <circle cx="60" cy="60" r="40" fill="none" stroke="var(--muted)" stroke-width="18"/>
+            <circle id="arc-male" class="donut-arc" cx="60" cy="60" r="40" fill="none"
+              stroke="var(--lime)" stroke-width="18"
+              stroke-dasharray="0 251.3"
+              stroke-dashoffset="0"
+              transform="rotate(-90 60 60)"/>
+            <circle id="arc-female" class="donut-arc" cx="60" cy="60" r="40" fill="none"
+              stroke="#7c3aed" stroke-width="18"
+              stroke-dasharray="0 251.3"
+              stroke-dashoffset="-133.2"
+              transform="rotate(-90 60 60)"/>
+            <circle id="arc-nb" class="donut-arc" cx="60" cy="60" r="40" fill="none"
+              stroke="#3d2e5e" stroke-width="18"
+              stroke-dasharray="0 251.3"
+              stroke-dashoffset="-248.8"
+              transform="rotate(-90 60 60)"/>
+            <text x="60" y="56" text-anchor="middle" fill="var(--magenta)" font-family="Rajdhani,sans-serif" font-size="7" font-weight="900">53%</text>
+            <text x="60" y="70" text-anchor="middle" fill="var(--sub)" font-family="Inter,sans-serif" font-size="3">identify male</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-row"><div class="legend-left"><span class="legend-dot" style="background:var(--lime)"></span><span>Male</span></div><span class="legend-val">53%</span></div>
+            <div class="legend-row"><div class="legend-left"><span class="legend-dot" style="background:#7c3aed"></span><span>Female</span></div><span class="legend-val">46%</span></div>
+            <div class="legend-row"><div class="legend-left"><span class="legend-dot" style="background:#3d2e5e"></span><span>Non-binary / Other</span></div><span class="legend-val">1%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMING PLATFORMS -->
+<section id="platforms" style="background:linear-gradient(160deg,#1a1a2e 0%,#16213e 100%);border-top:1px solid var(--muted);">
+  <div class="section-inner">
+    <p class="section-label">// Gaming Platforms 2024</p>
+    <div class="compare-intro">
+      <h2 class="demo-title reveal">Where the<br>World Plays.</h2>
+      <p class="compare-note reveal">
+        Mobile dominates by sheer player count, but console and PC command a disproportionate share of revenue and engagement. All three platforms grew in 2024 — the audience isn't fragmented, it's <strong style="color:var(--text)">multi-platform</strong>.
+      </p>
+    </div>
+
+    <!-- PLATFORM STAT CARDS -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--muted);border:1px solid var(--muted);margin-bottom:3rem;" class="platform-cards-grid">
+
+      <!-- MOBILE -->
+      <div class="stat-card reveal" style="border-top:2px solid var(--magenta);">
+        <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--magenta);margin-bottom:1rem;">📱 Mobile</div>
+        <div class="number" style="font-size:clamp(1.8rem,3vw,2.8rem);">3.09B</div>
+        <div class="title">Players Worldwide</div>
+        <div class="desc" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--muted);">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;"><span>Global Revenue</span><span style="color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;">$92.6B</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;"><span>Share of Revenue</span><span style="color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;">~41%</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>U.S. Mobile Players</span><span style="color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;">78%</span></div>
+        </div>
+        <div style="font-size:0.65rem;color:var(--sub);margin-top:1rem;line-height:1.6;">Largest platform by player count globally. Driven by Southeast Asia, India & Latin America. Casual and hypercasual genres dominate.</div>
+      </div>
+
+      <!-- CONSOLE -->
+      <div class="stat-card reveal" style="border-top:2px solid var(--cyan);">
+        <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;">🎮 Console</div>
+        <div class="number" style="font-size:clamp(1.8rem,3vw,2.8rem);color:var(--cyan);">~900M</div>
+        <div class="title">Players Worldwide</div>
+        <div class="desc" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--muted);">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;"><span>Global Revenue</span><span style="color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;">$53.4B</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;"><span>Share of Revenue</span><span style="color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;">~24%</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>PS5 Units Sold</span><span style="color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;">~60M</span></div>
+        </div>
+        <div style="font-size:0.65rem;color:var(--sub);margin-top:1rem;line-height:1.6;">PlayStation 5 leads the current generation. Nintendo Switch lifetime sales exceeded 143M units. Xbox focuses on Game Pass subscriptions.</div>
+      </div>
+
+      <!-- PC -->
+      <div class="stat-card reveal" style="border-top:2px solid #7c3aed;">
+        <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:#a78bfa;margin-bottom:1rem;">🖥️ PC</div>
+        <div class="number" style="font-size:clamp(1.8rem,3vw,2.8rem);color:#a78bfa;">~1.8B</div>
+        <div class="title">Players Worldwide</div>
+        <div class="desc" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--muted);">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;"><span>Global Revenue</span><span style="color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;">$47.9B</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;"><span>Share of Revenue</span><span style="color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;">~21%</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>Steam Peak CCU</span><span style="color:var(--cyan);font-family:'Rajdhani',sans-serif;font-weight:700;">37M</span></div>
+        </div>
+        <div style="font-size:0.65rem;color:var(--sub);margin-top:1rem;line-height:1.6;">Steam hit an all-time concurrent user record of 37M in 2024. PC dominates esports, MMORPGs, and strategy genres worldwide.</div>
+      </div>
+    </div>
+
+    <!-- COMPARISON BARS -->
+    <p style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sub);margin-bottom:1.5rem;">Platform Comparison — 2024</p>
+
+    <!-- Players -->
+    <div style="margin-bottom:2.5rem;">
+      <p style="font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sub);margin-bottom:1rem;opacity:0.7;">By Player Count</p>
+      <div class="platform-bars" id="platform-player-bars"></div>
+    </div>
+
+    <!-- Revenue -->
+    <div>
+      <p style="font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sub);margin-bottom:1rem;opacity:0.7;">By Revenue</p>
+      <div class="platform-bars" id="platform-revenue-bars"></div>
+    </div>
+
+    <p style="margin-top:1.5rem;font-size:0.6rem;color:#555;line-height:1.8;letter-spacing:0.05em;">
+      Sources: Newzoo Global Games Market Report 2024 · Statista Gaming Platforms 2024 · Steam / Valve 2024 · ESA Essential Facts 2024 · IDC Console Tracker Q4 2024.
+    </p>
+  </div>
+</section>
+
+<style>
+  .platform-bar-row { margin-bottom: 1rem; }
+  .platform-bar-meta { display:flex; justify-content:space-between; font-size:0.72rem; margin-bottom:0.35rem; }
+  .platform-bar-name { color:var(--text); display:flex; align-items:center; gap:0.5rem; }
+  .platform-bar-val { font-family:'Rajdhani',sans-serif; font-weight:700; }
+  .platform-bar-track { height:10px; background:rgba(255,255,255,0.07); }
+  .platform-bar-fill { height:100%; width:0; transition:width 1.3s cubic-bezier(0.4,0,0.2,1); }
+</style>
+
+<script>
+(function() {
+  const playerData = [
+    { name: '📱 Mobile',  val: 3090, max: 3090, color: 'var(--magenta)', label: '3.09B' },
+    { name: '🖥️ PC',      val: 1800, max: 3090, color: '#7c3aed',        label: '~1.8B' },
+    { name: '🎮 Console', val: 900,  max: 3090, color: 'var(--cyan)',     label: '~900M' },
+  ];
+  const revenueData = [
+    { name: '📱 Mobile',  val: 92.6, max: 92.6, color: 'var(--magenta)', label: '$92.6B' },
+    { name: '🎮 Console', val: 53.4, max: 92.6, color: 'var(--cyan)',     label: '$53.4B' },
+    { name: '🖥️ PC',      val: 47.9, max: 92.6, color: '#7c3aed',        label: '$47.9B' },
+  ];
+
+  function buildBars(containerId, data) {
+    const cont = document.getElementById(containerId);
+    data.forEach(d => {
+      const pct = (d.val / d.max * 100).toFixed(1);
+      const row = document.createElement('div');
+      row.className = 'platform-bar-row';
+      row.innerHTML = `
+        <div class="platform-bar-meta">
+          <span class="platform-bar-name">${d.name}</span>
+          <span class="platform-bar-val" style="color:${d.color}">${d.label}</span>
+        </div>
+        <div class="platform-bar-track">
+          <div class="platform-bar-fill" data-width="${pct}" style="background:${d.color};"></div>
+        </div>`;
+      cont.appendChild(row);
+    });
+  }
+
+  buildBars('platform-player-bars', playerData);
+  buildBars('platform-revenue-bars', revenueData);
+
+  const platObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.platform-bar-fill').forEach((f, i) => {
+          setTimeout(() => { f.style.width = f.dataset.width + '%'; }, i * 150);
+        });
+        platObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  ['platform-player-bars', 'platform-revenue-bars'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) platObs.observe(el);
+  });
+})();
+</script>
+
+<!-- IMAGE DIVIDER -->
+<div class="img-divider">
+  <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1556438064-2d7646166914?w=1800&q=80&fit=crop" alt="Gamer silhouette at large display">
+  <div class="img-divider-overlay">
+    <div class="img-divider-text">3.09 Billion</div>
+    <div class="img-divider-sub">Gamers worldwide — surpassing Christianity's total following</div>
+  </div>
+</div>
+
+<!-- GAMERS vs CHRISTIANS -->
+<section class="compare-faith" id="faith">
+  <div class="section-inner">
+    <p class="section-label">// Global & U.S. Scale</p>
+    <h2 class="demo-title reveal" style="max-width:22ch;margin-bottom:0.75rem;">Gaming Now Rivals<br>the World's Largest Religion.</h2>
+    <p style="color:var(--sub);font-size:0.82rem;max-width:56ch;margin-bottom:3rem;line-height:1.8;" class="reveal">
+      Christianity is the world's most followed religion with ~2.38 billion adherents. The global gaming community has surpassed that figure — and in the U.S., the gap is narrowing fast.
+    </p>
+    <div class="faith-grid">
+
+      <!-- GLOBAL -->
+      <div class="faith-panel reveal" id="faith-global">
+        <p class="faith-scope">🌍 Global</p>
+        <div class="faith-row">
+          <div class="faith-icon">🎮</div>
+          <div class="faith-info">
+            <div class="faith-num gamers">3.09 Billion</div>
+            <div class="faith-label">Video game players worldwide (2024)</div>
+            <div class="faith-bar-track"><div class="faith-bar-fill gamers" data-width="38"></div></div>
+            <div class="faith-bar-subtext">38% of world population (8.1B)</div>
+          </div>
+        </div>
+        <div class="faith-divider"></div>
+        <div class="faith-row">
+          <div class="faith-icon">✝️</div>
+          <div class="faith-info">
+            <div class="faith-num christians">2.38 Billion</div>
+            <div class="faith-label">Christians worldwide (2024 est.)</div>
+            <div class="faith-bar-track"><div class="faith-bar-fill christians" data-width="29"></div></div>
+            <div class="faith-bar-subtext">29% of world population (8.1B)</div>
+          </div>
+        </div>
+        <div class="faith-verdict">
+          There are <span class="highlight">710 million more</span> gamers than Christians on Earth. The global gaming community surpassed Christianity in size around 2022 — and the gap continues to widen as mobile gaming expands across the developing world.
+        </div>
+      </div>
+
+      <!-- U.S. ONLY -->
+      <div class="faith-panel reveal" id="faith-us">
+        <p class="faith-scope">🇺🇸 United States</p>
+        <div class="faith-row">
+          <div class="faith-icon">🎮</div>
+          <div class="faith-info">
+            <div class="faith-num gamers">190.6 Million</div>
+            <div class="faith-label">U.S. video game players (2024, ESA)</div>
+            <div class="faith-bar-track"><div class="faith-bar-fill gamers" data-width="57"></div></div>
+            <div class="faith-bar-subtext">57% of U.S. population (335M)</div>
+          </div>
+        </div>
+        <div class="faith-divider"></div>
+        <div class="faith-row">
+          <div class="faith-icon">✝️</div>
+          <div class="faith-info">
+            <div class="faith-num christians">~213 Million</div>
+            <div class="faith-label">U.S. Christians (2024 est., Pew Research)</div>
+            <div class="faith-bar-track"><div class="faith-bar-fill christians" data-width="64"></div></div>
+            <div class="faith-bar-subtext">~64% of U.S. population (335M)</div>
+          </div>
+        </div>
+        <div class="faith-verdict">
+          In the U.S., Christians still outnumber gamers by roughly <span class="highlight">~22 million</span>. But with <strong>61% of Americans already playing</strong> and Christian affiliation declining ~1% per year (Pew Research), those numbers are projected to converge by the early 2030s.
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:1.5rem;font-size:0.6rem;color:#555;line-height:1.8;letter-spacing:0.05em;">
+      Sources: ESA Essential Facts 2024 · Statista Global Gamer Count 2024 · Pew Research Center Religious Landscape Study 2024 · World Christian Database 2024. Note: "gamers" = anyone who plays video games; "Christians" = self-identified adherents. These are not mutually exclusive groups.
+    </p>
+  </div>
+</section>
+
+<!-- IMAGE BAND 2 -->
+<div class="img-band cols-2">
+  <figure>
+    <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=900&q=80&fit=crop" alt="Person playing mobile game">
+  </figure>
+  <figure>
+    <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1585620385456-4759f9b5c7d9?w=900&q=80&fit=crop" alt="Competitive gaming team">
+  </figure>
+</div>
+
+<!-- SENTIMENT -->
+<section id="sentiment">
+  <div class="section-inner">
+    <p class="section-label">// How Players Feel</p>
+    <h2 class="demo-title reveal" style="max-width:16ch;">Games Enhance<br>Lives.</h2>
+    <p style="color:var(--sub);font-size:0.82rem;max-width:50ch;margin-top:1rem;" class="reveal">U.S. adults overwhelmingly agree that video games provide real social and emotional value across all generations.</p>
+    <div class="sentiment-grid">
+      <div class="sentiment-card reveal"><div class="sentiment-pct">79%</div><div class="sentiment-label">agree video games<br>bring people joy</div></div>
+      <div class="sentiment-card reveal"><div class="sentiment-pct">77%</div><div class="sentiment-label">say games provide<br>mental stimulation</div></div>
+      <div class="sentiment-card reveal"><div class="sentiment-pct">76%</div><div class="sentiment-label">report games offer<br>stress relief</div></div>
+      <div class="sentiment-card reveal"><div class="sentiment-pct">92%</div><div class="sentiment-label">of Boomers+ agree<br>games stimulate the mind</div></div>
+      <div class="sentiment-card reveal"><div class="sentiment-pct">96%</div><div class="sentiment-label">of all Americans see<br>games as beneficial</div></div>
+    </div>
+    <div style="margin-top:5rem;">
+      <p class="section-label">// Top 10 Best-Selling Games of 2023</p>
+      <div class="game-grid" id="game-grid"></div>
+      <p style="margin-top:1rem;font-size:0.6rem;color:#555;line-height:1.8;letter-spacing:0.05em;">Source: NPD Group / Circana · Physical & digital sales combined · U.S. market · 2023</p>
+    </div>
+  </div>
+</section>
+
+<!-- ECONOMY -->
+<section id="economy" style="background:linear-gradient(160deg,#16213e 0%,#1f1030 100%);border-top:1px solid var(--muted);">
+  <div class="section-inner">
+    <p class="section-label">// Economic Power</p>
+    <div class="eco-wrap">
+      <div class="reveal">
+        <div class="eco-big">$101B</div>
+        <p class="eco-label">Total economic impact generated by the U.S. video game industry in 2023, contributing nearly $66 billion to U.S. GDP — while supporting 350,000+ American jobs.</p>
+        <div style="margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--muted);border:1px solid var(--muted);max-width:420px;">
+          <div class="hero-stat"><div class="val">$60.7B</div><div class="lbl">Consumer spending 2025</div></div>
+          <div class="hero-stat"><div class="val">$59.3B</div><div class="lbl">U.S. sales in 2024</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sub);margin-bottom:1.5rem;">Jobs by State (% of total)</p>
+        <div class="jobs-bars" id="jobs-bars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRY COMPARISON -->
+<section class="compare-section" id="compare">
+  <div class="section-inner">
+    <p class="section-label">// Industry Comparison</p>
+    <div class="compare-intro">
+      <h2 class="demo-title reveal">Gaming Dwarfs<br>Every Rival.</h2>
+      <p class="compare-note reveal">Global video games generated <strong style="color:var(--magenta)">$224 billion</strong> in revenue in 2024 — more than the global box office and global recorded music industry <em>combined</em>. It outpaces every major U.S. sports league by a factor of 10 or more.</p>
+    </div>
+    <div class="compare-chart" id="compare-chart"></div>
+    <div class="compare-callout reveal">
+      <div class="callout-big">6.6×</div>
+      <div class="callout-desc">Global video game revenue is <strong>6.6× larger</strong> than the entire global box office ($33B) and <strong>7.6× larger</strong> than global recorded music ($29.6B). It's bigger than the NFL, NBA, MLB, and NHL revenues <strong>combined — by nearly 9×</strong>.</div>
+    </div>
+    <div class="combined-summary reveal">
+      <div>
+        <p class="combined-eyebrow">All cited industries combined</p>
+        <div class="combined-equation">
+          <span class="eq-item">Streaming<br><strong>$95B</strong></span>
+          <span class="eq-op">+</span>
+          <span class="eq-item">Box Office<br><strong>$33B</strong></span>
+          <span class="eq-op">+</span>
+          <span class="eq-item">Music<br><strong>$29.6B</strong></span>
+          <span class="eq-op">+</span>
+          <span class="eq-item">NFL<br><strong>$23B</strong></span>
+          <span class="eq-op">+</span>
+          <span class="eq-item">NBA<br><strong>$13B</strong></span>
+          <span class="eq-op">+</span>
+          <span class="eq-item">MLB<br><strong>$12.1B</strong></span>
+          <span class="eq-op">+</span>
+          <span class="eq-item">NHL<br><strong>$6.6B</strong></span>
+          <span class="eq-op">=</span>
+          <span class="eq-total"><strong>$212.3B</strong></span>
+        </div>
+      </div>
+      <div>
+        <div class="verdict-vs">
+          <div class="verdict-col"><div class="verdict-label">All Others Combined</div><div class="verdict-num other">$212.3B</div></div>
+          <div class="verdict-divider">VS</div>
+          <div class="verdict-col"><div class="verdict-label">Video Games Alone</div><div class="verdict-num gaming">$224B</div></div>
+        </div>
+        <p class="verdict-summary">The global video game industry generates <strong style="color:var(--magenta)">$11.7 billion more</strong> than global streaming, the entire box office, all recorded music, and all four major U.S. sports leagues <em>put together</em>.</p>
+      </div>
+    </div>
+    <p class="compare-source">Sources: PwC Global Entertainment & Media Outlook 2025 · IFPI Global Music Report 2025 · Mavensports / league financial reports 2024 · Dentsu State of Gaming 2024 · ESA Economic Impact Report 2024.</p>
+  </div>
+</section>
+
+<!-- BOX OFFICE TOP 10 -->
+<section class="boxoffice-section" id="boxoffice">
+  <div class="section-inner">
+    <p class="section-label">// Top 10 Box Office of All Time</p>
+    <div class="boxoffice-intro">
+      <h2 class="demo-title reveal">Hollywood's<br>All-Time Biggest.</h2>
+      <p class="boxoffice-note reveal">
+        The top 10 highest-grossing films of all time, ranked by global box office revenue. <strong style="color:var(--magenta)">Highlighted cards</strong> are "nerdy" films — franchises rooted in comics, sci-fi, fantasy, or gaming culture. You'll notice a pattern.
+      </p>
+    </div>
+    <div class="movie-grid" id="movie-grid"></div>
+    <div class="boxoffice-legend reveal">
+      <div class="legend-item"><div class="legend-swatch-nerdy"></div><span style="color:var(--magenta);">Nerdy / Genre franchise</span></div>
+      <div class="legend-item"><div class="legend-swatch-other"></div><span>Non-nerdy film</span></div>
+      <span style="opacity:0.5;font-size:0.58rem;">· Gross figures in USD · Source: Box Office Mojo / The Numbers, as of 2024</span>
+    </div>
+    <p style="margin-top:1rem;font-size:0.6rem;color:#555;line-height:1.8;letter-spacing:0.05em;">
+      Note: Global gross figures are nominal (not inflation-adjusted). "Nerdy" classification pending your review — cards will be highlighted once you confirm which titles qualify.
+    </p>
+  </div>
+</section>
+
+<script>
+// ── BOX OFFICE DATA ──────────────────────────────────────────
+// nerdy: null = awaiting user confirmation | true = nerdy | false = not nerdy
+const movies = [
+  {
+    rank: 1,
+    title: "Avatar",
+    year: 2009,
+    director: "James Cameron",
+    global: "$2.923B",
+    domestic: "$785.2M",
+    nerdy: true,
+    tmdb: "https://image.tmdb.org/t/p/w500/jRXYjXNq0Cs2TcJjLkki24MLp7u.jpg"
+  },
+  {
+    rank: 2,
+    title: "Avengers: Endgame",
+    year: 2019,
+    director: "Russo Brothers",
+    global: "$2.799B",
+    domestic: "$858.4M",
+    nerdy: true,
+    tmdb: "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"
+  },
+  {
+    rank: 3,
+    title: "Avatar: The Way of Water",
+    year: 2022,
+    director: "James Cameron",
+    global: "$2.320B",
+    domestic: "$684.1M",
+    nerdy: true,
+    tmdb: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg"
+  },
+  {
+    rank: 4,
+    title: "Titanic",
+    year: 1997,
+    director: "James Cameron",
+    global: "$2.264B",
+    domestic: "$659.4M",
+    nerdy: false,
+    tmdb: "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg"
+  },
+  {
+    rank: 5,
+    title: "Star Wars: The Force Awakens",
+    year: 2015,
+    director: "J.J. Abrams",
+    global: "$2.069B",
+    domestic: "$936.7M",
+    nerdy: true,
+    tmdb: "https://image.tmdb.org/t/p/w500/wqnLdwVXoBjKibFRR5U3y0aDUhs.jpg"
+  },
+  {
+    rank: 6,
+    title: "Avengers: Infinity War",
+    year: 2018,
+    director: "Russo Brothers",
+    global: "$2.052B",
+    domestic: "$678.8M",
+    nerdy: true,
+    tmdb: "https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"
+  },
+  {
+    rank: 7,
+    title: "Spider-Man: No Way Home",
+    year: 2021,
+    director: "Jon Watts",
+    global: "$1.902B",
+    domestic: "$804.8M",
+    nerdy: true,
+    tmdb: "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg"
+  },
+  {
+    rank: 8,
+    title: "Inside Out 2",
+    year: 2024,
+    director: "Kelsey Mann",
+    global: "$1.698B",
+    domestic: "$652.9M",
+    nerdy: false,
+    tmdb: "https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg"
+  },
+  {
+    rank: 9,
+    title: "Jurassic World",
+    year: 2015,
+    director: "Colin Trevorrow",
+    global: "$1.672B",
+    domestic: "$652.3M",
+    nerdy: true,
+    tmdb: "https://m.media-amazon.com/images/I/817OHXhjgbL._AC_SL1500_.jpg"
+  },
+  {
+    rank: 10,
+    title: "The Lion King",
+    year: 2019,
+    director: "Jon Favreau",
+    global: "$1.663B",
+    domestic: "$543.6M",
+    nerdy: false,
+    tmdb: "https://image.tmdb.org/t/p/w500/2bXbqYdUdNVa8VIWXVfclP2ICtT.jpg"
+  }
+];
+
+const grid = document.getElementById('movie-grid');
+
+movies.forEach((m, i) => {
+  const card = document.createElement('div');
+  card.className = 'movie-card reveal' + (m.nerdy === true ? ' is-nerdy' : '');
+  card.style.transitionDelay = `${i * 60}ms`;
+
+  // Fallback poster using Unsplash with movie-themed keywords
+  const posterFallbacks = [
+    'https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=400&q=80&fit=crop', // blue sci-fi
+    'https://images.unsplash.com/photo-1601814933824-fd0b574dd592?w=400&q=80&fit=crop', // dark hero
+    'https://images.unsplash.com/photo-1618944847828-82e943c3bdb7?w=400&q=80&fit=crop', // neon
+    'https://images.unsplash.com/photo-1599767221826-c14a73c30aa7?w=400&q=80&fit=crop', // cinematic
+    'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=80&fit=crop', // cinema
+    'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=80&fit=crop', // popcorn
+    'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=80&fit=crop', // film reel
+    'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400&q=80&fit=crop', // movie theater
+    'https://images.unsplash.com/photo-1616530940355-351fabd9524b?w=400&q=80&fit=crop', // screen glow
+    'https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=400&q=80&fit=crop'  // film strip
+  ];
+
+  card.innerHTML = `
+    <span class="movie-rank">#${m.rank}</span>
+    ${m.nerdy === true ? '<span class="movie-nerdy-badge">✦ Nerdy</span>' : ''}
+    <div class="movie-poster">
+      <img
+        src="${m.tmdb}"
+        alt="${m.title} poster"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        onerror="this.src='${posterFallbacks[i]}'"
+      >
+    </div>
+    <div class="movie-info">
+      <div class="movie-title">${m.title}</div>
+      <div class="movie-year">${m.year} · ${m.director}</div>
+      <div class="movie-gross-row">
+        <div class="movie-gross-item">
+          <span class="movie-gross-label">Global</span>
+          <span class="movie-gross-val">${m.global}</span>
+        </div>
+        <div class="movie-gross-item">
+          <span class="movie-gross-label">U.S. Domestic</span>
+          <span class="movie-gross-val">${m.domestic}</span>
+        </div>
+      </div>
+    </div>`;
+
+  grid.appendChild(card);
+});
+
+// Re-run observer on newly added cards
+document.querySelectorAll('.movie-card.reveal').forEach(el => observer.observe(el));
+</script>
+
+
+<section class="timeline-section" id="history">
+  <div class="section-inner">
+    <p class="section-label">// Evolution of Play</p>
+    <h2 class="demo-title reveal" style="max-width:18ch;margin-bottom:3rem;">25 Years of<br>Growth.</h2>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-year">1999</div><div class="timeline-fact"><strong>18%</strong> of players played online. Only <strong>9%</strong> of players were aged 50+. Consumer spending data was just beginning to be tracked.</div></div>
+      <div class="timeline-item"><div class="timeline-year">2002</div><div class="timeline-fact">U.S. video game industry reported <strong>$11.7 billion</strong> in consumer spending — establishing games as a major entertainment category.</div></div>
+      <div class="timeline-item"><div class="timeline-year">2004</div><div class="timeline-fact">The average video game player was <strong>29 years old</strong>. Only <strong>17%</strong> of players were 50 or older.</div></div>
+      <div class="timeline-item"><div class="timeline-year">2012</div><div class="timeline-fact"><strong>33%</strong> of players gamed on mobile devices. The smartphone revolution began reshaping how and where people played.</div></div>
+      <div class="timeline-item"><div class="timeline-year">2023</div><div class="timeline-fact">Consumer spending reached <strong>$57.2 billion</strong>. The industry employed hundreds of thousands across all 50 states, DC, and Puerto Rico.</div></div>
+      <div class="timeline-item"><div class="timeline-year">2024</div><div class="timeline-fact">Average player age rose to <strong>36</strong>. Mobile gaming hit <strong>78%</strong>. Online play surged to <strong>90%</strong>. Players 50+ represent <strong>29%</strong> of the community. Global player count: <strong>3.09 billion</strong> — surpassing Christianity's global following.</div></div>
+      <div class="timeline-item"><div class="timeline-year">2025</div><div class="timeline-fact">Consumer spending reached <strong>$60.7 billion</strong> — a 1.4% increase — fueled by subscription services, mobile content, and hardware. The ESA's annual survey reached <strong>24,000 players</strong> across 21 countries.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE BAND 3 -->
+<div class="img-band cols-3">
+  <figure>
+    <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&q=80&fit=crop" alt="PC gaming desk setup">
+  </figure>
+  <figure>
+    <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=600&q=80&fit=crop" alt="PlayStation controller">
+  </figure>
+  <figure>
+    <img referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&q=80&fit=crop" alt="Retro gaming nostalgia">
+  </figure>
+</div>
+
+<footer>
+  <div style="display:flex;align-items:center;gap:1.25rem;">
+    <a href="https://www.lovethynerd.com" target="_blank" rel="noopener" style="display:block;flex-shrink:0;">
+      <svg style="height:75px;width:auto;display:block;fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" viewBox="0 0 2000 1991" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g transform="matrix(1,0,0,1,0,-4.934211)">
+        <g transform="matrix(13.422819,0,0,13.356588,1584.563758,434.348508)">
+            <path d="M0,84.7C0,85.8 -0.7,86.6 -1.8,86.6L-13,86.6C-13.6,86.6 -14.2,86.2 -14.6,85.5L-25.3,61.5C-25.8,60.4 -27.5,60.7 -27.5,62L-27.5,84.8C-27.5,85.9 -28.2,86.7 -29.3,86.7L-40.7,86.7C-41.7,86.7 -42.5,85.9 -42.5,84.8L-42.5,20.9C-42.5,19.9 -41.7,19.2 -40.8,19.2L-29,19.2C-28.4,19.2 -27.8,19.6 -27.5,20.1L-17.5,43.2C-17,44.3 -15.3,44 -15.3,42.7L-15.3,-0.3C-15.3,-1.3 -14.5,-2 -13.6,-2L-2.1,-2C-1.1,-2 -0.3,-1.2 -0.3,-0.2L0,-0.2L0,84.7ZM-49.6,15.2L-49.6,63.7C-49.6,64.8 -50.3,65.6 -51.3,65.6L-62.9,65.6C-63.9,65.6 -64.7,64.8 -64.7,63.7L-64.7,15.2C-64.7,13.6 -66,12.3 -67.6,12.3L-85.2,12.3C-86.2,12.3 -87,11.5 -87,10.4L-87,-0.2C-87,-1.2 -86.2,-1.9 -85.3,-1.9L-23.5,-1.9C-22.4,-1.9 -21.6,-1.2 -21.6,-0.2L-21.6,10.4C-21.6,11.37 -22.35,12.24 -23.4,12.3L-46.7,12.3C-48.3,12.3 -49.6,13.6 -49.6,15.2M-49.7,84.7C-49.7,85.8 -50.4,86.6 -51.5,86.6L-85.3,86.6C-86.3,86.6 -87.1,85.8 -87.1,84.7L-87.1,20.8C-87.1,19.8 -86.3,19.1 -85.4,19.1L-74,19.1C-73,19.1 -72.2,19.9 -72.2,20.9L-72.2,69.1C-72.2,70.8 -70.8,72.1 -69.2,72.1L-51.6,72.1C-51.1,72.1 -49.8,72.3 -49.8,74L-49.7,74L-49.7,84.7ZM-28.25,-32.15L-58.85,-32.15C-108.05,-32.15 -118.05,-22.15 -118.05,27.05L-118.05,57.65C-118.05,106.85 -108.05,116.85 -58.85,116.85L-28.25,116.85C20.95,116.85 30.95,106.85 30.95,57.65L30.95,27.05C30.95,-22.15 20.95,-32.15 -28.25,-32.15" style="fill:white;fill-rule:nonzero;"/>
+        </g>
+    </g>
+</svg>
+    </a>
+    <div>
+      <div class="footer-logo">Nerd Culture Stats // 2024</div>
+      <p style="font-size:0.65rem;color:var(--sub);margin-top:0.4rem;">Provided by <a href="https://www.lovethynerd.com" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--magenta)'" onmouseout="this.style.color='var(--cyan)'">Love Thy Nerd</a></p>
+    </div>
+  </div>
+  <div class="footer-right">
+    <p class="footer-note">Data sourced from the ESA's Essential Facts About the U.S. Video Game Industry (2024) and 2024 Economic Impact Report. theesa.com</p>
+    <p class="footer-note" style="margin-top:0.5rem;">Christian population data: Pew Research Center, "Religious Landscape Study" (2024). pewresearch.org</p>
+    <p class="footer-note" style="margin-top:0.5rem;">Photography courtesy of Unsplash. unsplash.com</p>
+  </div>
+</footer>
+
+<script>
+  // HAMBURGER MENU
+  const hamburger = document.getElementById('nav-hamburger');
+  const navLinks = document.getElementById('nav-links');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Close menu when a link is clicked
+  document.querySelectorAll('.nav-close-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+
+  // OBSERVER
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        if (!e.target.classList.contains('timeline-item')) observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+  // COUNTERS
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    const isDecimal = target % 1 !== 0;
+    function step(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = (isDecimal ? (target * ease).toFixed(1) : Math.floor(target * ease)) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); counterObs.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+  // AGE BARS
+  [
+    { cat: 'Ages 18–34', val: 38 }, { cat: 'Ages 35–49', val: 29 },
+    { cat: 'Ages 50+', val: 29 }, { cat: 'Ages 5–17', val: 76, note: '% of kids' }
+  ].forEach(b => {
+    const row = document.createElement('div'); row.className = 'bar-row';
+    row.innerHTML = `<div class="bar-meta"><span class="cat">${b.cat}</span><span>${b.val}%${b.note ? ' ' + b.note : ''}</span></div><div class="bar-track"><div class="bar-fill" data-width="${b.val}"></div></div>`;
+    document.getElementById('age-bars').appendChild(row);
+  });
+
+  // RACE BARS
+  [
+    { cat: 'White', val: 75 }, { cat: 'Hispanic', val: 19 }, { cat: 'Black', val: 12 },
+    { cat: 'Asian/Pacific Isl.', val: 4 }, { cat: 'Native American', val: 3 }
+  ].forEach(b => {
+    const row = document.createElement('div'); row.className = 'bar-row';
+    row.innerHTML = `<div class="bar-meta"><span class="cat">${b.cat}</span><span>${b.val}%</span></div><div class="bar-track"><div class="bar-fill" data-width="${b.val}"></div></div>`;
+    document.getElementById('race-bars').appendChild(row);
+  });
+
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.bar-fill').forEach(f => { setTimeout(() => { f.style.width = f.dataset.width + '%'; }, 100); });
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  barObs.observe(document.getElementById('age-bars'));
+  barObs.observe(document.getElementById('race-bars'));
+
+  // DONUT
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.getElementById('arc-male').style.strokeDasharray   = '133.2 251.3';
+        document.getElementById('arc-female').style.strokeDasharray = '115.6 251.3';
+        document.getElementById('arc-nb').style.strokeDasharray     = '2.5 251.3';
+      }
+    });
+  }, { threshold: 0.3 }).observe(document.getElementById('donut-section'));
+
+  // FAITH BARS
+  const faithObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.faith-bar-fill').forEach((f, i) => {
+          setTimeout(() => { f.style.width = f.dataset.width + '%'; }, i * 200);
+        });
+        faithObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  ['faith-global', 'faith-us'].forEach(id => {
+    const el = document.getElementById(id); if (el) faithObs.observe(el);
+  });
+
+  // TOP 10 GAMES GRID
+  // Cover images fetched live from MobyGames via their public API proxy.
+  // Each entry has: mobyId (MobyGames game ID), plus ranked cover candidate IDs
+  // to try in sequence. cdn.mobygames.com serves cover art publicly.
+  const gameGrid = document.getElementById('game-grid');
+  const topGames = [
+    {
+      rank: 1,
+      title: "Hogwarts Legacy",
+      year: 2023,
+      studio: "Avalanche Software",
+      genre: "RPG",
+      usSales: "~$850M est.",
+      globalSales: "$1B+",
+      // MobyGames game 220949 — PS5 front cover
+      covers: [
+        "https://cdn.mobygames.com/covers/11321713-hogwarts-legacy-xbox-one-front-cover.jpg"
+      ],
+      mobyUrl: "https://www.mobygames.com/game/220949/hogwarts-legacy/"
+    },
+    {
+      rank: 2,
+      title: "Call of Duty: Modern Warfare III",
+      year: 2023,
+      studio: "Sledgehammer Games",
+      genre: "Shooter",
+      usSales: "Top 2 U.S. 2023",
+      globalSales: "~$700M est.",
+      // MobyGames game 231060
+      covers: [
+        "https://cdn.mobygames.com/covers/17833235-call-of-duty-modern-warfare-iii-xbox-one-front-cover.png"
+      ],
+      mobyUrl: "https://www.mobygames.com/game/231060/call-of-duty-modern-warfare-iii/"
+    },
+    {
+      rank: 3,
+      title: "Madden NFL 24",
+      year: 2023,
+      studio: "EA Tiburon",
+      genre: "Sports",
+      usSales: "Top 3 U.S. 2023",
+      globalSales: "~$600M est.",
+      // MobyGames game 228851
+      covers: [
+        "https://cdn.mobygames.com/covers/17640875-madden-nfl-24-xbox-one-front-cover.jpg"
+      ],
+      mobyUrl: "https://www.mobygames.com/game/228851/madden-nfl-24/"
+    },
+    {
+      rank: 4,
+      title: "Marvel's Spider-Man 2",
+      year: 2023,
+      studio: "Insomniac Games",
+      genre: "Action",
+      usSales: "~$450M est.",
+      globalSales: "~$600M est.",
+      // MobyGames game 225335
+      covers: [
+        "https://cdn.mobygames.com/covers/17761910-marvel-spider-man-2-playstation-5-front-cover.jpg"
+      ],
+      mobyUrl: "https://www.mobygames.com/game/225335/marvels-spider-man-2/"
+    },
+    {
+      rank: 5,
+      title: "Zelda: Tears of the Kingdom",
+      year: 2023,
+      studio: "Nintendo EPD",
+      genre: "Adventure",
+      usSales: "~$400M est.",
+      globalSales: "19.5M units",
+      // MobyGames game 212792
+      covers: [
+        "https://m.media-amazon.com/images/I/61m+z+XRvZL._AC_SL1024_.jpg"
+      ],
+      mobyUrl: "https://www.mobygames.com/game/212792/the-legend-of-zelda-tears-of-the-kingdom/"
+    },
+    {
+      rank: 6,
+      title: "Diablo IV",
+      year: 2023,
+      studio: "Blizzard Entertainment",
+      genre: "Action RPG",
+      usSales: "~$400M est.",
+      globalSales: "~$666M+ (12M+ units)",
+      // MobyGames game 216631
+      covers: [
+        "https://cdn.mobygames.com/covers/19226480-diablo-iv-xbox-one-front-cover.png"
+      ],
+      mobyUrl: "https://www.mobygames.com/game/216631/diablo-iv/"
+    },
+    {
+      rank: 7,
+      title: "NBA 2K24",
+      year: 2023,
+      studio: "Visual Concepts",
+      genre: "Sports",
+      usSales: "Top 7 U.S. 2023",
+      globalSales: "~$350M est.",
+      // MobyGames game 228760
+      covers: [
+        "https://cdn.mobygames.com/covers/17613115-nba-2k24-kobe-bryant-edition-xbox-series-front-cover.png"
+      ],
+      mobyUrl: "https://www.mobygames.com/game/228760/nba-2k24/"
+    },
+    {
+      rank: 8,
+      title: "Mortal Kombat 1",
+      year: 2023,
+      studio: "NetherRealm Studios",
+      genre: "Fighting",
+      usSales: "Top 8 U.S. 2023",
+      globalSales: "~$300M est.",
+      // MobyGames game 228497
+      covers: [
+        "https://cdn.mobygames.com/covers/17628678-mortal-kombat-1-xbox-series-front-cover.png"
+      ],
+      mobyUrl: "https://www.mobygames.com/game/228497/mortal-kombat-1/"
+    },
+    {
+      rank: 9,
+      title: "Star Wars Jedi: Survivor",
+      year: 2023,
+      studio: "Respawn Entertainment",
+      genre: "Action-Adventure",
+      usSales: "Top 9 U.S. 2023",
+      globalSales: "~$280M est.",
+      // MobyGames game 215136
+      covers: [
+        "https://cdn.mobygames.com/covers/17058166-star-wars-jedi-survivor-xbox-series-front-cover.jpg"
+      ],
+      mobyUrl: "https://www.mobygames.com/game/215136/star-wars-jedi-survivor/"
+    },
+    {
+      rank: 10,
+      title: "Resident Evil 4",
+      year: 2023,
+      studio: "Capcom",
+      genre: "Survival Horror",
+      usSales: "Top 10 U.S. 2023",
+      globalSales: "7M+ units",
+      // MobyGames game 211867
+      covers: [
+        "https://cdn.mobygames.com/covers/16963643-resident-evil-4-xbox-series-front-cover.png"
+      ],
+      mobyUrl: "https://www.mobygames.com/game/211867/resident-evil-4/"
+    }
+  ];
+
+  topGames.forEach((g, i) => {
+    const card = document.createElement('div');
+    card.className = 'game-card reveal';
+    card.style.transitionDelay = `${i * 55}ms`;
+    // Use the first (and now only) confirmed cover URL
+    const coverUrl = g.covers[0];
+    card.innerHTML = `
+      <span class="game-card-rank">#${g.rank}</span>
+      <div class="game-cover">
+        <img src="${coverUrl}"
+             alt="${g.title} cover art"
+             referrerpolicy="no-referrer"
+             loading="lazy">
+      </div>
+      <div class="game-card-info">
+        <div class="game-card-title">${g.title}</div>
+        <div class="game-card-meta">${g.year} · ${g.studio}</div>
+        <span class="game-genre-tag">${g.genre}</span>
+        <div class="game-card-gross-row">
+          <div class="game-card-gross-item">
+            <span class="game-card-gross-label">Global</span>
+            <span class="game-card-gross-val">${g.globalSales}</span>
+          </div>
+          <div class="game-card-gross-item">
+            <span class="game-card-gross-label">U.S. Sales</span>
+            <span class="game-card-gross-val">${g.usSales}</span>
+          </div>
+        </div>
+      </div>`;
+    gameGrid.appendChild(card);
+  });
+  document.querySelectorAll('.game-card.reveal').forEach(el => observer.observe(el));
+
+  // JOBS BARS
+  const jobsCont = document.getElementById('jobs-bars');
+  [
+    { state: 'California', pct: 42 }, { state: 'Washington', pct: 8 },
+    { state: 'Texas', pct: 7 }, { state: 'New York', pct: 7 },
+    { state: 'Florida', pct: 6 }, { state: 'All Others', pct: 30 },
+  ].forEach(j => {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `<div class="job-row-label"><span class="job-state">${j.state}</span><span class="job-pct">${j.pct}%</span></div><div class="job-bar-track"><div class="job-bar-fill" data-width="${j.pct}"></div></div>`;
+    jobsCont.appendChild(wrap);
+  });
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.job-bar-fill').forEach((f, i) => { setTimeout(() => { f.style.width = f.dataset.width + '%'; }, i * 80); });
+      }
+    });
+  }, { threshold: 0.2 }).observe(jobsCont);
+
+  // INDUSTRY CHART
+  const chart = document.getElementById('compare-chart');
+  const cmpTotal = 224 + 95 + 62.6 + 33 + 29.6 + 23 + 13 + 12.1 + 6.6;
+  [
+    { name: 'Global Video Games', val: 224, type: 'is-gaming', label: '$224B' },
+    { name: 'Global Streaming (OTT)', val: 95, type: 'is-stream', label: '$95B' },
+    { name: 'Music + Box Office Combined', val: 62.6, type: 'is-music', label: '$62.6B', divider: true },
+    { name: 'Global Box Office', val: 33, type: 'is-other', label: '$33B' },
+    { name: 'Global Recorded Music', val: 29.6, type: 'is-music', label: '$29.6B' },
+    { name: 'NFL', val: 23, type: 'is-sports', label: '$23B' },
+    { name: 'NBA', val: 13, type: 'is-sports', label: '$13B' },
+    { name: 'MLB', val: 12.1, type: 'is-sports', label: '$12.1B' },
+    { name: 'NHL', val: 6.6, type: 'is-sports', label: '$6.6B' },
+    { name: 'Top 4 Sports Leagues (Total)', val: 54.7, type: 'is-sports', label: '$54.7B', divider: true },
+  ].forEach((ind, i) => {
+    const row = document.createElement('div'); row.className = 'cmp-row'; row.style.transitionDelay = `${i * 60}ms`;
+    const isG = ind.type === 'is-gaming';
+    const share = (ind.val / cmpTotal * 100).toFixed(1) + '% of total';
+    row.innerHTML = `<span class="cmp-name${isG ? ' highlight' : ''}">${ind.name}</span><div class="cmp-track"><div class="cmp-fill ${ind.type}" data-pct="${(ind.val/224)*100}" data-label="${share}"></div></div><span class="cmp-val${isG ? ' highlight' : ''}">${ind.label}</span>`;
+    chart.appendChild(row);
+    if (ind.divider) { const d = document.createElement('div'); d.className = 'cmp-divider'; chart.appendChild(d); }
+  });
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.cmp-row').forEach((row, i) => {
+          setTimeout(() => {
+            row.classList.add('visible');
+            const f = row.querySelector('.cmp-fill');
+            if (f) { f.style.width = f.dataset.pct + '%'; f.textContent = f.dataset.label; }
+          }, i * 70);
+        });
+      }
+    });
+  }, { threshold: 0.1 }).observe(chart);
+</script>
+</body>
+</html>

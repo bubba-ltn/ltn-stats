@@ -1,0 +1,4 @@
+twitch.config.json
+node_modules/
+.claude/
+.github/workflows/refresh.yml

@@ -1,0 +1,172 @@
+{
+  "asOf": "2026-12-02",
+  "note": "Hand-curated figures that have no machine-readable feed. Each carries its period and source; edit here when a newer report is published, then run update + build.",
+  "esa": {
+    "edition": 2026,
+    "playersM": 212.3,
+    "weeklyPct": 67,
+    "avgAge": 37,
+    "parentsPlayPct": 75,
+    "parentsPlayWithKidsPct": 81,
+    "playWithOthersPct": 70,
+    "parentsMoreBenefitsThanSocialPct": 70,
+    "funPct": 85,
+    "why": [
+      [
+        "Pass the time / relax",
+        66
+      ],
+      [
+        "Have fun",
+        66
+      ],
+      [
+        "Keep my mind sharp",
+        32
+      ]
+    ],
+    "spend2025B": 60.7,
+    "contentSpend2025B": 52.3,
+    "url": "https://www.theesa.com/resources/essential-facts-about-the-us-video-game-industry/2026-data/"
+  },
+  "economy": {
+    "year": 2025,
+    "impactB": 95.8,
+    "gdpB": 65.5,
+    "jobs": 250838,
+    "directJobs": 82930,
+    "states": [
+      [
+        "California",
+        43.7
+      ],
+      [
+        "Washington",
+        11.8
+      ],
+      [
+        "Texas",
+        9.8
+      ],
+      [
+        "New York",
+        4.9
+      ],
+      [
+        "Florida",
+        3.7
+      ]
+    ],
+    "url": "https://www.theesa.com/wp-content/uploads/2026/04/EIR_2026_FINAL.pdf"
+  },
+  "global": {
+    "source": "Newzoo Global Games Market Report (via PocketGamer.biz and GamesBeat)",
+    "revenueYear": 2025,
+    "totalRevB": 201.6,
+    "forecastYear": 2026,
+    "forecastTotalRevB": 213.9,
+    "playersB": 3.7,
+    "mobile": {
+      "playersB": 3.1,
+      "revB": 113.3,
+      "forecastRevB": 121.1
+    },
+    "pc": {
+      "playersB": 0.977,
+      "revB": 43.6,
+      "forecastRevB": 45.9
+    },
+    "console": {
+      "playersB": 0.651,
+      "revB": 44.7,
+      "forecastRevB": 46.9
+    },
+    "steamPeakM": 43.5,
+    "steamPeakDate": "Oct 11, 2026",
+    "ps5M": 97.9,
+    "switchM": 157.2,
+    "switch2M": 26.35,
+    "unitsAsOf": "Sept 30, 2026",
+    "christiansB": 2.3,
+    "christiansPct": 28.8,
+    "christiansYear": 2020,
+    "usChristianAdultPct": 62,
+    "usPopM": 341.8,
+    "usPopYear": 2025,
+    "urls": [
+      "https://www.pocketgamer.biz/global-games-revenue-surpasses-200bn-for-the-first-time-mobile-generates-113bn/",
+      "https://gamesbeat.com/global-players-could-reach-4-billion-by-2029-newzoo/",
+      "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html",
+      "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+      "https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-executive-summary/"
+    ]
+  },
+  "industry": {
+    "items": [
+      {
+        "name": "Global Video Games",
+        "val": 201.6,
+        "type": "is-gaming",
+        "period": "2025, Newzoo"
+      },
+      {
+        "name": "Global Online Video (streaming)",
+        "val": 176,
+        "type": "is-stream",
+        "period": "2025, Omdia; subscription + transactional, excl. ads"
+      },
+      {
+        "name": "Global Box Office",
+        "val": 33.55,
+        "type": "is-other",
+        "period": "2025, Gower Street"
+      },
+      {
+        "name": "Global Recorded Music",
+        "val": 31.7,
+        "type": "is-music",
+        "period": "2025, IFPI"
+      },
+      {
+        "name": "NFL",
+        "val": 22,
+        "type": "is-sports",
+        "period": "2025 season, Forbes (22B+)"
+      },
+      {
+        "name": "NBA",
+        "val": 14,
+        "type": "is-sports",
+        "period": "2025-26, Forbes (approx.)"
+      },
+      {
+        "name": "MLB",
+        "val": 12.1,
+        "type": "is-sports",
+        "period": "2024, latest official league figure"
+      },
+      {
+        "name": "NHL",
+        "val": 7.5,
+        "type": "is-sports",
+        "period": "2025-26 projection, Bettman (7.5-8B)"
+      }
+    ],
+    "urls": [
+      "https://gower.st/articles/tag/december/",
+      "https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/",
+      "https://cyprus-mail.com/2026/06/14/online-video-revenues-surpass-pay-tv-for-first-time-in-2025",
+      "https://www.cbssports.com/mlb/news/mlb-reports-record-12-1-billion-in-revenues-for-2024-season"
+    ]
+  },
+  "circanaSeed": {
+    "August 2026": {
+      "totalM": 4259,
+      "contentM": 3780,
+      "hardwareM": 302,
+      "accessoriesM": 177,
+      "note": "Total, content and hardware as published by Circana (via Game Developer Reports, Oct 12 2026). Accessories is derived (total - content - hardware) because the report gives no dollar figure.",
+      "url": "https://gamedevreports.substack.com/p/circana-the-us-video-game-market-eb5"
+    }
+  }
+}
