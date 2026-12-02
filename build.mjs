@@ -233,20 +233,7 @@ rep('</body>', `<script>
     return out + '<p style="font-size:.6rem;color:#555;margin-top:.8rem">Source: ' + (T.source || 'Twitch') + ' · snapshot ' + new Date(T.asOf).toLocaleString() + ' · viewers per category (Twitch\\\'s public pages do not list channel counts); ranks are among the top categories captured · refreshes with each data update, not a continuous feed. Game categories exclude Just Chatting, IRL, Sports, Slots and other non-game categories. Promo image: Rockstar Games.</p>';
   }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function esrbIcon(e) {
-    // Vector recreation of the ESRB rating icon: black frame, "MATURE 17+" band, slanted rating letter, "ESRB" bar.
-    var glyph = e.rating === 'M'
-      ? '<path d="M0 44V4H12.5L20 22L27.5 4H40V44H28V21L22.5 34H17.5L12 21V44Z" fill="#000"/>'
-      : '<text x="20" y="40" text-anchor="middle" font-family="Rajdhani,Arial Black,sans-serif" font-weight="900" font-size="52" fill="#000">' + esc(e.rating) + '</text>';
-    return '<svg class="esrb-icon" viewBox="0 0 60 90" role="img" aria-label="ESRB rating ' + esc(e.rating) + ', ' + esc(e.label) + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="60" height="90" fill="#000"/>' +
-      '<rect x="3.4" y="3.4" width="53.2" height="15.4" fill="#fff"/>' +
-      '<text x="30" y="14.9" text-anchor="middle" font-family="Rajdhani,Arial Narrow,Arial,sans-serif" font-weight="700" font-size="13.5" fill="#000" textLength="48.5" lengthAdjust="spacingAndGlyphs">' + esc(e.label) + '</text>' +
-      '<rect x="3.4" y="21.6" width="53.2" height="56.6" fill="#fff"/>' +
-      '<g transform="rotate(-12 30 50)"><g transform="translate(8 25.8) scale(1.1)">' + glyph + '</g></g>' +
-      '<text x="30" y="86.4" text-anchor="middle" font-family="Inter,Arial Black,Arial,sans-serif" font-weight="900" font-size="9" fill="#fff" textLength="47" lengthAdjust="spacingAndGlyphs">ESRB</text>' +
-      '</svg>';
-  }
+  function esrbIcon(e) { return window.esrbIconSvg(e.rating, e.label).replace('<img ', '<img class="esrb-icon" '); }
   function esrbBadge(e) {
     if (!e) return '';
     return '<div class="esrb" role="group" aria-label="ESRB rating ' + esc(e.label) + ': ' + esc(e.descriptors.join(', ')) + (e.interactive ? '. ' + esc(e.interactive) : '') + '">' + esrbIcon(e) +
@@ -468,17 +455,10 @@ h = h.split('\u{1F1FA}\u{1F1F8}').join("<svg class=\"us-flag\" viewBox=\"0 0 19 
 
 // 8. ESRB corner icons on every game card, flame + ESRB on the GTA VI mobile card
 rep('</head>', '<script>' + String.raw`
-window.esrbIconSvg = function (rating, label) {
-  var e = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-  var glyph = rating === 'M'
-    ? '<path d="M0 44V4H12.5L20 22L27.5 4H40V44H28V21L22.5 34H17.5L12 21V44Z" fill="#000"/>'
-    : '<text x="20" y="40" text-anchor="middle" font-family="Rajdhani,Arial Black,sans-serif" font-weight="900" font-size="' + (rating.length > 2 ? 30 : rating.length === 2 ? 40 : 52) + '" fill="#000">' + e(rating) + '</text>';
-  return '<svg viewBox="0 0 60 90" role="img" aria-label="ESRB rating ' + e(rating) + ', ' + e(label) + '" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect width="60" height="90" fill="#000"/><rect x="3.4" y="3.4" width="53.2" height="15.4" fill="#fff"/>' +
-    '<text x="30" y="14.9" text-anchor="middle" font-family="Rajdhani,Arial Narrow,Arial,sans-serif" font-weight="700" font-size="13.5" fill="#000" textLength="48.5" lengthAdjust="spacingAndGlyphs">' + e(label) + '</text>' +
-    '<rect x="3.4" y="21.6" width="53.2" height="56.6" fill="#fff"/>' +
-    '<g transform="rotate(-12 30 50)"><g transform="translate(8 25.8) scale(1.1)">' + glyph + '</g></g>' +
-    '<text x="30" y="86.4" text-anchor="middle" font-family="Inter,Arial Black,Arial,sans-serif" font-weight="900" font-size="9" fill="#fff" textLength="47" lengthAdjust="spacingAndGlyphs">ESRB</text></svg>';
+window.ESRB_FILES = { 'E': 'E', 'E10+': 'E10plus', 'T': 'T', 'M': 'M', 'AO': 'AO', 'RP': 'RP' };
+window.esrbIconSvg = function (rating, label) { // name kept for callers; returns the ESRB vector icon (assets/esrb/*.svg) as an <img>
+  var f = window.ESRB_FILES[rating] || 'RP';
+  return '<img src="assets/esrb/' + f + '.svg" alt="ESRB rating ' + String(label).replace(/"/g, '') + '" draggable="false">';
 };
 window.esrbCorner = function (title) {
   var r = (window.LIVE && window.LIVE.esrb || {})[title];
@@ -488,9 +468,9 @@ window.g6Flame = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="t
 ` + '</script></head>');
 rep('<style>', `<style>
   .esrb-corner{position:absolute;top:.5rem;right:.5rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
-  .esrb-corner svg{height:34px;width:auto;display:block}
+  .esrb-corner svg,.esrb-corner img{height:34px;width:auto;display:block}
   .tw-feature>.esrb-corner{top:.8rem;right:.8rem}
-  .tw-feature>.esrb-corner svg{height:42px}
+  .tw-feature>.esrb-corner svg,.tw-feature>.esrb-corner img{height:42px}
   .g6-coverwrap{position:relative;flex-shrink:0;line-height:0}
   .g6-flame,.g6-esrb-corner{display:none}
   .g6-btn-m{display:none}

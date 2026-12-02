@@ -54,7 +54,7 @@ jobs:
           node build.mjs
           mkdir -p public/assets
           cp index.html data.json public/
-          cp assets/* public/assets/
+          cp -r assets/. public/assets/
           cp CNAME public/ 2>/dev/null || true
       - name: Commit refreshed data
         if: steps.guard.outputs.run == 'true' && github.event_name != 'push'

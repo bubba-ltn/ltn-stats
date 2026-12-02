@@ -14,3 +14,6 @@ Dynamic rebuild of lovethynerd.com/stats. Open `index.html` over HTTP (it also w
 Refresh locally: `node update.mjs && node build.mjs`
 
 Twitch: create an app at dev.twitch.tv, then either copy `twitch.config.example.json` to `twitch.config.json` (git-ignored) or set repo secrets `TWITCH_CLIENT_ID` / `TWITCH_CLIENT_SECRET`.
+
+## ESRB icons
+`assets/esrb/` holds ESRB's published vector rating icons (E, E10plus, T, M, AO, RP, RP-LM17). Open `assets/esrb/preview.html` to see them together. The page uses them for every game card and the GTA VI header; `esrb.json` caches each game's rating from esrb.org.
