@@ -220,9 +220,9 @@ rep('</body>', `<script>
       '@media(max-width:700px){.tw-feature{flex-direction:column;align-items:stretch;padding:0;min-height:0}.tw-bg{position:static;height:190px;-webkit-mask-image:none;mask-image:none}.tw-fbody{padding:1.2rem 1.4rem 1.6rem}.tw-row{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
       '</style>';
     out += '<div class="tw-feature' + (isGta ? ' tw-gta' : '') + '">' + (promo ? '<div class="tw-bg" style="background-image:url(\\'' + promo + '\\')"></div>' : '') +
-      '<div class="tw-fbody"><div class="tw-frank">#1 GAME CATEGORY</div><div class="tw-fname">' + first.name + '</div><div class="tw-fnum">' + fmt(first.viewers) + '</div><div class="tw-flbl">viewers right now</div></div></div>';
+      (window.esrbCorner ? window.esrbCorner(first.name) : '') + '<div class="tw-fbody"><div class="tw-frank">#1 GAME CATEGORY</div><div class="tw-fname">' + first.name + '</div><div class="tw-fnum">' + fmt(first.viewers) + '</div><div class="tw-flbl">viewers right now</div></div></div>';
     out += '<div class="tw-row">' + games.slice(1, 5).map(function (g, k) {
-      return '<div class="game-card visible"><span class="game-card-rank">#' + (k + 2) + '</span><div class="game-cover">' + art(g) + '</div><div class="game-card-info"><div class="game-card-title">' + g.name + '</div><div class="game-card-gross-row"><div class="game-card-gross-item"><span class="game-card-gross-label">Viewers</span><span class="game-card-gross-val">' + fmt(g.viewers) + '</span></div></div></div></div>';
+      return '<div class="game-card visible"><span class="game-card-rank">#' + (k + 2) + '</span><div class="game-cover">' + art(g) + (window.esrbCorner ? window.esrbCorner(g.name) : '') + '</div><div class="game-card-info"><div class="game-card-title">' + g.name + '</div><div class="game-card-gross-row"><div class="game-card-gross-item"><span class="game-card-gross-label">Viewers</span><span class="game-card-gross-val">' + fmt(g.viewers) + '</span></div></div></div></div>';
     }).join('') + '</div>';
     if (T.gta) {
       var o = T.gta.overallRank, gr = T.gta.gameRank, ahead = (T.nonGameAhead || []).filter(Boolean);
@@ -284,7 +284,7 @@ rep('</body>', `<script>
   var d = new Date(g.releaseDate + 'T12:00:00');
   root.innerHTML =
     '<p class="section-label">// Grand Theft Auto VI</p>' +
-    '<div class="g6-head"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p></div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
+    '<div class="g6-head"><div class="g6-coverwrap"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><span class="g6-flame" title="Trending now">' + window.g6Flame + '</span>' + (g.esrb ? '<span class="esrb-corner g6-esrb-corner" title="ESRB: ' + g.esrb.label + '">' + window.esrbIconSvg(g.esrb.rating, g.esrb.label) + '</span>' : '') + '</div><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p>' + (g.esrb ? '<button type="button" class="g6-btn g6-btn-m" data-g6-rs aria-haspopup="dialog">Ratings summary</button>' : '') + '</div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" data-g6-rs aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
     '<div class="g6-grid">' +
     '<div class="g6-card"><div class="g6-num">$' + g.official.dayOneRetailUSD + 'B</div><div class="g6-lbl">Day-one retail sales (Rockstar est.)</div></div>' +
     '<div class="g6-card"><div class="g6-num">' + g.official.preReleaseUnitsM + 'M</div><div class="g6-lbl">Units sold pre-release</div></div>' +
@@ -299,7 +299,7 @@ rep('</body>', `<script>
     '<p style="font-size:.78rem;color:#ddd;line-height:1.7"><strong style="color:var(--cyan)">What is next:</strong> ' + g.next + '</p>' +
     '<p style="font-size:.7rem;color:var(--sub);margin-top:.8rem">' + cirTxt + '</p>' +
     '<p style="margin-top:1rem;font-size:.6rem;color:#555;line-height:1.8;letter-spacing:.05em">Sources (as of ' + g.asOf + '): ' + g.sources.map(function (s) { return '<a href="' + s.u + '" style="color:inherit">' + s.t + '</a>'; }).join(' · ') + '</p>';
-  var rsb = document.getElementById('g6-rs'); if (rsb && g.esrb) rsb.addEventListener('click', function () { openRatings(g.esrb, rsb); });
+  document.querySelectorAll('[data-g6-rs]').forEach(function (b) { if (g.esrb) b.addEventListener('click', function () { openRatings(g.esrb, b); }); });
   var gi = (window.LIVE.images || {})['Grand Theft Auto VI']; if (gi) document.getElementById('g6-cover').src = gi;
 })();
 </script>
@@ -465,5 +465,47 @@ rep('</body>', `<script>
 
 // US flag graphic instead of the flag emoji (Windows shows the emoji as the letters "US")
 h = h.split('\u{1F1FA}\u{1F1F8}').join("<svg class=\"us-flag\" viewBox=\"0 0 19 10\" width=\"22\" height=\"12\" role=\"img\" aria-label=\"United States flag\" style=\"vertical-align:-1px;margin-right:.35rem;border-radius:1px\"><rect width=\"19\" height=\"10\" fill=\"#fff\"/><rect y=\"0.000\" width=\"19\" height=\"0.769\" fill=\"#B22234\"/><rect y=\"1.538\" width=\"19\" height=\"0.769\" fill=\"#B22234\"/><rect y=\"3.077\" width=\"19\" height=\"0.769\" fill=\"#B22234\"/><rect y=\"4.615\" width=\"19\" height=\"0.769\" fill=\"#B22234\"/><rect y=\"6.154\" width=\"19\" height=\"0.769\" fill=\"#B22234\"/><rect y=\"7.692\" width=\"19\" height=\"0.769\" fill=\"#B22234\"/><rect y=\"9.231\" width=\"19\" height=\"0.769\" fill=\"#B22234\"/><rect width=\"7.6\" height=\"5.385\" fill=\"#3C3B6E\"/><circle cx=\"0.65\" cy=\"0.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"1.85\" cy=\"0.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"3.05\" cy=\"0.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"4.25\" cy=\"0.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"5.45\" cy=\"0.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"6.65\" cy=\"0.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"1.25\" cy=\"1.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"2.45\" cy=\"1.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"3.65\" cy=\"1.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"4.85\" cy=\"1.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"6.05\" cy=\"1.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"0.65\" cy=\"1.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"1.85\" cy=\"1.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"3.05\" cy=\"1.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"4.25\" cy=\"1.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"5.45\" cy=\"1.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"6.65\" cy=\"1.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"1.25\" cy=\"2.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"2.45\" cy=\"2.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"3.65\" cy=\"2.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"4.85\" cy=\"2.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"6.05\" cy=\"2.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"0.65\" cy=\"2.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"1.85\" cy=\"2.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"3.05\" cy=\"2.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"4.25\" cy=\"2.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"5.45\" cy=\"2.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"6.65\" cy=\"2.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"1.25\" cy=\"3.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"2.45\" cy=\"3.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"3.65\" cy=\"3.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"4.85\" cy=\"3.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"6.05\" cy=\"3.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"0.65\" cy=\"3.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"1.85\" cy=\"3.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"3.05\" cy=\"3.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"4.25\" cy=\"3.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"5.45\" cy=\"3.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"6.65\" cy=\"3.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"1.25\" cy=\"4.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"2.45\" cy=\"4.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"3.65\" cy=\"4.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"4.85\" cy=\"4.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"6.05\" cy=\"4.00\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"0.65\" cy=\"4.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"1.85\" cy=\"4.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"3.05\" cy=\"4.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"4.25\" cy=\"4.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"5.45\" cy=\"4.50\" r=\"0.17\" fill=\"#fff\"/><circle cx=\"6.65\" cy=\"4.50\" r=\"0.17\" fill=\"#fff\"/></svg>");
+
+// 8. ESRB corner icons on every game card, flame + ESRB on the GTA VI mobile card
+rep('</head>', '<script>' + String.raw`
+window.esrbIconSvg = function (rating, label) {
+  var e = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var glyph = rating === 'M'
+    ? '<path d="M0 44V4H12.5L20 22L27.5 4H40V44H28V21L22.5 34H17.5L12 21V44Z" fill="#000"/>'
+    : '<text x="20" y="40" text-anchor="middle" font-family="Rajdhani,Arial Black,sans-serif" font-weight="900" font-size="' + (rating.length > 2 ? 30 : rating.length === 2 ? 40 : 52) + '" fill="#000">' + e(rating) + '</text>';
+  return '<svg viewBox="0 0 60 90" role="img" aria-label="ESRB rating ' + e(rating) + ', ' + e(label) + '" xmlns="http://www.w3.org/2000/svg">' +
+    '<rect width="60" height="90" fill="#000"/><rect x="3.4" y="3.4" width="53.2" height="15.4" fill="#fff"/>' +
+    '<text x="30" y="14.9" text-anchor="middle" font-family="Rajdhani,Arial Narrow,Arial,sans-serif" font-weight="700" font-size="13.5" fill="#000" textLength="48.5" lengthAdjust="spacingAndGlyphs">' + e(label) + '</text>' +
+    '<rect x="3.4" y="21.6" width="53.2" height="56.6" fill="#fff"/>' +
+    '<g transform="rotate(-12 30 50)"><g transform="translate(8 25.8) scale(1.1)">' + glyph + '</g></g>' +
+    '<text x="30" y="86.4" text-anchor="middle" font-family="Inter,Arial Black,Arial,sans-serif" font-weight="900" font-size="9" fill="#fff" textLength="47" lengthAdjust="spacingAndGlyphs">ESRB</text></svg>';
+};
+window.esrbCorner = function (title) {
+  var r = (window.LIVE && window.LIVE.esrb || {})[title];
+  return r ? '<span class="esrb-corner" title="ESRB: ' + r.label + '">' + window.esrbIconSvg(r.rating, r.label) + '</span>' : '';
+};
+window.g6Flame = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><defs><linearGradient id="g6f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset="1" stop-color="#ffb300"/></linearGradient></defs><path fill="url(#g6f)" d="M13.5 2c.6 3.4-1 5.3-2.6 7.2C9.3 11 8 12.6 8 15c0 3.3 2.2 6 5 6s5-2.4 5-5.6c0-2.1-.9-3.7-2-5.1-.3 1.3-.9 2.2-1.8 2.7.4-3.7-.4-7.9-1.7-11z"/></svg>';
+` + '</script></head>');
+rep('<style>', `<style>
+  .esrb-corner{position:absolute;top:.5rem;right:.5rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
+  .esrb-corner svg{height:34px;width:auto;display:block}
+  .tw-feature>.esrb-corner{top:.8rem;right:.8rem}
+  .tw-feature>.esrb-corner svg{height:42px}
+  .g6-coverwrap{position:relative;flex-shrink:0;line-height:0}
+  .g6-flame,.g6-esrb-corner{display:none}
+  .g6-btn-m{display:none}
+  @media(max-width:700px){
+    .g6-head{display:block!important;max-width:420px;margin:0 auto;border:1px solid var(--muted);background:var(--card);padding:0}
+    .g6-coverwrap{display:block}
+    .g6-head .g6-cover{display:block;width:100%!important;height:auto!important;aspect-ratio:3/4;object-fit:cover;border:0!important}
+    .g6-flame{display:flex;position:absolute;top:.5rem;left:.5rem;z-index:3;width:34px;height:34px;align-items:center;justify-content:center;background:rgba(10,10,25,.74);border-radius:8px;line-height:0}
+    .g6-esrb-corner{display:block}
+    .g6-hmain{padding:1.2rem 1.3rem 1.5rem}
+    .g6-hmain .demo-title{font-size:2rem}
+    .g6-esrb-col{display:none!important}
+    .g6-btn-m{display:inline-block;margin-top:1.1rem}
+  }`);
+
+h = h.replace(/(loading="lazy">)(\s*<\/div>\s*<div class="game-card-info">)/, '$1${window.esrbCorner(g.title)}$2');
 fs.writeFileSync(new URL('./index.html', import.meta.url), h);
 console.log('built', h.length);

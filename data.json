@@ -1,7 +1,8 @@
 {
-  "updated": "2026-12-02T21:25:56.813Z",
+  "updated": "2026-12-02T21:55:22.238Z",
   "errors": [
-    "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs"
+    "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs",
+    "esrb lookup: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\lookup-esrb.mjs"
   ],
   "boxOffice": {
     "source": "Box Office Mojo",
@@ -889,6 +890,88 @@
       "contentM": 3705,
       "hardwareM": 357,
       "accessoriesM": 183
+    }
+  },
+  "esrb": {
+    "Grand Theft Auto VI": {
+      "rating": "M",
+      "label": "MATURE 17+"
+    },
+    "Call of Duty: Modern Warfare 4": {
+      "rating": "M",
+      "label": "MATURE 17+"
+    },
+    "Gears of War: E-Day": {
+      "rating": "M",
+      "label": "MATURE 17+"
+    },
+    "Star Wars: Galactic Racer": {
+      "rating": "E10+",
+      "label": "EVERYONE 10+"
+    },
+    "EA Sports FC 27": {
+      "rating": "E",
+      "label": "EVERYONE"
+    },
+    "NBA 2K27": {
+      "rating": "E",
+      "label": "EVERYONE"
+    },
+    "Final Fantasy Resonance": {
+      "rating": "E10+",
+      "label": "EVERYONE 10+"
+    },
+    "Madden NFL 27": {
+      "rating": "E",
+      "label": "EVERYONE"
+    },
+    "Control: Resonant": {
+      "rating": "M",
+      "label": "MATURE 17+"
+    },
+    "Nintendo Switch Sports Resort": {
+      "rating": "E10+",
+      "label": "EVERYONE 10+"
+    },
+    "Resident Evil: Requiem": {
+      "rating": "M",
+      "label": "MATURE 17+"
+    },
+    "007 First Light": {
+      "rating": "T",
+      "label": "TEEN"
+    },
+    "MLB: The Show 26": {
+      "rating": "E",
+      "label": "EVERYONE"
+    },
+    "Crimson Desert": {
+      "rating": "M",
+      "label": "MATURE 17+"
+    },
+    "Call of Duty: Black Ops II": {
+      "rating": "M",
+      "label": "MATURE 17+"
+    },
+    "Forza Horizon 6": {
+      "rating": "E",
+      "label": "EVERYONE"
+    },
+    "Tomodachi Life: Living the Dream": {
+      "rating": "E",
+      "label": "EVERYONE"
+    },
+    "World of Warcraft": {
+      "rating": "T",
+      "label": "TEEN"
+    },
+    "League of Legends": {
+      "rating": "T",
+      "label": "TEEN"
+    },
+    "Counter-Strike": {
+      "rating": "M",
+      "label": "MATURE 17+"
     }
   }
 }

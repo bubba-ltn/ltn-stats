@@ -175,6 +175,25 @@ try {
   }
 } catch (e) { if (e.message !== '__skip__') { data.errors.push('twitch: ' + e.message); if (!(old.twitch && old.twitch.configured)) data.twitch = { configured: !!(data.twitch && data.twitch.configured), failed: true }; } }
 
+try { // ESRB ratings: cached in esrb.json; new titles are looked up on esrb.org (best effort, retried every 14 days at most)
+  let cache = {}; try { cache = JSON.parse(await fs.readFile(new URL('./esrb.json', import.meta.url), 'utf8')); } catch {}
+  cache._misses = cache._misses || {};
+  const titles = new Set(['Grand Theft Auto VI']);
+  if (data.circana) [...data.circana.month.rows, ...data.circana.ytd.rows].forEach(r => titles.add(r.title));
+  ((data.twitch && data.twitch.games) || []).forEach(g => titles.add(g.name));
+  const now = Date.now(), DAY = 864e5;
+  const todo = [...titles].filter(t => !cache[t] && !(cache._misses[t] && now - Date.parse(cache._misses[t]) < 14 * DAY));
+  if (todo.length) {
+    try {
+      const { lookupEsrb } = await import('./lookup-esrb.mjs');
+      const found = await lookupEsrb(todo);
+      for (const t of todo) { if (found[t]) { cache[t] = found[t]; delete cache._misses[t]; } else cache._misses[t] = new Date().toISOString(); }
+      await fs.writeFile(new URL('./esrb.json', import.meta.url), JSON.stringify(cache, null, 1));
+    } catch (e) { data.errors.push('esrb lookup: ' + String(e.message).split(String.fromCharCode(10))[0]); }
+  }
+  data.esrb = Object.fromEntries([...titles].filter(t => cache[t]).map(t => [t, { rating: cache[t].rating, label: cache[t].label }]));
+} catch (e) { data.errors.push('esrb: ' + e.message); }
+
 try { data.facts = JSON.parse(await fs.readFile(new URL('./facts.json', import.meta.url), 'utf8')); } catch (e) { data.errors.push('facts: ' + e.message); }
 
 await fs.writeFile(new URL('./data.json', import.meta.url), JSON.stringify(data, null, 2));
