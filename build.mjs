@@ -492,8 +492,8 @@ rep('<style>', `<style>
   /* "Powered by Love Thy Nerd": left-to-right fill on hover (logo stays white) */
   a.powered{text-decoration:none;color:#fff}
   a.powered>span{display:inline-block;color:#fff;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,var(--wipe) 0%,var(--wipe) 46%,#fff 54%,#fff 100%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;transition:background-position .28s ease-in}
-  a.powered>span:first-child{--wipe:var(--magenta)}
-  a.powered>span:last-child{--wipe:var(--cyan)}
+  a.powered>span:first-child{--wipe:var(--magenta);transition:background-position .38s ease-in .48s}
+  a.powered>span:last-child{--wipe:var(--cyan);transition:background-position .5s ease-in 0s}
   a.powered:hover>span:first-child,a.powered:focus-visible>span:first-child{background-position:0 0;transition:background-position .38s ease-out}
   a.powered:hover>span:last-child,a.powered:focus-visible>span:last-child{background-position:0 0;transition:background-position .5s ease-out .36s}
   @media(prefers-reduced-motion:reduce){a.powered>span,a.powered:hover>span,a.powered:focus-visible>span{transition-duration:.01ms!important;transition-delay:0s!important}}
