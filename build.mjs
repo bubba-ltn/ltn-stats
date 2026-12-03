@@ -122,14 +122,24 @@ rep('    gameGrid.appendChild(card);\n  });', `    if (g.live) { const im = card
       document.getElementById('game-source').innerHTML = 'Source: <a href="' + T.url + '" style="color:inherit">' + T.source + '</a> · ' + T.year;
     }
   })();
-  renderGames(topGames, document.getElementById('game-grid'));
-  if (window.__monthlyCards) renderGames(window.__monthlyCards, document.getElementById('monthly-grid'));`);
-rep('<div class="game-grid" id="game-grid"></div>', '<div class="game-grid" id="game-grid"></div>@@GS@@');
+  var __ffy = (LIVE.circana && LIVE.circana.ytd && LIVE.circana.ytd.year) || '', __ffm = (LIVE.circana && LIVE.circana.month && LIVE.circana.month.label) || '';
+  if (LIVE.circana && window.gameFeature) {
+    document.getElementById('game-feature').innerHTML = window.gameFeature(topGames[0], '#1 · BEST-SELLING GAME OF ' + __ffy + ' SO FAR');
+    renderGames(topGames.slice(1), document.getElementById('game-grid'));
+    if (window.__monthlyCards) {
+      document.getElementById('monthly-feature').innerHTML = window.gameFeature(window.__monthlyCards[0], '#1 · BEST-SELLING GAME OF ' + __ffm.toUpperCase());
+      renderGames(window.__monthlyCards.slice(1), document.getElementById('monthly-grid'));
+    }
+  } else {
+    renderGames(topGames, document.getElementById('game-grid'));
+    if (window.__monthlyCards) renderGames(window.__monthlyCards, document.getElementById('monthly-grid'));
+  }`);
+rep('<div class="game-grid" id="game-grid"></div>', '<div id="game-feature"></div><div class="game-grid" id="game-grid"></div>@@GS@@');
 h = h.replace(/@@GS@@\s*<p style="margin-top:1rem;font-size:0\.6rem;color:#555;line-height:1\.8;letter-spacing:0\.05em;">Source: NPD Group[\s\S]*?<\/p>/, `
       <p id="game-source" style="margin-top:1rem;font-size:0.6rem;color:#555;line-height:1.8;letter-spacing:0.05em;"></p>
       <div style="margin-top:4rem;">
         <p class="section-label" id="monthly-label">// Top 10 Best-Selling Games · Month</p>
-        <div class="game-grid" id="monthly-grid"></div>
+        <div id="monthly-feature"></div><div class="game-grid" id="monthly-grid"></div>
         <style>#monthly-spend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:2rem 0 0}@media(max-width:700px){#monthly-spend{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
         <div id="monthly-spend"></div>
         <p id="monthly-source" style="margin-top:1rem;font-size:0.6rem;color:#555;line-height:1.8;letter-spacing:0.05em;"></p>
@@ -216,12 +226,13 @@ rep('</body>', `<script>
       '.tw-fname{font-family:Rajdhani,sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;margin:.3rem 0 .8rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}' +
       '.tw-fnum{font-family:Rajdhani,sans-serif;font-weight:700;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;color:var(--cyan);text-shadow:0 2px 12px rgba(0,0,0,.6)}' +
       '.tw-flbl{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}' +
-      '.tw-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--muted);border:1px solid var(--muted);margin-top:1rem}' +
+      '.tw-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--muted);border:1px solid var(--muted);margin-top:1rem}' +
       '@media(max-width:700px){.tw-feature{flex-direction:column;align-items:stretch;padding:0;min-height:0}.tw-bg{position:static;height:190px;-webkit-mask-image:none;mask-image:none}.tw-fbody{padding:1.2rem 1.4rem 1.6rem}.tw-row{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
       '</style>';
-    out += '<div class="tw-feature' + (isGta ? ' tw-gta' : '') + '">' + (promo ? '<div class="tw-bg" style="background-image:url(\\'' + promo + '\\')"></div>' : '') +
-      (window.esrbCorner ? window.esrbCorner(first.name) : '') + '<div class="tw-fbody"><div class="tw-frank">#1 GAME CATEGORY</div><div class="tw-fname">' + first.name + '</div><div class="tw-fnum">' + fmt(first.viewers) + '</div><div class="tw-flbl">viewers right now</div></div></div>';
-    out += '<div class="tw-row">' + games.slice(1, 5).map(function (g, k) {
+    var A0 = (window.LIVE.gameArt || {})[first.name] || {}, vq = function (p) { return /^https?:/.test(p) ? p : p + '?v=' + (window.BUILD_V || ''); };
+    out += window.featureCard({ label: '#1 GAME CATEGORY', title: first.name, logo: A0.logo ? vq(A0.logo) : '', logoMax: A0.logoMax, bg: A0.hero ? vq(A0.hero) : (first.art || ''), bgPoster: !A0.hero, accent: isGta, esrbTitle: first.name,
+      stats: [{ v: fmt(first.viewers), l: 'Viewers right now' }].concat(T.gta && T.gta.name === first.name && T.gta.overallRank ? [{ v: '#' + T.gta.overallRank, l: 'Of all categories' }] : []) });
+    out += '<div class="tw-row">' + games.slice(1, 10).map(function (g, k) {
       return '<div class="game-card visible"><span class="game-card-rank">#' + (k + 2) + '</span><div class="game-cover">' + art(g) + (window.esrbCorner ? window.esrbCorner(g.name) : '') + '</div><div class="game-card-info"><div class="game-card-title">' + g.name + '</div><div class="game-card-gross-row"><div class="game-card-gross-item"><span class="game-card-gross-label">Viewers</span><span class="game-card-gross-val">' + fmt(g.viewers) + '</span></div></div></div></div>';
     }).join('') + '</div>';
     if (T.gta) {
@@ -589,6 +600,33 @@ rep('<style>', `<style>
     #movie-grid.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   }`);
 h = h.replace('<span id="bo-updated">live</span>', () => '<span id="bo-updated">live</span> · Artwork: The Movie Database (TMDB), not endorsed or certified by TMDB');
+
+// 12. Game sections: #1 as a full-width feature (logo + textless art), nine cards in a 3x3 grid (2 columns on phones)
+rep('</head>', '<script>' + String.raw`
+window.featureCard = function (o) {
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var logo = o.logo ? '<img class="mv-logo"' + (o.logoMax ? ' style="max-height:' + o.logoMax + 'px"' : '') + ' src="' + o.logo + '" alt="' + esc(o.title) + '" referrerpolicy="no-referrer">' : '<div class="mv-ftitle">' + esc(o.title) + '</div>';
+  var stats = (o.stats || []).map(function (x) { return '<div><b>' + x.v + '</b><span>' + esc(x.l) + '</span></div>'; }).join('');
+  return '<div class="mv-feature' + (o.accent ? ' is-nerdy' : '') + '">' +
+    (o.bg ? '<div class="mv-bg' + (o.bgPoster ? ' mv-bg-poster' : '') + '" style="background-image:url(' + "'" + o.bg + "'" + ')"></div>' : '') +
+    (o.esrbTitle && window.esrbCorner ? window.esrbCorner(o.esrbTitle) : '') +
+    '<div class="mv-fbody"><div class="mv-frank">' + esc(o.label) + '</div>' + logo +
+    (o.meta ? '<div class="mv-fmeta">' + o.meta + '</div>' : '') + (stats ? '<div class="mv-fstats">' + stats + '</div>' : '') + '</div></div>';
+};
+window.gameFeature = function (g, label) {
+  var A = (window.LIVE && window.LIVE.gameArt || {})[g.title] || {}, pic = ((window.LIVE && window.LIVE.images) || {})[g.title] || '';
+  var vq = function (p) { return /^https?:/.test(p) ? p : p + '?v=' + (window.BUILD_V || ''); };
+  return window.featureCard({ label: label, title: g.title, logo: A.logo ? vq(A.logo) : '', logoMax: A.logoMax, bg: A.hero ? vq(A.hero) : pic, bgPoster: !A.hero, esrbTitle: g.title,
+    meta: g.year + ' · ' + g.studio, stats: [{ v: g.globalSales, l: 'Rank' }, { v: g.usSales, l: 'Last month' }] });
+};
+` + '</script></head>');
+rep('<style>', `<style>
+  #game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  @media(max-width:700px){#game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+  .mv-feature>.esrb-corner{top:.5rem;bottom:auto;right:.5rem}
+  .mv-feature>.esrb-corner img,.mv-feature>.esrb-corner svg{height:42px!important}
+  #game-feature,#monthly-feature{margin-top:2rem}
+  #game-feature .mv-feature,#monthly-feature .mv-feature{margin-bottom:1rem}`);
 
 // 9. build stamp
 const BUILD = new Date().toISOString();

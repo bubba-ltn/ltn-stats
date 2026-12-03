@@ -33,7 +33,7 @@ export function shape(cats, gameName = 'Grand Theft Auto VI') {
   const g = all.find(r => r.name.toLowerCase() === gameName.toLowerCase());
   const gameRank = g ? (games.find(x => x.name === g.name) || {}).rank || null : null;
   const nonGameAhead = g ? all.filter(r => r.overallRank < g.overallRank).map(r => r.name) : [];
-  return { top: games.slice(0, 5).map(r => ({ name: r.name, viewers: r.viewers, art: r.art, rank: r.rank, overallRank: r.overallRank })), gta: g ? { name: g.name, viewers: g.viewers, art: g.art, overallRank: g.overallRank, gameRank } : null, nonGameAhead, captured: all.length };
+  return { top: games.slice(0, 10).map(r => ({ name: r.name, viewers: r.viewers, art: r.art, rank: r.rank, overallRank: r.overallRank })), gta: g ? { name: g.name, viewers: g.viewers, art: g.art, overallRank: g.overallRank, gameRank } : null, nonGameAhead, captured: all.length };
 }
 
 export async function scrapeTwitch({ gameName = 'Grand Theft Auto VI' } = {}) {

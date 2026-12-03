@@ -1,7 +1,6 @@
 {
-  "updated": "2026-12-03T00:16:05.374Z",
+  "updated": "2026-12-03T00:39:18.202Z",
   "errors": [
-    "images: v.replace is not a function",
     "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs",
     "esrb lookup: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\lookup-esrb.mjs"
   ],
@@ -497,43 +496,78 @@
     "games": [
       {
         "name": "Grand Theft Auto VI",
-        "viewers": 344000,
+        "viewers": 368000,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
         "rank": 1,
         "overallRank": 2
       },
       {
-        "name": "World of Warcraft",
+        "name": "League of Legends",
         "viewers": 107000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
         "rank": 2,
         "overallRank": 3
       },
       {
-        "name": "League of Legends",
-        "viewers": 99600,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
+        "name": "World of Warcraft",
+        "viewers": 107000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
         "rank": 3,
         "overallRank": 4
       },
       {
         "name": "Dota 2",
-        "viewers": 89800,
+        "viewers": 87700,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/29595-285x380.jpg",
         "rank": 4,
         "overallRank": 5
       },
       {
-        "name": "Counter-Strike",
-        "viewers": 75400,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
+        "name": "ROB RUN",
+        "viewers": 73600,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1753787976_IGDB-285x380.jpg",
         "rank": 5,
         "overallRank": 6
+      },
+      {
+        "name": "Counter-Strike",
+        "viewers": 73200,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
+        "rank": 6,
+        "overallRank": 7
+      },
+      {
+        "name": "Grand Theft Auto V",
+        "viewers": 61200,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32982_IGDB-285x380.jpg",
+        "rank": 7,
+        "overallRank": 8
+      },
+      {
+        "name": "Overwatch",
+        "viewers": 59000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/515025-285x380.jpg",
+        "rank": 8,
+        "overallRank": 9
+      },
+      {
+        "name": "VALORANT",
+        "viewers": 50500,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/516575-285x380.jpg",
+        "rank": 9,
+        "overallRank": 10
+      },
+      {
+        "name": "Minecraft",
+        "viewers": 48700,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/27471_IGDB-285x380.jpg",
+        "rank": 10,
+        "overallRank": 11
       }
     ],
     "gta": {
       "name": "Grand Theft Auto VI",
-      "viewers": 344000,
+      "viewers": 368000,
       "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
       "overallRank": 2,
       "gameRank": 1
@@ -963,17 +997,33 @@
       "rating": "E",
       "label": "EVERYONE"
     },
-    "World of Warcraft": {
+    "League of Legends": {
       "rating": "T",
       "label": "TEEN"
     },
-    "League of Legends": {
+    "World of Warcraft": {
       "rating": "T",
       "label": "TEEN"
     },
     "Counter-Strike": {
       "rating": "M",
       "label": "MATURE 17+"
+    },
+    "Grand Theft Auto V": {
+      "rating": "M",
+      "label": "MATURE 17+"
+    },
+    "Overwatch": {
+      "rating": "T",
+      "label": "TEEN"
+    },
+    "VALORANT": {
+      "rating": "T",
+      "label": "TEEN"
+    },
+    "Minecraft": {
+      "rating": "E10+",
+      "label": "EVERYONE 10+"
     }
   },
   "filmArt": {
@@ -981,6 +1031,23 @@
       "tmdbId": 299534,
       "logo": "g9ceyt6lxZwHgzdhgqrzy3WmZBB.png",
       "backdrop": "7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg"
+    }
+  },
+  "gameArt": {
+    "NBA 2K27": {
+      "steamAppId": 4356430,
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4356430/df162f57e7a2dac7873158d6c37af11f076bc10e/library_hero.jpg",
+      "logo": "assets/logos/nba2k27.png"
+    },
+    "Call of Duty: Modern Warfare 4": {
+      "steamAppId": 4435490,
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/4138eadd1bb476b0499f6ee7690aba461fdf179c/library_hero.jpg",
+      "logo": "assets/logos/cod-mw4.webp"
+    },
+    "Grand Theft Auto VI": {
+      "hero": "assets/gta6-vice-city.jpg",
+      "logo": "assets/logos/gta6.png",
+      "logoMax": 190
     }
   }
 }

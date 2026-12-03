@@ -1,0 +1,18 @@
+{
+  "_note": "Per-game art for the #1 feature cards. 'hero' = textless wide image, 'logo' = transparent title logo (local file under assets/logos). Missing heroes are filled automatically from Steam; a missing logo falls back to the text title.",
+  "NBA 2K27": {
+    "steamAppId": 4356430,
+    "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4356430/df162f57e7a2dac7873158d6c37af11f076bc10e/library_hero.jpg",
+    "logo": "assets/logos/nba2k27.png"
+  },
+  "Call of Duty: Modern Warfare 4": {
+    "steamAppId": 4435490,
+    "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/4138eadd1bb476b0499f6ee7690aba461fdf179c/library_hero.jpg",
+    "logo": "assets/logos/cod-mw4.webp"
+  },
+  "Grand Theft Auto VI": {
+    "hero": "assets/gta6-vice-city.jpg",
+    "logo": "assets/logos/gta6.png",
+    "logoMax": 190
+  }
+}

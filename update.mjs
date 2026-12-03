@@ -125,7 +125,7 @@ try { // GTA VI: hand-curated facts (gta.json) + whether Circana's charts includ
 
 // Cover / poster images: resolved here (not in the browser) so page loads never hit Wikipedia's rate limit.
 try {
-  const imgs = Object.fromEntries(Object.entries(old.images || {}).map(([k, v]) => [k, /Special:FilePath/.test(v) ? v : 'https://en.wikipedia.org/wiki/Special:FilePath/' + v.replace(/\?.*$/, '').split('/').pop() + '?width=330']));
+  const imgs = Object.fromEntries(Object.entries(old.images || {}).map(([k, v]) => [k, typeof v !== 'string' ? v : /Special:FilePath/.test(v) ? v : 'https://en.wikipedia.org/wiki/Special:FilePath/' + v.replace(/\?.*$/, '').split('/').pop() + '?width=330']));
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const wget = async u => { for (let i = 0; i < 4; i++) { const r = await fetch(u, { headers: { 'user-agent': 'LoveThyNerdStats/1.0 (stats page updater)', 'api-user-agent': 'LoveThyNerdStats/1.0' } }); if (r.status === 429) { await wait(1500 * (i + 1)); continue; } if (!r.ok) return null; return r.json(); } return null; };
   const thumb = async t => { const j = await wget('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_'))); return j && j.type === 'standard' && j.thumbnail && !/disambiguation/i.test(j.description || '') ? 'https://en.wikipedia.org/wiki/Special:FilePath/' + j.thumbnail.source.replace(/\?.*$/, '').split('/').pop() + '?width=330' : null; };
@@ -213,6 +213,28 @@ try { // Film art for the #1 box-office film (films.json, plus optional TMDB API
   }
   data.filmArt = Object.fromEntries(Object.entries(films).filter(([k]) => k[0] !== '_'));
 } catch (e) { data.errors.push('film art: ' + e.message); }
+
+try { // Art for the #1 game of each list (games.json; missing heroes are looked up on Steam by exact title)
+  let games = {}; try { games = JSON.parse(await fs.readFile(new URL('./games.json', import.meta.url), 'utf8')); } catch {}
+  const tops = [data.circana && data.circana.ytd && data.circana.ytd.rows[0] && data.circana.ytd.rows[0].title,
+    data.circana && data.circana.month && data.circana.month.rows[0] && data.circana.month.rows[0].title,
+    data.twitch && data.twitch.games && data.twitch.games[0] && data.twitch.games[0].name].filter(Boolean);
+  const nrm = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  let dirty = false;
+  for (const t of [...new Set(tops)]) {
+    if (games[t] && games[t].hero) continue;
+    try {
+      const sr = await (await fetch('https://store.steampowered.com/api/storesearch/?cc=us&l=en&term=' + encodeURIComponent(t))).json();
+      const hit = (sr.items || []).find(i => nrm(i.name) === nrm(t));
+      if (!hit) continue;
+      const gi = await (await fetch('https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json=' + encodeURIComponent(JSON.stringify({ ids: [{ appid: hit.id }], context: { language: 'english', country_code: 'US' }, data_request: { include_assets: true } })))).json();
+      const a = gi.response && gi.response.store_items && gi.response.store_items[0] && gi.response.store_items[0].assets;
+      if (a && a.library_hero) { games[t] = { ...(games[t] || {}), steamAppId: hit.id, hero: 'https://shared.akamai.steamstatic.com/store_item_assets/' + a.asset_url_format.replace('${FILENAME}', a.library_hero).replace(/\?.*$/, '') }; dirty = true; }
+    } catch (e) { data.errors.push('steam art ' + t + ': ' + e.message); }
+  }
+  if (dirty) await fs.writeFile(new URL('./games.json', import.meta.url), JSON.stringify(games, null, 2));
+  data.gameArt = Object.fromEntries(Object.entries(games).filter(([k]) => k[0] !== '_'));
+} catch (e) { data.errors.push('game art: ' + e.message); }
 
 try { data.facts = JSON.parse(await fs.readFile(new URL('./facts.json', import.meta.url), 'utf8')); } catch (e) { data.errors.push('facts: ' + e.message); }
 
