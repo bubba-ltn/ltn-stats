@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T00:39:18.202Z",
+  "updated": "2026-12-03T00:49:29.804Z",
   "errors": [
     "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs",
     "esrb lookup: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\lookup-esrb.mjs"
@@ -1045,9 +1045,10 @@
       "logo": "assets/logos/cod-mw4.webp"
     },
     "Grand Theft Auto VI": {
-      "hero": "assets/gta6-vice-city.jpg",
+      "hero": "assets/gta6-lucia-jason.jpg",
       "logo": "assets/logos/gta6.png",
-      "logoMax": 190
+      "logoMax": 300,
+      "heroPos": "center 22%"
     }
   }
 }

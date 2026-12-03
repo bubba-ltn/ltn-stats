@@ -230,7 +230,7 @@ rep('</body>', `<script>
       '@media(max-width:700px){.tw-feature{flex-direction:column;align-items:stretch;padding:0;min-height:0}.tw-bg{position:static;height:190px;-webkit-mask-image:none;mask-image:none}.tw-fbody{padding:1.2rem 1.4rem 1.6rem}.tw-row{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
       '</style>';
     var A0 = (window.LIVE.gameArt || {})[first.name] || {}, vq = function (p) { return /^https?:/.test(p) ? p : p + '?v=' + (window.BUILD_V || ''); };
-    out += window.featureCard({ label: '#1 GAME CATEGORY', title: first.name, logo: A0.logo ? vq(A0.logo) : '', logoMax: A0.logoMax, bg: A0.hero ? vq(A0.hero) : (first.art || ''), bgPoster: !A0.hero, accent: isGta, esrbTitle: first.name,
+    out += window.featureCard({ label: '#1 GAME CATEGORY', title: first.name, logo: A0.logo ? vq(A0.logo) : '', logoMax: A0.logoMax, bgPos: A0.heroPos, bg: A0.hero ? vq(A0.hero) : (first.art || ''), bgPoster: !A0.hero, accent: isGta, esrbTitle: first.name,
       stats: [{ v: fmt(first.viewers), l: 'Viewers right now' }].concat(T.gta && T.gta.name === first.name && T.gta.overallRank ? [{ v: '#' + T.gta.overallRank, l: 'Of all categories' }] : []) });
     out += '<div class="tw-row">' + games.slice(1, 10).map(function (g, k) {
       return '<div class="game-card visible"><span class="game-card-rank">#' + (k + 2) + '</span><div class="game-cover">' + art(g) + (window.esrbCorner ? window.esrbCorner(g.name) : '') + '</div><div class="game-card-info"><div class="game-card-title">' + g.name + '</div><div class="game-card-gross-row"><div class="game-card-gross-item"><span class="game-card-gross-label">Viewers</span><span class="game-card-gross-val">' + fmt(g.viewers) + '</span></div></div></div></div>';
@@ -577,13 +577,13 @@ rep('<style>', `<style>
   .mv-feature.is-nerdy{border-color:var(--magenta);box-shadow:0 0 0 1px var(--magenta)}
   .mv-bg{position:absolute;top:0;right:0;bottom:0;left:33.333%;background-size:cover;background-position:center right;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 45%);mask-image:linear-gradient(to right,transparent 0%,#000 45%)}
   .mv-bg-poster{background-size:contain;background-repeat:no-repeat;background-position:right center}
-  .mv-fbody{position:relative;z-index:1;max-width:min(46%,540px)}
+  .mv-fbody{position:relative;z-index:1;width:40%;max-width:560px;text-align:center}
   .mv-frank{font-family:Rajdhani,sans-serif;font-weight:700;font-size:.95rem;color:var(--sub);letter-spacing:.14em}
-  .mv-logo{display:block;max-width:100%;max-height:140px;width:auto;height:auto;margin:.7rem 0 .9rem;filter:drop-shadow(0 3px 12px rgba(0,0,0,.65))}
+  .mv-logo{display:block;max-width:100%;max-height:140px;width:auto;height:auto;margin:.7rem auto .9rem;filter:drop-shadow(0 3px 12px rgba(0,0,0,.65))}
   .mv-ftitle{font-family:Rajdhani,sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;margin:.5rem 0 .8rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}
   .mv-fmeta{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
   .mv-badge{position:absolute;top:.8rem;right:.8rem;z-index:3;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .55rem;border:1px solid var(--magenta);background:rgba(224,64,251,.18);color:var(--magenta);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-  .mv-fstats{display:flex;gap:2.2rem;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--muted)}
+  .mv-fstats{display:flex;justify-content:center;text-align:center;gap:2.2rem;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--muted)}
   .mv-fstats b{display:block;font-family:Rajdhani,sans-serif;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1;color:var(--cyan)}
   .mv-fstats span{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
   #movie-grid.movie-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -591,8 +591,9 @@ rep('<style>', `<style>
   @media(max-width:1024px){
     .mv-feature{flex-direction:column;align-items:stretch;padding:0;min-height:0}
     .mv-bg{position:static;height:clamp(210px,40vw,380px);-webkit-mask-image:none;mask-image:none;background-position:center center}
-    .mv-fbody{max-width:none;padding:1.4rem 1.6rem 1.8rem;text-align:center}
+    .mv-fbody{width:auto;max-width:none;padding:1.4rem 1.6rem 1.8rem;text-align:center}
     .mv-logo{margin-left:auto;margin-right:auto}
+    .mv-feature .mv-logo[style]{height:auto!important;max-height:230px!important}
     .mv-fstats{justify-content:center;gap:2.4rem}
     .mv-fstats>div{text-align:center}
   }
@@ -605,10 +606,10 @@ h = h.replace('<span id="bo-updated">live</span>', () => '<span id="bo-updated">
 rep('</head>', '<script>' + String.raw`
 window.featureCard = function (o) {
   var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-  var logo = o.logo ? '<img class="mv-logo"' + (o.logoMax ? ' style="max-height:' + o.logoMax + 'px"' : '') + ' src="' + o.logo + '" alt="' + esc(o.title) + '" referrerpolicy="no-referrer">' : '<div class="mv-ftitle">' + esc(o.title) + '</div>';
+  var logo = o.logo ? '<img class="mv-logo"' + (o.logoMax ? ' style="height:' + o.logoMax + 'px;object-fit:contain"' : '') + ' src="' + o.logo + '" alt="' + esc(o.title) + '" referrerpolicy="no-referrer">' : '<div class="mv-ftitle">' + esc(o.title) + '</div>';
   var stats = (o.stats || []).map(function (x) { return '<div><b>' + x.v + '</b><span>' + esc(x.l) + '</span></div>'; }).join('');
-  return '<div class="mv-feature' + (o.accent ? ' is-nerdy' : '') + '">' +
-    (o.bg ? '<div class="mv-bg' + (o.bgPoster ? ' mv-bg-poster' : '') + '" style="background-image:url(' + "'" + o.bg + "'" + ')"></div>' : '') +
+  return '<div class="mv-feature mv-gfeat' + (o.accent ? ' is-nerdy' : '') + '">' +
+    (o.bg ? '<div class="mv-bg' + (o.bgPoster ? ' mv-bg-poster' : '') + '" style="background-image:url(' + "'" + o.bg + "'" + ')' + (o.bgPos ? ';background-position:' + o.bgPos : '') + '"></div>' : '') +
     (o.esrbTitle && window.esrbCorner ? window.esrbCorner(o.esrbTitle) : '') +
     '<div class="mv-fbody"><div class="mv-frank">' + esc(o.label) + '</div>' + logo +
     (o.meta ? '<div class="mv-fmeta">' + o.meta + '</div>' : '') + (stats ? '<div class="mv-fstats">' + stats + '</div>' : '') + '</div></div>';
@@ -623,6 +624,7 @@ window.gameFeature = function (g, label) {
 rep('<style>', `<style>
   #game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   @media(max-width:700px){#game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+  @media(min-width:1025px){.mv-gfeat .mv-bg{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}}
   .mv-feature>.esrb-corner{top:.5rem;bottom:auto;right:.5rem}
   .mv-feature>.esrb-corner img,.mv-feature>.esrb-corner svg{height:42px!important}
   #game-feature,#monthly-feature{margin-top:2rem}
