@@ -576,15 +576,16 @@ rep('<style>', `<style>
   .mv-fstats b{display:block;font-family:Rajdhani,sans-serif;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1;color:var(--cyan)}
   .mv-fstats span{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
   #movie-grid.movie-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-  @media(max-width:700px){
+  /* phone AND tablet: stacked feature card (image on top, no fade), everything centered */
+  @media(max-width:1024px){
     .mv-feature{flex-direction:column;align-items:stretch;padding:0;min-height:0}
-    .mv-bg{position:static;height:210px;-webkit-mask-image:none;mask-image:none}
-    .mv-fbody{max-width:none;padding:1.2rem 1.4rem 1.6rem}
-    .mv-bg{background-position:center center}
-    .mv-fbody{text-align:center}
+    .mv-bg{position:static;height:clamp(210px,40vw,380px);-webkit-mask-image:none;mask-image:none;background-position:center center}
+    .mv-fbody{max-width:none;padding:1.4rem 1.6rem 1.8rem;text-align:center}
     .mv-logo{margin-left:auto;margin-right:auto}
     .mv-fstats{justify-content:center;gap:2.4rem}
     .mv-fstats>div{text-align:center}
+  }
+  @media(max-width:700px){
     #movie-grid.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   }`);
 h = h.replace('<span id="bo-updated">live</span>', () => '<span id="bo-updated">live</span> · Artwork: The Movie Database (TMDB), not endorsed or certified by TMDB');

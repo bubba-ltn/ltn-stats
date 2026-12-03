@@ -1010,15 +1010,16 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
   .mv-fstats b{display:block;font-family:Rajdhani,sans-serif;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1;color:var(--cyan)}
   .mv-fstats span{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
   #movie-grid.movie-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-  @media(max-width:700px){
+  /* phone AND tablet: stacked feature card (image on top, no fade), everything centered */
+  @media(max-width:1024px){
     .mv-feature{flex-direction:column;align-items:stretch;padding:0;min-height:0}
-    .mv-bg{position:static;height:210px;-webkit-mask-image:none;mask-image:none}
-    .mv-fbody{max-width:none;padding:1.2rem 1.4rem 1.6rem}
-    .mv-bg{background-position:center center}
-    .mv-fbody{text-align:center}
+    .mv-bg{position:static;height:clamp(210px,40vw,380px);-webkit-mask-image:none;mask-image:none;background-position:center center}
+    .mv-fbody{max-width:none;padding:1.4rem 1.6rem 1.8rem;text-align:center}
     .mv-logo{margin-left:auto;margin-right:auto}
     .mv-fstats{justify-content:center;gap:2.4rem}
     .mv-fstats>div{text-align:center}
+  }
+  @media(max-width:700px){
     #movie-grid.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   }
   .esrb-corner{position:absolute;top:auto;bottom:.5rem;right:.5rem;z-index:3;display:block;line-height:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
@@ -1861,7 +1862,7 @@ window.mvFeature = function (m) {
     '<div class="mv-fmeta">' + m.year + (m.director ? ' · ' + esc(m.director) : '') + '</div>' +
     '<div class="mv-fstats"><div><b>' + esc(m.global) + '</b><span>Global</span></div><div><b>' + esc(m.domestic) + '</b><span>U.S. Domestic</span></div></div></div></div>';
 };
-</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261203002546238"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261203002546238"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta property="og:title" content="Current Video Game Stats"><meta name="build" content="2026-12-03T00:25:46.238Z"><script>window.BUILD_V="20261203002546238";console.info("stats build 2026-12-03T00:25:46.238Z");</script></head>
+</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261203002744601"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261203002744601"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta property="og:title" content="Current Video Game Stats"><meta name="build" content="2026-12-03T00:27:44.601Z"><script>window.BUILD_V="20261203002744601";console.info("stats build 2026-12-03T00:27:44.601Z");</script></head>
 <body>
 
 <nav id="nav">
