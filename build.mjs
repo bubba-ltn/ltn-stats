@@ -489,11 +489,14 @@ rep('<style>', `<style>
   footer{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center;padding-bottom:2rem!important}
   footer .footer-right{align-items:center!important;text-align:center;max-width:880px}
   footer .footer-note{text-align:center!important;max-width:78ch}
-  a.powered{text-decoration:none;color:#fff;transition:opacity .2s}
-  a.powered span{transition:color .2s}
-  a.powered:hover span:first-child,a.powered:focus-visible span:first-child{color:var(--magenta)}
-  a.powered:hover span:last-child,a.powered:focus-visible span:last-child{color:var(--cyan)}
-  a.powered:hover{opacity:.95}
+  /* "Powered by Love Thy Nerd": left-to-right fill on hover (logo stays white) */
+  a.powered{text-decoration:none;color:#fff}
+  a.powered>span{display:inline-block;color:#fff;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,var(--wipe) 0%,var(--wipe) 46%,#fff 54%,#fff 100%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;transition:background-position .28s ease-in}
+  a.powered>span:first-child{--wipe:var(--magenta)}
+  a.powered>span:last-child{--wipe:var(--cyan)}
+  a.powered:hover>span:first-child,a.powered:focus-visible>span:first-child{background-position:0 0;transition:background-position .38s ease-out}
+  a.powered:hover>span:last-child,a.powered:focus-visible>span:last-child{background-position:0 0;transition:background-position .5s ease-out .36s}
+  @media(prefers-reduced-motion:reduce){a.powered>span,a.powered:hover>span,a.powered:focus-visible>span{transition-duration:.01ms!important;transition-delay:0s!important}}
   a.powered:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
   /* combined-industries equation: equal boxes in a grid, "+" between them, a separator, then the total */
   .combined-equation{display:flex!important;flex-direction:column;align-items:stretch!important;flex:1 1 auto;min-height:0}
