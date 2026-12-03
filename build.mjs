@@ -490,7 +490,8 @@ rep('<style>', `<style>
   footer .footer-right{align-items:center!important;text-align:center;max-width:880px}
   footer .footer-note{text-align:center!important;max-width:78ch}
   a.powered{text-decoration:none;color:#fff;transition:opacity .2s}
-  a.powered span:last-child{transition:color .2s}
+  a.powered span{transition:color .2s}
+  a.powered:hover span:first-child,a.powered:focus-visible span:first-child{color:var(--magenta)}
   a.powered:hover span:last-child,a.powered:focus-visible span:last-child{color:var(--cyan)}
   a.powered:hover{opacity:.95}
   a.powered:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}

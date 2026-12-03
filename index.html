@@ -1000,7 +1000,8 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
   footer .footer-right{align-items:center!important;text-align:center;max-width:880px}
   footer .footer-note{text-align:center!important;max-width:78ch}
   a.powered{text-decoration:none;color:#fff;transition:opacity .2s}
-  a.powered span:last-child{transition:color .2s}
+  a.powered span{transition:color .2s}
+  a.powered:hover span:first-child,a.powered:focus-visible span:first-child{color:var(--magenta)}
   a.powered:hover span:last-child,a.powered:focus-visible span:last-child{color:var(--cyan)}
   a.powered:hover{opacity:.95}
   a.powered:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
@@ -1809,7 +1810,7 @@ window.esrbCorner = function (title) {
   return r ? '<span class="esrb-corner" title="ESRB: ' + r.label + '">' + window.esrbIconSvg(r.rating, r.label) + '</span>' : '';
 };
 window.g6Flame = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><defs><linearGradient id="g6f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset="1" stop-color="#ffb300"/></linearGradient></defs><path fill="url(#g6f)" d="M13.5 2c.6 3.4-1 5.3-2.6 7.2C9.3 11 8 12.6 8 15c0 3.3 2.2 6 5 6s5-2.4 5-5.6c0-2.1-.9-3.7-2-5.1-.3 1.3-.9 2.2-1.8 2.7.4-3.7-.4-7.9-1.7-11z"/></svg>';
-</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261202235630631"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261202235630631"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta property="og:title" content="Current Video Game Stats"><meta name="build" content="2026-12-02T23:56:30.631Z"><script>window.BUILD_V="20261202235630631";console.info("stats build 2026-12-02T23:56:30.631Z");</script></head>
+</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261203000014054"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261203000014054"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta property="og:title" content="Current Video Game Stats"><meta name="build" content="2026-12-03T00:00:14.054Z"><script>window.BUILD_V="20261203000014054";console.info("stats build 2026-12-03T00:00:14.054Z");</script></head>
 <body>
 
 <nav id="nav">
