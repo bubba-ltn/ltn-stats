@@ -634,6 +634,15 @@ rep('<style>', `<style>
 const BUILD = new Date().toISOString();
 h = h.split('NERD CULTURE STATS // 2024').join('Current Video Game Stats').split('Nerd Culture Stats // 2024').join('Current Video Game Stats');
 h = h.replace('</head>', () => '<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=' + BUILD.replace(/\D/g, '') + '"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=' + BUILD.replace(/\D/g, '') + '"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta property="og:title" content="Current Video Game Stats"></head>');
+// 13. Link-preview (Open Graph / Twitter) card
+{
+  const U = 'https://stats.lovethynerd.com/', T = 'Stats make stories better', D = 'Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd.';
+  h = h.replace('</head>', () => '<meta name="description" content="' + D + '"><link rel="canonical" href="' + U + '">' +
+    '<meta property="og:type" content="website"><meta property="og:site_name" content="Love Thy Nerd"><meta property="og:url" content="' + U + '">' +
+    '<meta property="og:title" content="' + T + '"><meta property="og:description" content="' + D + '">' +
+    '<meta property="og:image" content="' + U + 'assets/social-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Stats make stories better. Powered by Love Thy Nerd.">' +
+    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + T + '"><meta name="twitter:description" content="' + D + '"><meta name="twitter:image" content="' + U + 'assets/social-share.jpg"></head>');
+}
 h = h.replace('</head>', () => '<meta name="build" content="' + BUILD + '"><script>window.BUILD_V="' + BUILD.replace(/\D/g, '') + '";console.info("stats build ' + BUILD + '");</script></head>');
 fs.writeFileSync(new URL('./index.html', import.meta.url), h);
 console.log('built', h.length);
