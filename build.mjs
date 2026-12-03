@@ -580,6 +580,11 @@ rep('<style>', `<style>
     .mv-feature{flex-direction:column;align-items:stretch;padding:0;min-height:0}
     .mv-bg{position:static;height:210px;-webkit-mask-image:none;mask-image:none}
     .mv-fbody{max-width:none;padding:1.2rem 1.4rem 1.6rem}
+    .mv-bg{background-position:center center}
+    .mv-fbody{text-align:center}
+    .mv-logo{margin-left:auto;margin-right:auto}
+    .mv-fstats{justify-content:center;gap:2.4rem}
+    .mv-fstats>div{text-align:center}
     #movie-grid.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   }`);
 h = h.replace('<span id="bo-updated">live</span>', () => '<span id="bo-updated">live</span> · Artwork: The Movie Database (TMDB), not endorsed or certified by TMDB');
