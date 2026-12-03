@@ -544,6 +544,46 @@ h = h.replace(/(loading="lazy">)(\s*<\/div>\s*<div class="game-card-info">)/, '$
 h = h.replace(/(<footer>\s*)<div style="display:flex;align-items:center;gap:1\.25rem;">[\s\S]*?<\/div>\s*<\/div>\s*(?=<div class="footer-right">)/, '$1');
 if (/class="footer-logo"/.test(h.slice(h.indexOf('<footer>'), h.indexOf('</footer>')))) throw new Error('footer logo block still present');
 
+// 11. Box office: #1 film as a full-width feature (logo + textless art), the other nine in a 3x3 grid (2 columns on mobile)
+rep('</head>', '<script>' + String.raw`
+window.mvFeature = function (m) {
+  var A = (window.LIVE && window.LIVE.filmArt || {})[m.title] || {};
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var poster = ((window.LIVE && window.LIVE.images) || {})[m.title] || m.tmdb || '';
+  var bg = A.backdrop ? 'https://image.tmdb.org/t/p/w1280/' + A.backdrop : poster;
+  var logo = A.logo ? '<img class="mv-logo" src="https://image.tmdb.org/t/p/w500/' + A.logo + '" alt="' + esc(m.title) + '" referrerpolicy="no-referrer">' : '<div class="mv-ftitle">' + esc(m.title) + '</div>';
+  return '<div class="mv-feature' + (m.nerdy ? ' is-nerdy' : '') + '">' +
+    (bg ? '<div class="mv-bg' + (A.backdrop ? '' : ' mv-bg-poster') + '" style="background-image:url(' + "'" + bg + "'" + ')"></div>' : '') +
+    '<div class="mv-fbody"><div class="mv-frank">#' + m.rank + ' · HIGHEST-GROSSING FILM OF ALL TIME</div>' + logo +
+    '<div class="mv-fmeta">' + m.year + (m.director ? ' · ' + esc(m.director) : '') + (m.nerdy ? ' <span class="mv-nerdy">✦ NERDY</span>' : '') + '</div>' +
+    '<div class="mv-fstats"><div><b>' + esc(m.global) + '</b><span>Global</span></div><div><b>' + esc(m.domestic) + '</b><span>U.S. Domestic</span></div></div></div></div>';
+};
+` + '</script></head>');
+rep('<div class="movie-grid" id="movie-grid"></div>', '<div id="movie-feature"></div><div class="movie-grid" id="movie-grid"></div>');
+rep('movies.forEach((m, i) => {', "document.getElementById('movie-feature').innerHTML = window.mvFeature(movies[0]);\nmovies.slice(1).forEach((m, i0) => { const i = i0 + 1;");
+rep('<style>', `<style>
+  .mv-feature{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--muted);min-height:340px;display:flex;align-items:center;padding:2.4rem;margin-bottom:1rem}
+  .mv-feature.is-nerdy{border-color:var(--magenta);box-shadow:0 0 0 1px var(--magenta)}
+  .mv-bg{position:absolute;inset:0;background-size:cover;background-position:center right;-webkit-mask-image:linear-gradient(to right,transparent 33.33%,#000 78%);mask-image:linear-gradient(to right,transparent 33.33%,#000 78%)}
+  .mv-bg-poster{background-size:contain;background-repeat:no-repeat;background-position:right center}
+  .mv-fbody{position:relative;z-index:1;max-width:min(46%,540px)}
+  .mv-frank{font-family:Rajdhani,sans-serif;font-weight:700;font-size:.95rem;color:var(--sub);letter-spacing:.14em}
+  .mv-logo{display:block;max-width:100%;max-height:140px;width:auto;height:auto;margin:.7rem 0 .9rem;filter:drop-shadow(0 3px 12px rgba(0,0,0,.65))}
+  .mv-ftitle{font-family:Rajdhani,sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;margin:.5rem 0 .8rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .mv-fmeta{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+  .mv-nerdy{display:inline-block;margin-left:.6rem;padding:.12rem .5rem;border:1px solid var(--magenta);color:var(--magenta);font-size:.62rem;letter-spacing:.12em}
+  .mv-fstats{display:flex;gap:2.2rem;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--muted)}
+  .mv-fstats b{display:block;font-family:Rajdhani,sans-serif;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1;color:var(--cyan)}
+  .mv-fstats span{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+  #movie-grid.movie-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  @media(max-width:700px){
+    .mv-feature{flex-direction:column;align-items:stretch;padding:0;min-height:0}
+    .mv-bg{position:static;height:210px;-webkit-mask-image:none;mask-image:none}
+    .mv-fbody{max-width:none;padding:1.2rem 1.4rem 1.6rem}
+    #movie-grid.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  }`);
+h = h.replace('<span id="bo-updated">live</span>', () => '<span id="bo-updated">live</span> · Artwork: The Movie Database (TMDB), not endorsed or certified by TMDB');
+
 // 9. build stamp
 const BUILD = new Date().toISOString();
 h = h.split('NERD CULTURE STATS // 2024').join('Current Video Game Stats').split('Nerd Culture Stats // 2024').join('Current Video Game Stats');

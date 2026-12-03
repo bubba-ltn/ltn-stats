@@ -195,6 +195,25 @@ try { // ESRB ratings: cached in esrb.json; new titles are looked up on esrb.org
   data.esrb = Object.fromEntries([...titles].filter(t => cache[t]).map(t => [t, { rating: cache[t].rating, label: cache[t].label }]));
 } catch (e) { data.errors.push('esrb: ' + e.message); }
 
+try { // Film art for the #1 box-office film (films.json, plus optional TMDB API lookup when TMDB_API_KEY is set)
+  let films = {}; try { films = JSON.parse(await fs.readFile(new URL('./films.json', import.meta.url), 'utf8')); } catch {}
+  const top = data.boxOffice && data.boxOffice.rows && data.boxOffice.rows[0];
+  const key = process.env.TMDB_API_KEY;
+  if (top && !films[top.title] && key) {
+    try {
+      const q = await (await fetch('https://api.themoviedb.org/3/search/movie?api_key=' + key + '&query=' + encodeURIComponent(top.title.replace(/Star Wars: Episode VII - /, 'Star Wars: ')) + '&year=' + top.year)).json();
+      const id = q.results && q.results[0] && q.results[0].id;
+      if (id) {
+        const im = await (await fetch('https://api.themoviedb.org/3/movie/' + id + '/images?api_key=' + key + '&include_image_language=en,null')).json();
+        const logo = (im.logos || []).filter(l => l.iso_639_1 === 'en').sort((a, b) => b.vote_average - a.vote_average)[0];
+        const bd = (im.backdrops || []).filter(b => b.iso_639_1 === null).sort((a, b) => b.vote_average - a.vote_average)[0];
+        if (logo || bd) { films[top.title] = { tmdbId: id, logo: logo && logo.file_path.slice(1), backdrop: bd && bd.file_path.slice(1) }; await fs.writeFile(new URL('./films.json', import.meta.url), JSON.stringify(films, null, 2)); }
+      }
+    } catch (e) { data.errors.push('tmdb art: ' + e.message); }
+  }
+  data.filmArt = Object.fromEntries(Object.entries(films).filter(([k]) => k[0] !== '_'));
+} catch (e) { data.errors.push('film art: ' + e.message); }
+
 try { data.facts = JSON.parse(await fs.readFile(new URL('./facts.json', import.meta.url), 'utf8')); } catch (e) { data.errors.push('facts: ' + e.message); }
 
 await fs.writeFile(new URL('./data.json', import.meta.url), JSON.stringify(data, null, 2));

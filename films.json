@@ -1,0 +1,8 @@
+{
+  "_note": "Per-film art on TMDB (image.tmdb.org). 'logo' = transparent title PNG, 'backdrop' = textless marketing image. Only the #1 film uses it today; add entries here (or set TMDB_API_KEY to auto-fill).",
+  "Avengers: Endgame": {
+    "tmdbId": 299534,
+    "logo": "g9ceyt6lxZwHgzdhgqrzy3WmZBB.png",
+    "backdrop": "7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg"
+  }
+}
