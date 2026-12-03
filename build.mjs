@@ -633,7 +633,7 @@ rep('<style>', `<style>
 // 9. build stamp
 const BUILD = new Date().toISOString();
 h = h.split('NERD CULTURE STATS // 2024').join('Current Video Game Stats').split('Nerd Culture Stats // 2024').join('Current Video Game Stats');
-h = h.replace('</head>', () => '<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=' + BUILD.replace(/\D/g, '') + '"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=' + BUILD.replace(/\D/g, '') + '"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta property="og:title" content="Current Video Game Stats"></head>');
+h = h.replace('</head>', () => '<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=' + BUILD.replace(/\D/g, '') + '"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=' + BUILD.replace(/\D/g, '') + '"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"></head>');
 // 13. Link-preview (Open Graph / Twitter) card
 {
   const U = 'https://stats.lovethynerd.com/', T = 'Stats make stories better', D = 'Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd.';
