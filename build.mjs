@@ -186,7 +186,7 @@ rep('<style>', `<style>
   .powered{display:flex;justify-content:center;align-items:center;gap:.8rem;padding:2.5rem 1rem 1.5rem;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.25em;font-size:.95rem;color:#fff;text-transform:uppercase;border-top:1px solid var(--muted)}
 `);
 rep('</footer>', `</footer>
-<a class="powered" href="https://www.lovethynerd.com" target="_blank" rel="noopener" aria-label="Powered by Love Thy Nerd (lovethynerd.com)"><span>Powered by</span>${logoSvg.replace('height:24px', 'height:34px')}<span>Love Thy Nerd</span></a>`);
+<div class="powered-bar"><a class="powered" href="https://www.lovethynerd.com" target="_blank" rel="noopener" aria-label="Powered by Love Thy Nerd (lovethynerd.com)"><span>Powered by</span>${logoSvg.replace('height:24px', 'height:34px')}<span>Love Thy Nerd</span></a></div>`);
 rep('</body>', `<script>
 (function () {
   var g = (window.LIVE || {}).gta, root = document.getElementById('gta6-root');
@@ -489,6 +489,9 @@ rep('<style>', `<style>
   footer{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center;padding-bottom:2rem!important}
   footer .footer-right{align-items:center!important;text-align:center;max-width:880px}
   footer .footer-note{text-align:center!important;max-width:78ch}
+  /* only the logo + words are clickable: the full-width row (divider, spacing) is a plain wrapper */
+  .powered-bar{display:flex;justify-content:center;align-items:center;padding:2.5rem 1rem 1.5rem;border-top:1px solid var(--muted)}
+  a.powered{display:inline-flex!important;width:auto!important;border-top:0!important;padding:.35rem .5rem!important;margin:0!important}
   /* "Powered by Love Thy Nerd": left-to-right fill on hover (logo stays white) */
   a.powered{text-decoration:none;color:#fff}
   a.powered>span{display:inline-block;color:#fff;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,var(--wipe) 0%,var(--wipe) 46%,#fff 54%,#fff 100%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;transition:background-position .28s ease-in}
