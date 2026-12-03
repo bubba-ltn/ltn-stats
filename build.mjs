@@ -624,7 +624,7 @@ window.gameFeature = function (g, label) {
 rep('<style>', `<style>
   #game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   @media(max-width:700px){#game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-  @media(min-width:1025px){.mv-gfeat .mv-bg{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}}
+  @media(min-width:1025px){.mv-gfeat .mv-bg{left:25%;right:auto;width:83.333%;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}}
   .mv-feature>.esrb-corner{top:.5rem;bottom:auto;right:.5rem}
   .mv-feature>.esrb-corner img,.mv-feature>.esrb-corner svg{height:42px!important}
   #game-feature,#monthly-feature{margin-top:2rem}
