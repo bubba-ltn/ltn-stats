@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T05:05:33.186Z",
+  "updated": "2026-12-04T06:00:32.479Z",
   "errors": [],
   "boxOffice": {
     "source": "Box Office Mojo",
@@ -488,83 +488,83 @@
   "twitch": {
     "configured": true,
     "mode": "scrape",
-    "asOf": "2026-12-04T05:05:47.013Z",
+    "asOf": "2026-12-04T06:00:44.949Z",
     "source": "twitch.tv/directory (public page)",
     "games": [
       {
         "name": "Grand Theft Auto VI",
-        "viewers": 145000,
+        "viewers": 114000,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
         "rank": 1,
         "overallRank": 2
       },
       {
-        "name": "Overwatch",
-        "viewers": 82700,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/515025-285x380.jpg",
+        "name": "Counter-Strike",
+        "viewers": 105000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
         "rank": 2,
         "overallRank": 3
       },
       {
-        "name": "ROB RUN",
-        "viewers": 75300,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1753787976_IGDB-285x380.jpg",
+        "name": "Overwatch",
+        "viewers": 94800,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/515025-285x380.jpg",
         "rank": 3,
         "overallRank": 4
       },
       {
-        "name": "Counter-Strike",
-        "viewers": 74900,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
+        "name": "ROB RUN",
+        "viewers": 90700,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1753787976_IGDB-285x380.jpg",
         "rank": 4,
         "overallRank": 5
       },
       {
         "name": "World of Warcraft",
-        "viewers": 58800,
+        "viewers": 58500,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
         "rank": 5,
         "overallRank": 6
       },
       {
         "name": "League of Legends",
-        "viewers": 43800,
+        "viewers": 41700,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
         "rank": 6,
         "overallRank": 8
       },
       {
         "name": "Fortnite",
-        "viewers": 35500,
+        "viewers": 31200,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/33214-285x380.jpg",
         "rank": 7,
         "overallRank": 9
       },
       {
         "name": "VALORANT",
-        "viewers": 26300,
+        "viewers": 29200,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/516575-285x380.jpg",
         "rank": 8,
         "overallRank": 10
       },
       {
         "name": "Teamfight Tactics",
-        "viewers": 23800,
+        "viewers": 22200,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/513143-285x380.jpg",
         "rank": 9,
         "overallRank": 11
       },
       {
-        "name": "Deadlock",
-        "viewers": 23400,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/2132205352_IGDB-285x380.jpg",
+        "name": "Marvel Rivals",
+        "viewers": 19100,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1264310518_IGDB-285x380.jpg",
         "rank": 10,
         "overallRank": 12
       }
     ],
     "gta": {
       "name": "Grand Theft Auto VI",
-      "viewers": 145000,
+      "viewers": 114000,
       "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
       "overallRank": 2,
       "gameRank": 1
@@ -994,13 +994,13 @@
       "rating": "E",
       "label": "EVERYONE"
     },
-    "Overwatch": {
-      "rating": "T",
-      "label": "TEEN"
-    },
     "Counter-Strike": {
       "rating": "M",
       "label": "MATURE 17+"
+    },
+    "Overwatch": {
+      "rating": "T",
+      "label": "TEEN"
     },
     "World of Warcraft": {
       "rating": "T",
