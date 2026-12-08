@@ -1310,11 +1310,15 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
   /* phones: centered card text + data; the first card of each grid spans both columns (1fr) as a banner, the rest sit two per row (2fr) */
   @media(max-width:700px){
     .g6-thead{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
-    .g6-track{padding:1.2rem 1rem .8rem}
-    .g6-msr{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:'d s' 'l l' 'nn nn'!important;gap:.4rem .8rem;text-align:left!important;padding:.9rem 0!important}
-    .g6-msr .d{grid-area:d;align-self:center;color:var(--cyan);white-space:nowrap}.g6-msr .l{grid-area:l}.g6-msr .nn{grid-area:nn;justify-content:flex-start;gap:1.6rem}.g6-msr .s{grid-area:s;text-align:right}
-    .g6-msr .n{min-width:0!important;font-size:1.3rem;text-align:left!important}.g6-msr.h{display:none}
-    .g6-msr .s br{display:none}.g6-msr .s a{margin-left:.5rem}
+    .g6-track{padding:1.2rem 1rem .8rem;text-align:center}
+    .g6-big,.g6-bigl{text-align:center}
+    .g6-bigl{letter-spacing:.06em;font-size:.6rem}
+    .g6-thead{text-align:center}
+    .g6-ms .l{text-align:center}
+    .g6-msr{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:'d' 's' 'l' 'nn'!important;justify-items:center;gap:.4rem .8rem;text-align:center!important;padding:1rem 0!important}
+    .g6-msr .d{grid-area:d;align-self:center;color:var(--cyan);white-space:nowrap}.g6-msr .l{grid-area:l}.g6-msr .nn{grid-area:nn;justify-content:center;gap:1.6rem}.g6-msr .s{grid-area:s;text-align:center!important}
+    .g6-msr .n{min-width:0!important;font-size:1.3rem;text-align:center!important}.g6-msr.h{display:none}
+    .g6-msr .s a{display:block;margin-top:.3rem}
     .g6-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
     .g6-grid>.g6-card:first-child{grid-column:1/-1}
     /* every info panel: centered text */
@@ -2236,7 +2240,7 @@ window.gameFeature = function (g, label) {
   return window.featureCard({ label: label, title: g.title, logo: A.logo ? vq(A.logo) : '', logoMax: A.logoMax, bg: A.hero ? vq(A.hero) : pic, bgLeft: A.heroLeft, bgPoster: !A.hero, esrbTitle: g.title,
     meta: g.year + ' · ' + g.studio, stats: [{ v: g.globalSales, l: 'Rank' }, { v: g.usSales, l: 'Last month' }] });
 };
-</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261208021447756"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261208021447756"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta name="description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><link rel="canonical" href="https://stats.lovethynerd.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Love Thy Nerd"><meta property="og:url" content="https://stats.lovethynerd.com/"><meta property="og:title" content="Stats make stories better"><meta property="og:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta property="og:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Stats make stories better. Powered by Love Thy Nerd."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stats make stories better"><meta name="twitter:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta name="twitter:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta name="build" content="2026-12-08T02:14:47.756Z"><script>window.BUILD_V="20261208021447756";console.info("stats build 2026-12-08T02:14:47.756Z");</script></head>
+</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261208021821581"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261208021821581"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta name="description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><link rel="canonical" href="https://stats.lovethynerd.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Love Thy Nerd"><meta property="og:url" content="https://stats.lovethynerd.com/"><meta property="og:title" content="Stats make stories better"><meta property="og:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta property="og:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Stats make stories better. Powered by Love Thy Nerd."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stats make stories better"><meta name="twitter:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta name="twitter:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta name="build" content="2026-12-08T02:18:21.581Z"><script>window.BUILD_V="20261208021821581";console.info("stats build 2026-12-08T02:18:21.581Z");</script></head>
 <body>
 
 <nav id="nav">
@@ -3528,8 +3532,8 @@ document.querySelectorAll('.movie-card.reveal').forEach(el => observer.observe(e
       return '<div class="g6-msr"><div class="d">' + fd(p.date) + '</div><div class="l">' + esc(p.label) + '<small>' + esc(p.note || '') + '</small></div><div class="nn"><div class="n">' + p.units + 'M</div><div class="n">' + (p.usd ? '$' + p.usd.toFixed(p.usd % 1 ? 2 : 1) + 'B' : '—') + '</div></div><div class="s"><span class="g6-tag ' + (p.kind === 'official' ? 'o' : 'e') + '">' + (p.kind === 'official' ? 'Official' : 'Estimate') + '</span><br><a href="' + p.url + '" target="_blank" rel="noopener">' + esc(p.who) + '</a></div></div>';
     }).join('');
     return '<div class="g6-track"><div class="g6-thead">' +
-      '<div><div class="g6-big">' + (curUsd ? '$' + curUsd.toFixed(1) + 'B' : '—') + '</div><div class="g6-bigl"><b>Gross sales to date</b><br>' + esc(cur.who) + ' est. · ' + (cur.note ? esc(cur.note) : fd(cur.date)) + '</div></div>' +
-      '<div><div class="g6-big">' + cur.units + 'M</div><div class="g6-bigl"><b>Units sold to date</b><br>' + esc(cur.who) + ' est. · updated ' + fd(cur.date) + '</div></div></div>' +
+      '<div><div class="g6-big">' + (curUsd ? '$' + curUsd.toFixed(1) + 'B' : '—') + '</div><div class="g6-bigl"><b>Gross sales to date</b><br>' + esc(cur.who) + ' est.<br>' + (cur.note ? esc(cur.note) : fd(cur.date)) + '</div></div>' +
+      '<div><div class="g6-big">' + cur.units + 'M</div><div class="g6-bigl"><b>Units sold to date</b><br>' + esc(cur.who) + ' est.<br>Updated ' + fd(cur.date) + '</div></div></div>' +
       svg + '<div class="g6-leg"><span><i style="background:#00e5ff"></i>Official</span><span><i style="border:2px solid #e040fb;box-sizing:border-box"></i>Analyst estimate</span><span>Cumulative units sold</span></div>' +
       '<div class="g6-ms"><div class="g6-msr h" style="border-bottom:0;padding-bottom:.2rem"><div class="d">Date</div><div class="d">Milestone</div><div class="d" style="text-align:right">Units · Gross</div><div class="d" style="text-align:right">Source</div></div>' + rows + '</div></div>';
   }
