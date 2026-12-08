@@ -159,10 +159,10 @@ rep('<style>', `<style>
   .g6-track{margin:2rem 0;background:var(--card);border:1px solid var(--muted);padding:1.6rem 1.6rem 1.2rem;position:relative;overflow:hidden}
   .g6-track:before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
   .g6-thead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-bottom:1.2rem}
-  .g6-big{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2.6rem,7vw,4.6rem);line-height:.95;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .g6-big{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2.4rem,6vw,3.4rem);line-height:.95;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .g6-bigl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-top:.5rem;line-height:1.5}
   .g6-bigl b{color:var(--cyan);font-weight:600}
-  .g6-svg{width:100%;height:auto;display:block;margin:.4rem 0 0}
+  .g6-svg{width:100%;height:auto;display:block;margin:.4rem auto 0;max-height:260px}
   .g6-leg{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin:.4rem 0 1rem}
   .g6-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.45rem;vertical-align:-1px}
   .g6-ms{border-top:1px solid var(--muted)}
@@ -322,7 +322,7 @@ rep('</body>', `<script>
     if (!pts.length) return '';
     var cur = pts[pts.length - 1], curUsd = (ge && ge.usd >= (cur.usd || 0)) ? ge.usd : cur.usd;
     var fd = function (d) { var t = new Date(d + 'T12:00:00'); return t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
-    var sm = window.innerWidth < 700, W = sm ? 420 : 640, H = sm ? 270 : 240, L = sm ? 40 : 44, R = sm ? 24 : 28, T = 44, B = 38, F1 = sm ? 16 : 13, F2 = sm ? 12 : 10;
+    var sm = window.innerWidth < 700, W = sm ? 420 : 1000, H = sm ? 270 : 230, L = sm ? 40 : 48, R = sm ? 24 : 40, T = 40, B = 34, F1 = sm ? 16 : 14, F2 = sm ? 12 : 11;
     var t0 = new Date(pts[0].date + 'T12:00:00').getTime(), t1 = new Date(cur.date + 'T12:00:00').getTime(), span = Math.max(t1 - t0, 864e5 * 3);
     var maxU = Math.ceil(cur.units / 20) * 20, X = function (d) { return L + (new Date(d + 'T12:00:00').getTime() - t0) / span * (W - L - R); }, Y = function (u) { return T + (1 - u / maxU) * (H - T - B); };
     var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p.date).toFixed(1) + ' ' + Y(p.units).toFixed(1); }).join(' ');
