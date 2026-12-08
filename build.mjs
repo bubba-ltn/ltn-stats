@@ -280,6 +280,18 @@ rep('</body>', `<script>
     requestAnimationFrame(function () { m.classList.add('open'); m._x.focus({ preventScroll: true }); });
   }
   var d = new Date(g.releaseDate + 'T12:00:00');
+  function autoHtml() {
+    var a = g.auto; if (!a) return '';
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }, out = '';
+    var L = a.latest;
+    if (L && L.sentences && L.sentences.length) {
+      out += '<div class="g6-note g6-auto"><strong>Latest from Take-Two</strong> · ' + esc(L.date) + ' · <a href="' + L.url + '" target="_blank" rel="noopener" style="color:var(--cyan)">' + esc(L.title) + '</a><br>' + esc(L.sentences[0]) + '</div>';
+    }
+    if (a.news && a.news.length) {
+      out += '<div class="g6-note g6-auto"><strong>In the news</strong> (updated nightly)<ul style="margin:.5rem 0 0 1.1rem;padding:0">' + a.news.slice(0, 4).map(function (n) { return '<li><a href="' + n.url + '" target="_blank" rel="noopener" style="color:inherit">' + esc(n.title) + '</a> <span style="color:var(--sub)">— ' + esc(n.source) + ', ' + esc(n.date) + '</span></li>'; }).join('') + '</ul></div>';
+    }
+    return out;
+  }
   root.innerHTML =
     '<p class="section-label">// Grand Theft Auto VI</p>' +
     '<div class="g6-head"><div class="g6-coverwrap"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><span class="g6-flame" title="Trending now">' + window.g6Flame + '</span>' + (g.esrb ? '<span class="esrb-corner g6-esrb-corner" title="ESRB: ' + g.esrb.label + '">' + window.esrbIconSvg(g.esrb.rating, g.esrb.label) + '</span>' : '') + '</div><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p>' + (g.esrb ? '<button type="button" class="g6-btn g6-btn-m" data-g6-rs aria-haspopup="dialog">Ratings summary</button>' : '') + '</div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" data-g6-rs aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
@@ -290,6 +302,7 @@ rep('</body>', `<script>
     '<div class="g6-card"><div class="g6-num">' + (g.official.dayOneRetailUSD / 0.8).toFixed(1) + '×</div><div class="g6-lbl">GTA V day one (~$0.8B)</div></div></div>' +
     '<div class="g6-cols"><div><h3>Pre-sales</h3><ul>' + g.preSales.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
     '<div><h3>Launch day</h3><ul>' + g.launchDay.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
+    autoHtml() +
     '<p class="section-label" style="margin-top:2rem">// In context (USD billions)</p>' +
     bars.map(function (b) { return '<div class="g6-bar"><div class="m"><span>' + b.l + '</span><span>$' + b.v.toFixed(2) + 'B</span></div><div class="t"><div class="f" style="width:' + (b.v / max * 100).toFixed(1) + '%' + (b.hi ? '' : ';opacity:.55') + '"></div></div></div>'; }).join('') +
     twitchHtml() +

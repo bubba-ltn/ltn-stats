@@ -123,6 +123,11 @@ try { // GTA VI: hand-curated facts (gta.json) + whether Circana's charts includ
   data.gta = g;
 } catch (e) { data.errors.push('gta: ' + e.message); }
 
+try { // GTA VI sales watch: Take-Two press releases + headlines (public pages, no keys); keeps the last snapshot on failure
+  const { scrapeGta } = await import('./scrape-gta.mjs');
+  data.gta = { ...(data.gta || {}), auto: await scrapeGta(old.gta?.auto || {}) };
+} catch (e) { data.errors.push('gta watch: ' + e.message); if (data.gta && old.gta?.auto) data.gta.auto = old.gta.auto; }
+
 // Cover / poster images: resolved here (not in the browser) so page loads never hit Wikipedia's rate limit.
 try {
   const imgs = Object.fromEntries(Object.entries(old.images || {}).map(([k, v]) => [k, typeof v !== 'string' ? v : /Special:FilePath/.test(v) ? v : 'https://en.wikipedia.org/wiki/Special:FilePath/' + v.replace(/\?.*$/, '').split('/').pop() + '?width=330']));

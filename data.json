@@ -1,6 +1,8 @@
 {
-  "updated": "2026-12-04T06:00:32.479Z",
-  "errors": [],
+  "updated": "2026-12-08T01:29:53.536Z",
+  "errors": [
+    "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs"
+  ],
   "boxOffice": {
     "source": "Box Office Mojo",
     "url": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/",
@@ -24,8 +26,8 @@
       {
         "rank": 3,
         "title": "Spider-Man: Brand New Day",
-        "global": "$2.524B",
-        "domestic": "$959.1M",
+        "global": "$2.533B",
+        "domestic": "$964.1M",
         "year": 2026,
         "nerdy": true
       },
@@ -433,6 +435,170 @@
       "month": null,
       "ytd": null,
       "monthLabel": "October 2026"
+    },
+    "auto": {
+      "asOf": "2026-12-08T01:30:05.237Z",
+      "source": "ir.take2games.com press releases + Google News RSS",
+      "latest": {
+        "slug": "grand-theft-auto-vi-shatters-entertainment-box-office-records",
+        "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
+        "title": "Grand Theft Auto VI Shatters Entertainment Box Office Records with $3.79 Billion in Day One Retail Sales",
+        "date": "2026-11-20",
+        "checked": true,
+        "sentences": [
+          "Rockstar Games ®, a label of Take-Two Interactive Software, Inc. (NASDAQ: TTWO), is proud to announce that Grand Theft Auto VI day one retail sales* reached $3.79 billion, setting a new record for entertainment across any medium, and becoming the biggest entertainment launch in history."
+        ]
+      },
+      "news": [
+        {
+          "title": "GTA VI’s $3.79 billion debut has Zuckerberg joking and Musk laughing, but Take-Two investors still want more",
+          "source": "Fortune",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbWxyX2puY3RjSkYwSlJNT251RnVVNm82R1NwSE1hcUpNcEdGam5YU1p3cldWTS1NWHJBT3I1c3RNSHdMb29SRXVZR3FpYmNaRlA2WFFRMk5Dd3FsN1ZFTERGWVk0clRFTUZxekdaeHVVRVJRYzUwVHYtR25aWUdVVFJZVUk3VkxfSnlSMURVSmtHU1ZqVVdGUVRMQjNmbmk4aWZuTzg5bkhIWGRMR1NrdENfbFRzSE9BN0F3a2hvSEZDeFpnQmVyRHpFOA?oc=5",
+          "date": "2026-11-25"
+        },
+        {
+          "title": "GTA 6 Day One Sales Record: $3.79B Launch Explained",
+          "source": "25YearsLaterSite.com",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUVpuQ1ZvU2F2aThEQmFmS3ZxZUtSTEg0c0xYUXZYY3RqaS1QTFlOb21SU1N6QmlGTTd4N00tMmhuaUJERjdiSnFRVlhoU3puT3hiWi1qaEpsV2tDTjFyeFFWZUVkOFRrbE1XMEw2ejJ0TXEwXzZJR3RyTVFrYlA2YUt6UmZlTVgtdTlwVF9jamlvSG1zc1Z0Wg?oc=5",
+          "date": "2026-11-25"
+        },
+        {
+          "title": "GTA VI Sales Record: $3.79B in One Day, Why It Worked",
+          "source": "shattered.io",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdXAxTTFPRFdoMGJTY1dPcng0Q1dCaFNtQkQ4ZDA0aWtLcE4xR2dVVldUMURlYXJOb25NclVYakI3VFFwTXNKMXdWT0V4WGp1NzNaaFdWaXdjcHhKb1EyaTFpaFNsVHJPOGZGLWxDNHFULXBXcE5BcXdJYmhUVUJ3a083NEJCemQxejIzNmY1TGUwcUlNTzBvYy1ZOGFxcVBLWm5j?oc=5",
+          "date": "2026-11-25"
+        },
+        {
+          "title": "Grand Theft Auto VI sales hit $3.79 billion in first day",
+          "source": "qz.com",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1idkI3YkExSnJ5aGVJMmFiNG9YZl9NN2Z3VFV5M3BBWnhiZUxHc2pBbGM4Z1JiVEFuNXhXLVZadDRaYVBHWEZpUGI5QlFfWkdjaHlJSmlrZzUwUTVaU09ZdklVY0ZTZHZqbjRucXR0eW5PUGJJ?oc=5",
+          "date": "2026-11-26"
+        },
+        {
+          "title": "Analysts Predict 'Grand Theft Auto VI' Pulled $4.7 Billion In First Week",
+          "source": "Complex",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQeVhzenVOLWR4eldtU2dRVTRnYms1ZXhRT2JlWFZrbnRLNUNsU2lQUS1JdGh5OUdHUE52RGlocUJXZTg5SHA1V1VJZmhQUmZCSFFwV3AyY1JraGRKb2pGc3gtTEdKdElnMmp0N3RuTFpHZDlCeTJOdHlZMDBOaGhHZzlhNk9iT3NqWUI0REhyakVucG9U?oc=5",
+          "date": "2026-11-28"
+        }
+      ],
+      "items": [
+        {
+          "slug": "grand-theft-auto-vi-shatters-entertainment-box-office-records",
+          "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
+          "title": "Grand Theft Auto VI Shatters Entertainment Box Office Records with $3.79 Billion in Day One Retail Sales",
+          "date": "2026-11-20",
+          "checked": true,
+          "sentences": [
+            "Rockstar Games ®, a label of Take-Two Interactive Software, Inc. (NASDAQ: TTWO), is proud to announce that Grand Theft Auto VI day one retail sales* reached $3.79 billion, setting a new record for entertainment across any medium, and becoming the biggest entertainment launch in history."
+          ]
+        },
+        {
+          "slug": "rockstar-games-announces-grand-theft-auto-vi-now-available",
+          "url": "https://www.take2games.com/ir/news/rockstar-games-announces-grand-theft-auto-vi-now-available",
+          "title": "Rockstar Games Announces Grand Theft Auto VI Now Available",
+          "date": "2026-11-19",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-reports-results-fiscal-4",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-reports-results-fiscal-4",
+          "title": "Take-Two Interactive Software, Inc. Reports Results for Fiscal Second Quarter 2027",
+          "date": "2026-11-09",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-report-second-quarter-fiscal-8",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-report-second-quarter-fiscal-8",
+          "title": "Take-Two Interactive Software, Inc. to Report Second Quarter Fiscal Year 2027 Results on Monday, November 9, 2026",
+          "date": "2026-10-13",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "words-friends-expands-its-dictionary-25000-new-words-herald-next",
+          "url": "https://www.take2games.com/ir/news/words-friends-expands-its-dictionary-25000-new-words-herald-next",
+          "title": "Words With Friends Expands Its Dictionary with 25,000 New Words to Herald the Next Era of Word Games",
+          "date": "2026-10-08",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-host-webcast-2026-annual-meeting",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-host-webcast-2026-annual-meeting",
+          "title": "Take-Two Interactive to Host Webcast of 2026 Annual Meeting of Stockholders",
+          "date": "2026-09-10",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "ball-over-everything-nbar-2k27-now-available-worldwide",
+          "url": "https://www.take2games.com/ir/news/ball-over-everything-nbar-2k27-now-available-worldwide",
+          "title": "Ball Over Everything in NBA® 2K27 Now Available Worldwide",
+          "date": "2026-09-04",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "zynga-poker-taps-keegan-michael-key-bring-out-your-inner-winner",
+          "url": "https://www.take2games.com/ir/news/zynga-poker-taps-keegan-michael-key-bring-out-your-inner-winner",
+          "title": "Zynga Poker Taps Keegan-Michael Key To Bring Out Your ‘Inner Winner’",
+          "date": "2026-09-01",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-reports-results-fiscal-first-6",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-reports-results-fiscal-first-6",
+          "title": "Take-Two Interactive Software, Inc. Reports Results for Fiscal First Quarter 2027",
+          "date": "2026-08-07",
+          "checked": true,
+          "sentences": [
+            "With these positive trends and excitement around the November 19 th launch of Grand Theft Auto VI, we are reiterating our Fiscal 2027 Net Bookings outlook of $8.0 to $8.2 billion."
+          ]
+        },
+        {
+          "slug": "nbar-2k27-cover-athletes-revealed-victor-wembanyama-caitlin",
+          "url": "https://www.take2games.com/ir/news/nbar-2k27-cover-athletes-revealed-victor-wembanyama-caitlin",
+          "title": "NBA® 2K27 Cover Athletes Revealed: Victor Wembanyama, Caitlin Clark, and Derrick Rose",
+          "date": "2026-07-22",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-report-first-quarter-fiscal-7",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-report-first-quarter-fiscal-7",
+          "title": "Take-Two Interactive Software, Inc. to Report First Quarter Fiscal Year 2027 Results on Friday, August 7, 2026",
+          "date": "2026-07-09",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "rockstar-games-announces-pre-orders-grand-theft-auto-vi",
+          "url": "https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi",
+          "title": "Rockstar Games Announces Pre-Orders for Grand Theft Auto VI",
+          "date": "2026-06-24",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-reports-results-fourth-2",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-reports-results-fourth-2",
+          "title": "Take-Two Interactive Software, Inc. Reports Results for Fourth Quarter and Fiscal Year 2026",
+          "date": "2026-05-21",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-present-td-cowen-54th-annual",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-present-td-cowen-54th-annual",
+          "title": "Take-Two Interactive Software, Inc. to Present at the TD Cowen 54th Annual Technology, Media & Telecom Conference",
+          "date": "2026-05-11",
+          "checked": true,
+          "sentences": []
+        }
+      ]
     }
   },
   "images": {
