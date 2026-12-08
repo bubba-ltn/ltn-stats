@@ -54,7 +54,33 @@ export async function scrapeGta(prev = {}) {
     news = fresh.filter(n => !seen.has(n.title) && seen.add(n.title)).slice(0, 5);
   } catch (e) { /* keep previous headlines */ }
 
-  return { asOf: new Date().toISOString(), source: 'ir.take2games.com press releases + Google News RSS', latest, news,
+  // Running sales estimate: the largest cumulative unit count quoted in recent headlines (analyst estimates, not official figures)
+  let estimate = prev.estimate || null;
+  try {
+    const qs = ['"GTA VI" million units sold', '"Grand Theft Auto VI" sales estimate billion units', 'GTA VI sales GameDiscoverCo OR Alinea OR "Sensor Tower" OR Circana million units'];
+    const cands = [];
+    for (const q of qs) {
+      let xml; try { xml = await get('https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:30d') + '&hl=en-US&gl=US&ceid=US:en'); } catch (e) { continue; }
+      await new Promise(r => setTimeout(r, 1500));
+      for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+        const f = t => ((new RegExp('<' + t + '[^>]*>([\\s\\S]*?)</' + t + '>').exec(m[1]) || [])[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').trim();
+        const raw = f('title'), source = f('source');
+        const title = source && raw.endsWith(' - ' + source) ? raw.slice(0, -(source.length + 3)) : raw;
+        if (!GTA.test(title) || /pre-?order|pre-?sold|pre-?release|24 hours|day[- ]one|first day|launch day|prediction/i.test(title)) continue;
+        const u = title.match(/(\d+(?:\.\d+)?)\s?(?:million|M)\b/i), usd = title.match(/\$\s?(\d+(?:\.\d+)?)\s?(?:billion|bn|B)\b/i);
+        if (!u || !/units|copies|sold|sales/i.test(title)) continue;
+        const unitsM = parseFloat(u[1]); if (unitsM <= 32.6 || unitsM > 400) continue;
+        const analyst = ['GameDiscoverCo', 'Alinea', 'Sensor Tower', 'Circana', 'Luminate', 'Ampere'].find(n => title.toLowerCase().includes(n.toLowerCase())) || null;
+        const mm = title.match(/(?:end of |by )(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?:['’]s end)?/i), through = mm ? 'end of ' + mm[1][0].toUpperCase() + mm[1].slice(1).toLowerCase() : null;
+        cands.push({ through, unitsM, usd: usd ? parseFloat(usd[1]) : null, date: new Date(f('pubDate')).toISOString().slice(0, 10), source, analyst, title, url: f('link') });
+      }
+    }
+    if (process.env.DBG) console.log("cands", cands.length);
+    cands.sort((a, b) => b.unitsM - a.unitsM || b.date.localeCompare(a.date));
+    if (cands[0] && (!estimate || cands[0].unitsM >= estimate.unitsM)) estimate = cands[0];
+  } catch (e) { if (process.env.DBG) console.log("est err", e.message); }
+
+  return { asOf: new Date().toISOString(), estimate, source: 'ir.take2games.com press releases + Google News RSS', latest, news,
     items: items.map(({ slug, url, title, date, checked, sentences }) => ({ slug, url, title, date, checked, sentences })) };
 }
 
