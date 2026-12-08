@@ -768,7 +768,7 @@ window.gameFeature = function (g, label) {
 rep('<style>', `<style>
   #game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   @media(max-width:700px){#game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-  @media(min-width:1025px){.mv-gfeat .mv-bg{left:auto!important;right:0!important;width:66.667%!important;background-size:cover!important;background-position:right center!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 28%)!important;mask-image:linear-gradient(to right,transparent 0%,#000 28%)!important}}
+  @media(min-width:1025px){.mv-gfeat .mv-bg{width:84%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}.mv-gfeat.is-nerdy .mv-bg{left:25%!important}}
   /* desktop/tablet: box art is exactly as tall as the title + details beside it (3:4, scales with the text block) */
   @media(min-width:701px){
     .g6-head{align-items:stretch!important}
