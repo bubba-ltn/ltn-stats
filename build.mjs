@@ -266,7 +266,7 @@ rep('</body>', `<script>
       '@media(max-width:700px){.tw-feature{flex-direction:column;align-items:stretch;padding:0;min-height:0}.tw-bg{position:static;height:190px;-webkit-mask-image:none;mask-image:none}.tw-fbody{padding:1.2rem 1.4rem 1.6rem}.tw-row{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
       '</style>';
     var A0 = (window.LIVE.gameArt || {})[first.name] || {}, vq = function (p) { return /^https?:/.test(p) ? p : p + '?v=' + (window.BUILD_V || ''); };
-    out += window.featureCard({ label: '#1 GAME CATEGORY', title: first.name, logo: A0.logo ? vq(A0.logo) : '', logoMax: A0.logoMax, bgPos: A0.heroPos, bgLeft: A0.heroLeft, bg: A0.hero ? vq(A0.hero) : (first.art || ''), bgPoster: !A0.hero, accent: isGta, esrbTitle: first.name,
+    out += window.featureCard({ label: '#1 GAME CATEGORY', twitchLogo: true, title: first.name, logo: A0.logo ? vq(A0.logo) : '', logoMax: A0.logoMax, bgPos: A0.heroPos, bgLeft: A0.heroLeft, bg: A0.hero ? vq(A0.hero) : (first.art || ''), bgPoster: !A0.hero, accent: isGta, esrbTitle: first.name,
       stats: [{ v: fmt(first.viewers), l: 'Viewers right now' }].concat(T.gta && T.gta.name === first.name && T.gta.overallRank ? [{ v: '#' + T.gta.overallRank, l: 'Of all categories' }] : []) });
     out += '<div class="tw-row">' + games.slice(1, 10).map(function (g, k) {
       return '<div class="game-card visible"><span class="game-card-rank">#' + (k + 2) + '</span><div class="game-cover">' + art(g) + (window.esrbCorner ? window.esrbCorner(g.name) : '') + '</div><div class="game-card-info"><div class="game-card-title">' + g.name + '</div><div class="game-card-gross-row"><div class="game-card-gross-item"><span class="game-card-gross-label">Viewers</span><span class="game-card-gross-val">' + fmt(g.viewers) + '</span></div></div></div></div>';
@@ -756,6 +756,7 @@ window.featureCard = function (o) {
   return '<div class="mv-feature mv-gfeat' + (o.accent ? ' is-nerdy' : '') + '">' +
     (o.bg ? '<div class="mv-bg' + (o.bgPoster ? ' mv-bg-poster' : '') + '" style="background-image:url(' + "'" + o.bg + "'" + ')' + (o.bgPos ? ';background-position:' + o.bgPos : '') + (o.bgLeft ? ';left:' + o.bgLeft : '') + '"></div>' : '') +
     (o.esrbTitle && window.esrbCorner ? window.esrbCorner(o.esrbTitle) : '') +
+    (o.twitchLogo ? '<img class="tw-corner" src="assets/twitch-glitch.svg?v=' + (window.BUILD_V || '') + '" alt="Twitch">' : '') +
     '<div class="mv-fbody"><div class="mv-frank">' + esc(o.label) + '</div>' + logo +
     (o.meta ? '<div class="mv-fmeta">' + o.meta + '</div>' : '') + (stats ? '<div class="mv-fstats">' + stats + '</div>' : '') + '</div></div>';
 };
@@ -848,6 +849,7 @@ rep('<style>', `<style>
     .game-grid>.game-card:first-child .game-cover>img:not(.esrb-corner img),.tw-row>.game-card:first-child .game-cover>img,.movie-grid>.movie-card:first-child .movie-poster>img{object-fit:cover;object-position:center 20%}
   }
   .mv-feature>.esrb-corner{top:.5rem;bottom:auto;right:.5rem}
+  .mv-feature>.tw-corner{position:absolute;top:.5rem;left:.5rem;z-index:3;height:42px;width:auto;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
   .mv-feature>.esrb-corner img,.mv-feature>.esrb-corner svg{height:42px!important}
   #game-feature,#monthly-feature{margin-top:2rem}
   #game-feature .mv-feature,#monthly-feature .mv-feature{margin-bottom:1rem}`);
