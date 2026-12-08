@@ -158,7 +158,7 @@ h = h.replace('<li><a href="#sentiment" class="nav-close-link">Sentiment</a></li
 rep('<style>', `<style>
   .g6-track{margin:2rem 0;background:var(--card);border:1px solid var(--muted);padding:1.6rem 1.6rem 1.2rem;position:relative;overflow:hidden}
   .g6-track:before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
-  .g6-thead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-bottom:1.2rem}
+  .g6-thead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-bottom:1.2rem;text-align:center}
   .g6-big{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2.4rem,6vw,3.4rem);line-height:.95;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .g6-bigl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-top:.5rem;line-height:1.5}
   .g6-bigl b{color:var(--cyan);font-weight:600}
