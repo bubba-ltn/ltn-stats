@@ -9,7 +9,8 @@
     "steamAppId": 4435490,
     "hero": "assets/cod-mw4-bg.png",
     "logo": "assets/logos/cod-mw4.webp",
-    "heroPos": "center center"
+    "heroPos": "center center",
+    "logoMax": 300
   },
   "Grand Theft Auto VI": {
     "hero": "assets/gta6-lucia-jason.jpg",
