@@ -182,7 +182,7 @@ rep('<style>', `<style>
   @media(min-width:1025px){.mk-grid.m3{grid-template-columns:repeat(3,minmax(0,1fr))}.mk-grid.m4{grid-template-columns:repeat(4,minmax(0,1fr))}}
   @media(max-width:700px){.mk-grid{grid-template-columns:minmax(0,1fr)}.mk-card,.mk-sub,.mk-lead,.mk-unk,.mk-foot{text-align:center}.mk-tag{align-self:center}}
   .mk-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--muted);padding:1.1rem 1.2rem;color:inherit;text-decoration:none;position:relative;overflow:hidden;transition:border-color .15s,transform .15s}
-  .mk-img{margin:-1.1rem -1.2rem .9rem;aspect-ratio:16/9;overflow:hidden;background:#120d22}.mk-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .mk-img{margin:-1.1rem -1.2rem .9rem;aspect-ratio:16/9;overflow:hidden;background:#120d22}.mk-img{display:flex}.mk-img img{flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover;display:block}
   .mk-card:before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:var(--grad)}
   .mk-card:hover{border-color:var(--magenta);transform:translateY(-2px)}
   .mk-tag{align-self:flex-start;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--cyan);padding:.12rem .4rem;margin-bottom:.6rem}
@@ -362,7 +362,7 @@ rep('</body>', `<script>
   function marketingHtml() {
     var M = g.marketing; if (!M) return '';
     var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-    var card = function (c) { return '<a class="mk-card" href="' + c.url + '" target="_blank" rel="noopener">' + (c.img ? '<div class="mk-img"><img src="' + c.img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>' : '') + '<span class="mk-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4><p>' + esc(c.text) + '</p><span class="mk-meta">' + esc(c.source) + ' \u00b7 ' + esc(c.date) + '</span></a>'; };
+    var card = function (c) { return '<a class="mk-card" href="' + c.url + '" target="_blank" rel="noopener">' + (c.img ? '<div class="mk-img"><img src="' + c.img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' + (c.img2 ? '<img src="' + c.img2 + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</div>' : '') + '<span class="mk-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4><p>' + esc(c.text) + '</p><span class="mk-meta">' + esc(c.source) + ' \u00b7 ' + esc(c.date) + '</span></a>'; };
     return '<div class="mk">' +
       '<p class="section-label" style="margin-top:2.4rem">// The Marketing Machine</p>' +
       '<div class="mk-sub">Miami: Welcome to Vice City</div>' +
