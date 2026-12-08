@@ -182,9 +182,9 @@ rep('<style>', `<style>
   .g6-story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.4rem;margin:2.4rem 0}
   .g6-story h3{font-family:'Rajdhani',sans-serif;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin:0 0 1.2rem}
   .g6-tl{position:relative;padding-left:1.8rem}
-  .g6-tl:before{content:'';position:absolute;left:.45rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--cyan),var(--magenta))}
+  .g6-tl:before{content:'';position:absolute;left:5px;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--cyan),var(--magenta))}
   .g6-ti{position:relative;margin:0 0 1.3rem}
-  .g6-ti:before{content:'';position:absolute;left:-1.8rem;top:.3rem;width:11px;height:11px;border-radius:50%;background:var(--bg,#0d0b1f);border:2px solid var(--cyan);box-sizing:border-box}
+  .g6-ti:before{content:'';position:absolute;left:-1.8rem;top:.3rem;width:12px;height:12px;border-radius:50%;background:var(--bg,#0d0b1f);border:2px solid var(--cyan);box-sizing:border-box}
   .g6-ti.hi:before{background:var(--magenta);border-color:var(--magenta);box-shadow:0 0 12px var(--magenta)}
   .g6-ti .dt{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
   .g6-ti .tt{font-weight:600;color:#fff;font-size:.95rem;margin:.1rem 0 .2rem}
@@ -803,6 +803,7 @@ rep('<style>', `<style>
   .cx-lrow.g .fl{background:var(--grad)}.cx-lrow.s .fl{background:repeating-linear-gradient(135deg,#1c6f8a 0 6px,#155a72 6px 12px)}
   .cx-lrow .vl{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;text-align:right;color:#fff}.cx-lrow .vl small{font-family:Inter,sans-serif;font-weight:400}
   .cx-foot{font-size:.7rem;color:var(--sub);line-height:1.6;margin:1.1rem 0 0}
+  @media(min-width:701px){.boxoffice-intro .boxoffice-note{justify-self:end;max-width:30rem;width:100%}}
   /* phones: centered card text + data; the first card of each grid spans both columns (1fr) as a banner, the rest sit two per row (2fr) */
   @media(max-width:700px){
     .cx-panel{padding:1.2rem 1rem;text-align:center}
@@ -819,7 +820,7 @@ rep('<style>', `<style>
     .g6-fact{text-align:center!important}.g6-fact:before{display:none!important}
     .g6-tl{padding-left:0!important}.g6-tl:before{left:50%!important;margin-left:-1px}
     .g6-ti{text-align:center!important;padding-top:1.4rem!important;margin-bottom:1.4rem!important}
-    .g6-ti:before{left:50%!important;top:0!important;margin-left:-5px}
+    .g6-ti:before{left:50%!important;top:0!important;margin-left:-6px}
     .g6-ti>div{position:relative;background:#1b1631;display:block}
     .g6-thead{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
     .g6-track{padding:1.2rem 1rem .8rem;text-align:center}

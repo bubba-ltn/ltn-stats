@@ -1400,6 +1400,7 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
   .cx-lrow.g .fl{background:var(--grad)}.cx-lrow.s .fl{background:repeating-linear-gradient(135deg,#1c6f8a 0 6px,#155a72 6px 12px)}
   .cx-lrow .vl{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;text-align:right;color:#fff}.cx-lrow .vl small{font-family:Inter,sans-serif;font-weight:400}
   .cx-foot{font-size:.7rem;color:var(--sub);line-height:1.6;margin:1.1rem 0 0}
+  @media(min-width:701px){.boxoffice-intro .boxoffice-note{justify-self:end;max-width:30rem;width:100%}}
   /* phones: centered card text + data; the first card of each grid spans both columns (1fr) as a banner, the rest sit two per row (2fr) */
   @media(max-width:700px){
     .cx-panel{padding:1.2rem 1rem;text-align:center}
@@ -1416,7 +1417,7 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
     .g6-fact{text-align:center!important}.g6-fact:before{display:none!important}
     .g6-tl{padding-left:0!important}.g6-tl:before{left:50%!important;margin-left:-1px}
     .g6-ti{text-align:center!important;padding-top:1.4rem!important;margin-bottom:1.4rem!important}
-    .g6-ti:before{left:50%!important;top:0!important;margin-left:-5px}
+    .g6-ti:before{left:50%!important;top:0!important;margin-left:-6px}
     .g6-ti>div{position:relative;background:#1b1631;display:block}
     .g6-thead{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
     .g6-track{padding:1.2rem 1rem .8rem;text-align:center}
@@ -1560,9 +1561,9 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
   .g6-story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.4rem;margin:2.4rem 0}
   .g6-story h3{font-family:'Rajdhani',sans-serif;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin:0 0 1.2rem}
   .g6-tl{position:relative;padding-left:1.8rem}
-  .g6-tl:before{content:'';position:absolute;left:.45rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--cyan),var(--magenta))}
+  .g6-tl:before{content:'';position:absolute;left:5px;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--cyan),var(--magenta))}
   .g6-ti{position:relative;margin:0 0 1.3rem}
-  .g6-ti:before{content:'';position:absolute;left:-1.8rem;top:.3rem;width:11px;height:11px;border-radius:50%;background:var(--bg,#0d0b1f);border:2px solid var(--cyan);box-sizing:border-box}
+  .g6-ti:before{content:'';position:absolute;left:-1.8rem;top:.3rem;width:12px;height:12px;border-radius:50%;background:var(--bg,#0d0b1f);border:2px solid var(--cyan);box-sizing:border-box}
   .g6-ti.hi:before{background:var(--magenta);border-color:var(--magenta);box-shadow:0 0 12px var(--magenta)}
   .g6-ti .dt{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
   .g6-ti .tt{font-weight:600;color:#fff;font-size:.95rem;margin:.1rem 0 .2rem}
@@ -2368,7 +2369,7 @@ window.gameFeature = function (g, label) {
   return window.featureCard({ label: label, title: g.title, logo: A.logo ? vq(A.logo) : '', logoMax: A.logoMax, bg: A.hero ? vq(A.hero) : pic, bgLeft: A.heroLeft, bgPoster: !A.hero, esrbTitle: g.title,
     meta: g.year + ' · ' + g.studio, stats: [{ v: g.globalSales, l: 'Rank' }, { v: g.usSales, l: 'Last month' }] });
 };
-</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261208030141954"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261208030141954"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta name="description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><link rel="canonical" href="https://stats.lovethynerd.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Love Thy Nerd"><meta property="og:url" content="https://stats.lovethynerd.com/"><meta property="og:title" content="Stats make stories better"><meta property="og:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta property="og:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Stats make stories better. Powered by Love Thy Nerd."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stats make stories better"><meta name="twitter:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta name="twitter:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta name="build" content="2026-12-08T03:01:41.954Z"><script>window.BUILD_V="20261208030141954";console.info("stats build 2026-12-08T03:01:41.954Z");</script></head>
+</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261208030350951"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261208030350951"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta name="description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><link rel="canonical" href="https://stats.lovethynerd.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Love Thy Nerd"><meta property="og:url" content="https://stats.lovethynerd.com/"><meta property="og:title" content="Stats make stories better"><meta property="og:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta property="og:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Stats make stories better. Powered by Love Thy Nerd."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stats make stories better"><meta name="twitter:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta name="twitter:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta name="build" content="2026-12-08T03:03:50.951Z"><script>window.BUILD_V="20261208030350951";console.info("stats build 2026-12-08T03:03:50.951Z");</script></head>
 <body>
 
 <nav id="nav">
