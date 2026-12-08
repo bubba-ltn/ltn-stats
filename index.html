@@ -1373,8 +1373,44 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
     .g6-coverwrap{align-self:stretch!important;flex:0 0 auto!important;position:relative;min-width:120px}
     .g6-head .g6-cover{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
   }
+  #compare-chart,#compare .compare-callout,#compare .combined-summary{display:none!important}
+  .cx{display:grid;gap:1.4rem;margin:2rem 0}
+  .cx-panel{background:var(--card);border:1px solid var(--muted);padding:1.6rem;position:relative;overflow:hidden}
+  .cx-panel:before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+  .cx-h{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.2rem}
+  .cx-row{display:grid;grid-template-columns:13rem minmax(0,1fr) 5.5rem;gap:1rem;align-items:center;margin:.7rem 0}
+  .cx-row .cl{font-weight:600;color:#fff;font-size:.9rem;line-height:1.3}.cx-row small,.cx-lrow small{display:block;font-weight:400;font-size:.65rem;color:var(--sub);margin-top:.15rem;line-height:1.4}
+  .cx-row .ct{height:34px;background:rgba(255,255,255,.06)}
+  .cx-fill{height:100%;width:100%;background:var(--grad)}
+  .cx-stack{height:100%;display:flex}.cx-seg{height:100%;display:block;border-right:2px solid var(--card)}
+  .cx-row .cv{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.5rem;text-align:right;color:#fff}.cx-row .cv.g{color:var(--magenta)}
+  .cx-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)}
+  .cx-chip{font-size:.68rem;letter-spacing:.06em;color:var(--sub)}.cx-chip i{display:inline-block;width:10px;height:10px;margin-right:.4rem;vertical-align:-1px}.cx-chip b{color:#fff;font-weight:600}
+  .cx-verdict{display:flex;align-items:center;gap:1.2rem;margin-top:1.3rem;padding:1rem 1.2rem;background:rgba(224,64,251,.08);border:1px solid rgba(224,64,251,.3)}
+  .cx-verdict .vbig{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2rem,4vw,3rem);line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;flex-shrink:0}
+  .cx-verdict .vtx{font-size:.85rem;line-height:1.5;color:#e6e0fb}
+  .cx-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+  .cx-tile{background:var(--card);border:1px solid var(--muted);padding:1.2rem 1.2rem 1.1rem;text-align:center}
+  .cx-tile .tn{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .cx-tile .tl{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:.6rem 0 .3rem;line-height:1.4}.cx-tile .ts{font-size:.68rem;color:var(--sub)}
+  .cx-board{display:grid;gap:.55rem}
+  .cx-lrow{display:grid;grid-template-columns:2rem minmax(0,15rem) minmax(0,1fr) 6.5rem;gap:1rem;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .cx-lrow .rk{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;color:var(--sub);text-align:center}
+  .cx-lrow .nm{font-size:.82rem;font-weight:600;color:#e6e0fb;line-height:1.3}.cx-lrow.g .nm{color:var(--magenta)}.cx-lrow.s .nm{color:var(--cyan)}
+  .cx-lrow .bar{height:14px;background:rgba(255,255,255,.06)}.cx-lrow .fl{height:100%;background:var(--muted)}
+  .cx-lrow.g .fl{background:var(--grad)}.cx-lrow.s .fl{background:repeating-linear-gradient(135deg,#1c6f8a 0 6px,#155a72 6px 12px)}
+  .cx-lrow .vl{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;text-align:right;color:#fff}.cx-lrow .vl small{font-family:Inter,sans-serif;font-weight:400}
+  .cx-foot{font-size:.7rem;color:var(--sub);line-height:1.6;margin:1.1rem 0 0}
   /* phones: centered card text + data; the first card of each grid spans both columns (1fr) as a banner, the rest sit two per row (2fr) */
   @media(max-width:700px){
+    .cx-panel{padding:1.2rem 1rem;text-align:center}
+    .cx-row{grid-template-columns:minmax(0,1fr)!important;gap:.4rem!important;text-align:center;margin:1.1rem 0!important}
+    .cx-row .cv{text-align:center!important;font-size:1.7rem}
+    .cx-legend{justify-content:center}
+    .cx-verdict{flex-direction:column;text-align:center;gap:.5rem}
+    .cx-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    .cx-lrow{grid-template-columns:1.6rem minmax(0,1fr) auto!important;grid-template-areas:'rk nm vl' 'bar bar bar'!important;gap:.4rem .7rem!important;text-align:left}
+    .cx-lrow .rk{grid-area:rk}.cx-lrow .nm{grid-area:nm;text-align:left}.cx-lrow .vl{grid-area:vl}.cx-lrow .bar{grid-area:bar}
     .g6-story{grid-template-columns:minmax(0,1fr)!important;gap:2rem!important}
     .g6-story h3{text-align:center!important}
     .g6-facts{grid-template-columns:minmax(0,1fr)!important}
@@ -2333,7 +2369,7 @@ window.gameFeature = function (g, label) {
   return window.featureCard({ label: label, title: g.title, logo: A.logo ? vq(A.logo) : '', logoMax: A.logoMax, bg: A.hero ? vq(A.hero) : pic, bgLeft: A.heroLeft, bgPoster: !A.hero, esrbTitle: g.title,
     meta: g.year + ' · ' + g.studio, stats: [{ v: g.globalSales, l: 'Rank' }, { v: g.usSales, l: 'Last month' }] });
 };
-</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261208024822371"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261208024822371"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta name="description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><link rel="canonical" href="https://stats.lovethynerd.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Love Thy Nerd"><meta property="og:url" content="https://stats.lovethynerd.com/"><meta property="og:title" content="Stats make stories better"><meta property="og:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta property="og:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Stats make stories better. Powered by Love Thy Nerd."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stats make stories better"><meta name="twitter:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta name="twitter:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta name="build" content="2026-12-08T02:48:22.371Z"><script>window.BUILD_V="20261208024822371";console.info("stats build 2026-12-08T02:48:22.371Z");</script></head>
+</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261208025300010"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261208025300010"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta name="description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><link rel="canonical" href="https://stats.lovethynerd.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Love Thy Nerd"><meta property="og:url" content="https://stats.lovethynerd.com/"><meta property="og:title" content="Stats make stories better"><meta property="og:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta property="og:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Stats make stories better. Powered by Love Thy Nerd."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stats make stories better"><meta name="twitter:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta name="twitter:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta name="build" content="2026-12-08T02:53:00.010Z"><script>window.BUILD_V="20261208025300010";console.info("stats build 2026-12-08T02:53:00.010Z");</script></head>
 <body>
 
 <nav id="nav">
@@ -3786,6 +3822,39 @@ document.querySelectorAll('.movie-card.reveal').forEach(el => observer.observe(e
   })();
   var vo = $('.verdict-num.other'); if (vo) vo.textContent = f1(ALL); var vg = $('.verdict-num.gaming'); if (vg) vg.textContent = f1(G);
   var vs = $('.verdict-summary'); if (vs) vs.innerHTML = 'Video games generate <strong style="color:var(--magenta)">' + f1(diff) + ' more</strong> than the global box office, all recorded music, and the four major U.S. sports leagues <em>put together</em>. Online video streaming (' + f1(ST) + ', a different measure: subscription + transactional revenue) is charted above but left out of this total.';
+  (function () {
+    var sec = $('#compare .section-inner'), srcEl = $('.compare-source'); if (!sec || !srcEl) return;
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var fv = function (v) { return '$' + (Math.round(v * 10) / 10) + 'B'; };
+    var COL = { 'Global Box Office': '#7c4dff', 'Global Recorded Music': '#b36bff', 'NFL': '#00e5ff', 'NBA': '#22b8e0', 'MLB': '#3f8fd6', 'NHL': '#6f7fe8' };
+    var short = { 'Global Box Office': 'Box office', 'Global Recorded Music': 'Recorded music' };
+    var others = ind.filter(function (x) { return x.type !== 'is-gaming' && x.type !== 'is-stream'; });
+    var top = Math.max(G, ST), total8 = ind.reduce(function (a, x) { return a + x.val; }, 0);
+    var seg = others.map(function (x) { return '<span class="cx-seg" title="' + esc(x.name) + ': ' + fv(x.val) + '" style="width:' + (x.val / top * 100).toFixed(2) + '%;background:' + (COL[x.name] || '#7c4dff') + '"></span>'; }).join('');
+    var legend = others.map(function (x) { return '<span class="cx-chip"><i style="background:' + (COL[x.name] || '#7c4dff') + '"></i>' + esc(short[x.name] || x.name) + ' <b>' + fv(x.val) + '</b></span>'; }).join('');
+    var tiles = [
+      { n: (G / BX).toFixed(1) + '×', l: 'the global box office', s: fv(G) + ' vs ' + fv(BX) },
+      { n: (G / MU).toFixed(1) + '×', l: 'global recorded music', s: fv(G) + ' vs ' + fv(MU) },
+      { n: (G / byN('NFL')).toFixed(1) + '×', l: 'the NFL', s: fv(G) + ' vs ' + fv(byN('NFL')) },
+      { n: (G / SP).toFixed(1) + '×', l: 'the NFL, NBA, MLB and NHL combined', s: fv(G) + ' vs ' + fv(SP) }
+    ].map(function (t) { return '<div class="cx-tile"><div class="tn">' + t.n + '</div><div class="tl">Larger than ' + esc(t.l) + '</div><div class="ts">' + esc(t.s) + '</div></div>'; }).join('');
+    var ranked = ind.slice().sort(function (a, c) { return c.val - a.val; }), mx = ranked[0].val;
+    var rows = ranked.map(function (x, i) {
+      var cls = x.type === 'is-gaming' ? ' g' : x.type === 'is-stream' ? ' s' : '';
+      return '<div class="cx-lrow' + cls + '"><div class="rk">' + (i + 1) + '</div><div class="nm">' + esc(x.name) + '<small>' + esc(x.period) + '</small></div><div class="bar"><div class="fl" style="width:' + (x.val / mx * 100).toFixed(1) + '%' + (cls ? '' : ';background:' + (COL[x.name] || '#7c4dff')) + '"></div></div><div class="vl">' + fv(x.val) + '<small>' + (x.val / total8 * 100).toFixed(1) + '% of total</small></div></div>';
+    }).join('');
+    var h = '<div class="cx">' +
+      '<div class="cx-panel"><div class="cx-h">Head to head · ' + esc(String(g.revenueYear)) + '</div>' +
+      '<div class="cx-row"><div class="cl">Video games<small>Newzoo</small></div><div class="ct"><div class="cx-fill"></div></div><div class="cv g">' + fv(G) + '</div></div>' +
+      '<div class="cx-row"><div class="cl">Everything else, combined<small>Film + music + four U.S. leagues</small></div><div class="ct"><div class="cx-stack" style="width:' + (ALL / top * 100).toFixed(2) + '%">' + seg + '</div></div><div class="cv">' + fv(ALL) + '</div></div>' +
+      '<div class="cx-legend">' + legend + '</div>' +
+      '<div class="cx-verdict"><span class="vbig">+' + fv(diff) + '</span><span class="vtx">more from video games alone than the box office, all recorded music and the four major U.S. sports leagues put together.</span></div></div>' +
+      '<div class="cx-tiles">' + tiles + '</div>' +
+      '<div class="cx-panel"><div class="cx-h">The full ranking</div><div class="cx-board">' + rows + '</div>' +
+      '<p class="cx-foot">Online video streaming (' + fv(ST) + ') is a different measure (subscription + transactional revenue, excluding ads), so it is ranked here but left out of the combined total.</p></div>' +
+      '</div>';
+    var wrap = document.createElement('div'); wrap.innerHTML = h; sec.insertBefore(wrap.firstChild, srcEl);
+  })();
   var cs = $('.compare-source'); if (cs) cs.innerHTML = 'Sources: Newzoo (via PocketGamer.biz) · <a style="color:inherit" href="' + F.industry.urls[0] + '">Gower Street</a> · <a style="color:inherit" href="' + F.industry.urls[1] + '">IFPI Global Music Report 2026</a> · <a style="color:inherit" href="' + F.industry.urls[2] + '">Omdia</a> · Forbes league valuations (NFL, NBA) · <a style="color:inherit" href="' + F.industry.urls[3] + '">MLB 2024 (latest official total)</a> · NHL 2025–26 projection (Bettman). Periods are shown under each bar; sources use different definitions.';
 
   // timeline
