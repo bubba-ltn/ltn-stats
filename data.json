@@ -832,9 +832,147 @@
           "tag": "Partners",
           "title": "Nike, Cactus Jack and NBA 2K27",
           "date": "Nov 27, 2026",
-          "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
-          "text": "Nike and Travis Scott’s Cactus Jack made the Vice City Heat jerseys, and NBA 2K27 shipped a \"Vice City\" edition with Bam Adebayo on the cover."
+          "source": "Miami HEAT / NBA.com",
+          "url": "https://www.nba.com/heat/uniforms/2627-heat-vice-city-uniform-collection",
+          "text": "Nike and Travis Scott’s Cactus Jack made the Vice City Heat jerseys, and NBA 2K27 shipped a \"Vice City\" edition with Bam Adebayo on the cover.",
+          "img": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/jersey-banner-heat-vice-city.jpg?width=960&quality=75&format=auto"
+        }
+      ]
+    },
+    "heat": {
+      "bg": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/game-bg.jpg?width=1920&quality=75&format=auto",
+      "kicker": "Miami HEAT × Rockstar Games × Nike × Cactus Jack",
+      "title": "A Night in Vice City",
+      "lead": "On Nov 18, 2026, the eve of GTA VI’s launch, the Miami HEAT stopped being the HEAT. They hosted the Milwaukee Bucks as \"Vice City\" on a one-night-only court, in jerseys made with Nike and Travis Scott’s Cactus Jack, inside an arena dressed as the game.",
+      "tiles": [
+        {
+          "v": "Nov 18",
+          "l": "Kaseya Center · 7 PM ET · ESPN"
+        },
+        {
+          "v": "137–130",
+          "l": "HEAT over Bucks (per ColorWay Sports)"
+        },
+        {
+          "v": "1 court",
+          "l": "built for one night only"
+        },
+        {
+          "v": "2 jerseys",
+          "l": "on-court and fan versions"
+        }
+      ],
+      "built": [
+        {
+          "tag": "The court",
+          "title": "Special hardwood, built for one night",
+          "date": "Revealed Nov 17",
+          "source": "ESPN",
+          "url": "https://www.espn.com/nba/story/_/id/50085674/miami-heat-night-vice-city-game",
+          "img": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/activation-vice-city-court.jpg?width=960&quality=75&format=auto",
+          "text": "Pink, white and blue hardwood with \"Vice City\" in neon script at center court, \"I ❤ Vice City\" on a baseline and a GTA VI \"VI\" logo near each dunker spot. The HEAT also had the arena roof read \"Welcome to Vice City.\""
+        },
+        {
+          "tag": "The uniforms",
+          "title": "Two jerseys, one collaboration",
+          "date": "Unveiled Nov 6",
+          "source": "Sole Retriever",
+          "url": "https://www.soleretriever.com/news/articles/travis-scott-rockstar-games-gta-6-nike-miami-heat-vice-city-uniforms",
+          "img": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/jersey-1-vice-city.jpg?width=960&quality=75&format=auto",
+          "text": "Designed by Travis Scott, Rockstar Games and Nike. The on-court jersey is black with pink and white trim and a flipped Nike swoosh. The fan version swaps the HEAT logo for \"Vice City\" in pink neon script, adds a palm-tree \"VI\" mark and a tag co-branded by Rockstar, the HEAT and Cactus Jack."
+        },
+        {
+          "tag": "The details",
+          "title": "Cactus Jack on the tag, Vice City in the thread",
+          "date": "Nov 2026",
+          "source": "Miami HEAT / NBA.com",
+          "url": "https://www.nba.com/heat/uniforms/2627-heat-vice-city-uniform-collection",
+          "img": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/jersey-3-cactus-jack-patch.jpg?width=960&quality=75&format=auto",
+          "text": "Matching shorts carry a pink Cactus Jack cross and a \"Cactus Jack Edition\" tag, and a GTA VI patch marks the uniform. The fan jersey went on sale at the arena on game night."
+        },
+        {
+          "tag": "On the plaza",
+          "title": "GTA VI-style cars outside the arena",
+          "date": "Nov 18",
+          "source": "ESPN",
+          "url": "https://www.espn.com/nba/story/_/id/50085674/miami-heat-night-vice-city-game",
+          "img": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/activation-gta-cars.jpg?width=960&quality=75&format=auto",
+          "text": "Fans arriving two hours early found Vice City-inspired cars on the West Plaza, with photo spots around the arena and the East Plaza."
+        },
+        {
+          "tag": "In the arena",
+          "title": "GTA VI radio on the speakers",
+          "date": "Nov 18",
+          "source": "Miami HEAT / NBA.com",
+          "url": "https://www.nba.com/heat/uniforms/2627-heat-vice-city-uniform-collection",
+          "img": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/activation-gta-music.jpg?width=960&quality=75&format=auto",
+          "text": "Music from GTA VI, including songs from the in-game radio stations, played through the arena."
+        },
+        {
+          "tag": "Merch",
+          "title": "A Cactus Jack drop and a Court Culture collection",
+          "date": "Nov 18",
+          "source": "Miami HEAT / NBA.com",
+          "url": "https://www.nba.com/heat/uniforms/2627-heat-vice-city-uniform-collection",
+          "img": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/collection-cactus-jack-banner.jpg?width=960&quality=75&format=auto",
+          "text": "A Cactus Jack × Nike × GTA VI × HEAT line of hoodies and tees (two styles arena-exclusive), plus Court Culture pieces such as a Wild Collective satin bomber ($168), a New Era snapback ($50) and a \"Welcome to Vice City\" neon sign ($120)."
+        }
+      ],
+      "cross": [
+        {
+          "tag": "GTA VI → arena",
+          "title": "The game’s fast food, for real",
+          "date": "Nov 18",
+          "source": "Miami HEAT / NBA.com",
+          "url": "https://www.nba.com/heat/uniforms/2627-heat-vice-city-uniform-collection",
+          "img": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/activation-concessions.jpg?width=960&quality=75&format=auto",
+          "text": "Burger Shot (sections 105, 120, 308 and 324) and Cluckin’ Bell (section 325) served food at select concessions. Both are fictional chains from the Grand Theft Auto series."
+        },
+        {
+          "tag": "GTA VI → jersey",
+          "title": "A GTA VI patch on an NBA uniform",
+          "date": "Nov 2026",
+          "source": "Miami HEAT / NBA.com",
+          "url": "https://www.nba.com/heat/uniforms/2627-heat-vice-city-uniform-collection",
+          "img": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/jersey-5-gta-vi-patch.jpg?width=960&quality=75&format=auto",
+          "text": "The \"VI\" logo sits on the left chest of the fan jersey, where the sponsor patch goes on the on-court version."
+        },
+        {
+          "tag": "Arena → GTA VI",
+          "title": "The HEAT jersey appears in NBA 2K27",
+          "date": "Nov 27",
+          "source": "Gematsu",
+          "url": "https://www.gematsu.com/2026/11/nba-2k27-x-grand-theft-auto-vi-collaboration-announced",
+          "img": "https://www.gematsu.com/wp-content/uploads/2026/11/NBA-2K27-Vice-City_11-16-26.jpg",
+          "text": "The NBA 2K27 Vice City Edition ($39.99) has Bam Adebayo on the cover and ships with Season 3 (Nov 27–Jan 15). Reports describe an in-game HEAT uniform inspired by GTA VI and a \"Neon vs Noir\" Vice City vs. Los Santos mode."
+        },
+        {
+          "tag": "Music → court",
+          "title": "The album comes to the hardwood",
+          "date": "Nov 18",
+          "source": "Miami HEAT / NBA.com",
+          "url": "https://www.nba.com/heat/uniforms/2627-heat-vice-city-uniform-collection",
+          "img": "https://cdn.nba.com/teams/static/heat/images/uniforms/2627-vice-city/activation-gta-vi.jpg?width=960&quality=75&format=auto",
+          "text": "The game’s soundtrack, its logo on the court and its brands on the concourse made the night a cross-promotion in every direction: basketball into the game, and the game into basketball."
+        }
+      ],
+      "foot": "Sources disagree on some details: ESPN says the court’s baselines read \"I ❤ Vice City\" on pink, white and blue hardwood, while ColorWay Sports describes black baselines and a blue paint. The score comes from a single outlet. Concession names follow the HEAT’s own page (ESPN printed \"Burger Joint\").",
+      "sources": [
+        {
+          "t": "Miami HEAT: Vice City uniform page",
+          "u": "https://www.nba.com/heat/uniforms/2627-heat-vice-city-uniform-collection"
+        },
+        {
+          "t": "ESPN",
+          "u": "https://www.espn.com/nba/story/_/id/50085674/miami-heat-night-vice-city-game"
+        },
+        {
+          "t": "Sole Retriever",
+          "u": "https://www.soleretriever.com/news/articles/travis-scott-rockstar-games-gta-6-nike-miami-heat-vice-city-uniforms"
+        },
+        {
+          "t": "ColorWay Sports",
+          "u": "https://www.colorwaysports.com/stories/miami-heat-vice-city-jerseys-gta-6-2026"
         }
       ]
     }

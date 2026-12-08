@@ -183,6 +183,16 @@ rep('<style>', `<style>
   @media(max-width:700px){.mk-grid{grid-template-columns:minmax(0,1fr)}.mk-card,.mk-sub,.mk-lead,.mk-unk,.mk-foot{text-align:center}.mk-tag{align-self:center}}
   .mk-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--muted);padding:1.1rem 1.2rem;color:inherit;text-decoration:none;position:relative;overflow:hidden;transition:border-color .15s,transform .15s}
   .mk-img{margin:-1.1rem -1.2rem .9rem;aspect-ratio:16/9;overflow:hidden;background:#120d22}.mk-img{display:flex}.mk-img img{flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover;display:block}
+  .hv-hero{position:relative;background-size:cover;background-position:center;border:1px solid var(--magenta);padding:2.4rem 2.2rem;margin:0 0 1rem;box-shadow:0 0 0 1px var(--magenta)}
+  .hv-kick{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:.4rem}
+  .hv-title{font-family:Rajdhani,sans-serif;font-weight:700;font-size:clamp(2.2rem,6vw,4.2rem);line-height:1;margin:0 0 .8rem;color:#ffd1ef;text-shadow:0 0 22px rgba(255,79,200,.65)}
+  .hv-lead{font-size:.82rem;line-height:1.75;color:#f3e8ff;margin:0 0 1.4rem;max-width:62ch}
+  .hv-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+  .hv-tiles>div{background:rgba(18,10,36,.72);border:1px solid var(--muted);padding:.8rem 1rem}
+  .hv-tiles b{display:block;font-family:Rajdhani,sans-serif;font-size:1.7rem;line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hv-tiles span{display:block;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-top:.4rem}
+  @media(max-width:900px){.hv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:700px){.hv-hero{padding:1.6rem 1.2rem;text-align:center}.hv-lead{max-width:none}}
   .mk-card:before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:var(--grad)}
   .mk-card:hover{border-color:var(--magenta);transform:translateY(-2px)}
   .mk-tag{align-self:flex-start;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--cyan);padding:.12rem .4rem;margin-bottom:.6rem}
@@ -372,6 +382,20 @@ rep('</body>', `<script>
       '<div class="mk-grid m4">' + M.world.map(card).join('') + '</div>' +
       '</div>';
   }
+  function heatHtml() {
+    var H = g.heat; if (!H) return '';
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var card = function (c) { return '<a class="mk-card" href="' + c.url + '" target="_blank" rel="noopener">' + (c.img ? '<div class="mk-img"><img src="' + c.img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>' : '') + '<span class="mk-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4><p>' + esc(c.text) + '</p><span class="mk-meta">' + esc(c.source) + ' \u00b7 ' + esc(c.date) + '</span></a>'; };
+    return '<div class="hv">' +
+      '<p class="section-label" style="margin-top:2.6rem">// Miami HEAT \u00d7 GTA VI</p>' +
+      '<div class="hv-hero" style="background-image:linear-gradient(90deg,rgba(18,10,36,.92) 0%,rgba(18,10,36,.55) 55%,rgba(18,10,36,.25) 100%),url(' + "'" + H.bg + "'" + ')">' +
+      '<div class="hv-kick">' + esc(H.kicker) + '</div><h3 class="hv-title">' + esc(H.title) + '</h3><p class="hv-lead">' + esc(H.lead) + '</p>' +
+      '<div class="hv-tiles">' + H.tiles.map(function (t) { return '<div><b>' + esc(t.v) + '</b><span>' + esc(t.l) + '</span></div>'; }).join('') + '</div></div>' +
+      '<div class="mk-sub">What went into it</div><div class="mk-grid m3">' + H.built.map(card).join('') + '</div>' +
+      '<div class="mk-sub">The video game crossovers</div><div class="mk-grid m4">' + H.cross.map(card).join('') + '</div>' +
+      '<p class="mk-foot">' + esc(H.foot) + ' ' + H.sources.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>'; }).join(' \u00b7 ') + '</p>' +
+      '</div>';
+  }
   function trackHtml() {
     var pts = (g.timeline || []).slice(), e = g.estimate, ae = g.auto && g.auto.estimate; if (ae && (!e || ae.unitsM >= e.unitsM)) e = ae;
     var ge = g.grossEstimate, age = g.auto && g.auto.grossEstimate; if (age && (!ge || age.usd >= ge.usd)) ge = age;
@@ -433,6 +457,7 @@ rep('</body>', `<script>
     '<p class="section-label">// Grand Theft Auto VI</p>' +
     '<div class="g6-head"><div class="g6-coverwrap"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><span class="g6-flame" title="Trending now">' + window.g6Flame + '</span>' + (g.esrb ? '<span class="esrb-corner g6-esrb-corner" title="ESRB: ' + g.esrb.label + '">' + window.esrbIconSvg(g.esrb.rating, g.esrb.label) + '</span>' : '') + '</div><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + '<br>' + g.publisher + '<br>Released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms.split(' — ').join('<br>') + '<br>' + g.price.split(' · ').join('<br>') + '</p>' + (g.esrb ? '<button type="button" class="g6-btn g6-btn-m" data-g6-rs aria-haspopup="dialog">Ratings summary</button>' : '') + '</div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" data-g6-rs aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
     marketingHtml() +
+    heatHtml() +
     trackHtml() +
     '<div class="g6-grid">' +
     '<div class="g6-card"><div class="g6-num">$' + g.official.dayOneRetailUSD + 'B</div><div class="g6-lbl">Day-one retail sales (Rockstar est.)</div></div>' +
