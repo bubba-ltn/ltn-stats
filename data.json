@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T01:38:49.141Z",
+  "updated": "2026-12-08T01:47:26.338Z",
   "errors": [
     "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs"
   ],
@@ -435,7 +435,16 @@
       "unitsM": 58.5,
       "usd": 5,
       "date": "2026-12-01",
-      "through": "Nov 30",
+      "through": "end of Nov",
+      "analyst": "GameDiscoverCo",
+      "source": "Wccftech",
+      "title": "Rockstar's Grand Theft Auto VI Has Sold Around 58.5 Million Units and Grossed $5 Billion by November's End, GameDiscoverCo Data Shows",
+      "url": "https://wccftech.com/grand-theft-auto-vi-sales-58-5-million-units-5-billion-revenue/"
+    },
+    "grossEstimate": {
+      "usd": 5,
+      "date": "2026-12-01",
+      "through": "end of Nov",
       "analyst": "GameDiscoverCo",
       "source": "Wccftech",
       "title": "Rockstar's Grand Theft Auto VI Has Sold Around 58.5 Million Units and Grossed $5 Billion by November's End, GameDiscoverCo Data Shows",
@@ -447,16 +456,25 @@
       "monthLabel": "October 2026"
     },
     "auto": {
-      "asOf": "2026-12-08T01:39:02.118Z",
+      "asOf": "2026-12-08T01:47:39.474Z",
       "estimate": {
         "through": "end of Nov",
-        "unitsM": 58.5,
-        "usd": 5,
         "date": "2026-12-07",
         "source": "Wccftech",
         "analyst": "GameDiscoverCo",
         "title": "Rockstar’s Grand Theft Auto VI Has Sold Around 58.5 Million Units and Grossed $5 Billion by November’s End, GameDiscoverCo Data Shows",
-        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdjZqaFl4ckZkWENmWmd1Q2R5d2dQc0YyRHRTbmNLOVBTanZ4ZVdqV2RpRkxTWERINEF3b0xwQjBLZGhlR3BuWFZXTDVZdk1zcnNHRS1mOUF6V3JIVVdDMG5BVkZVLUNwdEdHZ3FFbGRtczZKelo2MkVwRzVRcWJxQ2tlQWhxUXBMSHczS9IBkgFBVV95cUxPbU0xRHpQWVpIMGFqYjF6a0UyR2F2TTdHeFBqSXc5TklJUjlHWlBDT0VjZGxELWpGbldfS0RRNlFPeFpIdm5BSmx4OFRoY2dNS3ZFYWFSaHhBM3hpSWFpNENaNzJlaWJHa0VRYWE4Qk10Y0V0S2dybnJjV1Q0WlktRFdCSUF3VWlVWm1GNVBzNjBoZw?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdjZqaFl4ckZkWENmWmd1Q2R5d2dQc0YyRHRTbmNLOVBTanZ4ZVdqV2RpRkxTWERINEF3b0xwQjBLZGhlR3BuWFZXTDVZdk1zcnNHRS1mOUF6V3JIVVdDMG5BVkZVLUNwdEdHZ3FFbGRtczZKelo2MkVwRzVRcWJxQ2tlQWhxUXBMSHczS9IBkgFBVV95cUxPbU0xRHpQWVpIMGFqYjF6a0UyR2F2TTdHeFBqSXc5TklJUjlHWlBDT0VjZGxELWpGbldfS0RRNlFPeFpIdm5BSmx4OFRoY2dNS3ZFYWFSaHhBM3hpSWFpNENaNzJlaWJHa0VRYWE4Qk10Y0V0S2dybnJjV1Q0WlktRFdCSUF3VWlVWm1GNVBzNjBoZw?oc=5",
+        "unitsM": 58.5,
+        "usd": 5
+      },
+      "grossEstimate": {
+        "through": "end of Nov",
+        "date": "2026-12-07",
+        "source": "Wccftech",
+        "analyst": "GameDiscoverCo",
+        "title": "Rockstar’s Grand Theft Auto VI Has Sold Around 58.5 Million Units and Grossed $5 Billion by November’s End, GameDiscoverCo Data Shows",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdjZqaFl4ckZkWENmWmd1Q2R5d2dQc0YyRHRTbmNLOVBTanZ4ZVdqV2RpRkxTWERINEF3b0xwQjBLZGhlR3BuWFZXTDVZdk1zcnNHRS1mOUF6V3JIVVdDMG5BVkZVLUNwdEdHZ3FFbGRtczZKelo2MkVwRzVRcWJxQ2tlQWhxUXBMSHczS9IBkgFBVV95cUxPbU0xRHpQWVpIMGFqYjF6a0UyR2F2TTdHeFBqSXc5TklJUjlHWlBDT0VjZGxELWpGbldfS0RRNlFPeFpIdm5BSmx4OFRoY2dNS3ZFYWFSaHhBM3hpSWFpNENaNzJlaWJHa0VRYWE4Qk10Y0V0S2dybnJjV1Q0WlktRFdCSUF3VWlVWm1GNVBzNjBoZw?oc=5",
+        "usd": 5
       },
       "source": "ir.take2games.com press releases + Google News RSS",
       "latest": {

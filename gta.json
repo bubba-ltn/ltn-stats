@@ -97,7 +97,16 @@
     "unitsM": 58.5,
     "usd": 5,
     "date": "2026-12-01",
-    "through": "Nov 30",
+    "through": "end of Nov",
+    "analyst": "GameDiscoverCo",
+    "source": "Wccftech",
+    "title": "Rockstar's Grand Theft Auto VI Has Sold Around 58.5 Million Units and Grossed $5 Billion by November's End, GameDiscoverCo Data Shows",
+    "url": "https://wccftech.com/grand-theft-auto-vi-sales-58-5-million-units-5-billion-revenue/"
+  },
+  "grossEstimate": {
+    "usd": 5,
+    "date": "2026-12-01",
+    "through": "end of Nov",
     "analyst": "GameDiscoverCo",
     "source": "Wccftech",
     "title": "Rockstar's Grand Theft Auto VI Has Sold Around 58.5 Million Units and Grossed $5 Billion by November's End, GameDiscoverCo Data Shows",

@@ -156,7 +156,7 @@ rep('<section id="sentiment">', `<section id="gta6" style="background:linear-gra
 h = h.replace('<li><a href="#sentiment">Sentiment</a></li>', '<li><a href="#gta6">GTA VI</a></li>\n    <li><a href="#sentiment">Sentiment</a></li>');
 h = h.replace('<li><a href="#sentiment" class="nav-close-link">Sentiment</a></li>', '<li><a href="#gta6" class="nav-close-link">GTA VI</a></li>\n  <li><a href="#sentiment" class="nav-close-link">Sentiment</a></li>');
 rep('<style>', `<style>
-  .g6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:2rem 0}
+  .g6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin:2rem 0}
   .g6-card{background:var(--card);border:1px solid var(--muted);padding:1.4rem}
   .g6-num{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .g6-lbl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-top:.6rem}
@@ -285,7 +285,14 @@ rep('</body>', `<script>
     if (ae && (!e || ae.unitsM >= e.unitsM)) e = ae;
     if (!e) return '';
     var who = e.analyst ? e.analyst + ' est.' : 'est.', when = e.through ? 'through ' + e.through : 'reported ' + e.date;
-    return '<div class="g6-card g6-est"><div class="g6-num">' + e.unitsM + 'M</div>' + (e.usd ? '<div style="font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.25rem;color:var(--cyan);margin:-.1rem 0 .35rem">≈ $' + e.usd.toFixed(1) + 'B gross revenue</div>' : '') + '<div class="g6-lbl"><a href="' + e.url + '" target="_blank" rel="noopener" style="color:inherit">Units sold to date (' + who + ', ' + when + ')</a></div></div>';
+    return '<div class="g6-card g6-est"><div class="g6-num">' + e.unitsM + 'M</div><div class="g6-lbl"><a href="' + e.url + '" target="_blank" rel="noopener" style="color:inherit">Units sold to date (' + who + ', ' + when + ')</a></div></div>';
+  }
+  function grossCard() {
+    var e = g.grossEstimate, ae = g.auto && g.auto.grossEstimate;
+    if (ae && (!e || ae.usd >= e.usd)) e = ae;
+    if (!e) return '';
+    var who = e.analyst ? e.analyst + ' est.' : 'est.', when = e.through ? 'through ' + e.through : 'reported ' + e.date;
+    return '<div class="g6-card g6-est"><div class="g6-num">$' + e.usd.toFixed(1) + 'B</div><div class="g6-lbl"><a href="' + e.url + '" target="_blank" rel="noopener" style="color:inherit">Gross sales to date (' + who + ', ' + when + ')</a></div></div>';
   }
   function autoHtml() {
     var a = g.auto; if (!a) return '';
@@ -303,7 +310,7 @@ rep('</body>', `<script>
     '<p class="section-label">// Grand Theft Auto VI</p>' +
     '<div class="g6-head"><div class="g6-coverwrap"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><span class="g6-flame" title="Trending now">' + window.g6Flame + '</span>' + (g.esrb ? '<span class="esrb-corner g6-esrb-corner" title="ESRB: ' + g.esrb.label + '">' + window.esrbIconSvg(g.esrb.rating, g.esrb.label) + '</span>' : '') + '</div><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p>' + (g.esrb ? '<button type="button" class="g6-btn g6-btn-m" data-g6-rs aria-haspopup="dialog">Ratings summary</button>' : '') + '</div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" data-g6-rs aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
     '<div class="g6-grid">' +
-    estCard() +
+    estCard() + grossCard() +
     '<div class="g6-card"><div class="g6-num">$' + g.official.dayOneRetailUSD + 'B</div><div class="g6-lbl">Day-one retail sales (Rockstar est.)</div></div>' +
     '<div class="g6-card"><div class="g6-num">' + g.official.preReleaseUnitsM + 'M</div><div class="g6-lbl">Units sold pre-release</div></div>' +
     '<div class="g6-card"><div class="g6-num">' + g.metacritic + '</div><div class="g6-lbl">Metacritic score</div></div>' +
