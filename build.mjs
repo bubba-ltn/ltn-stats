@@ -138,7 +138,7 @@ rep('<div class="game-grid" id="game-grid"></div>', '<div id="game-feature"></di
 h = h.replace(/@@GS@@\s*<p style="margin-top:1rem;font-size:0\.6rem;color:#555;line-height:1\.8;letter-spacing:0\.05em;">Source: NPD Group[\s\S]*?<\/p>/, `
       <p id="game-source" style="margin-top:1rem;font-size:0.6rem;color:#555;line-height:1.8;letter-spacing:0.05em;"></p>
       <div style="margin-top:4rem;">
-        <p class="section-label" id="monthly-label">// Top 10 Best-Selling Games · Month</p>
+        <p class="section-label sub" id="monthly-label">// Top 10 Best-Selling Games · Month</p>
         <div id="monthly-feature"></div><div class="game-grid" id="monthly-grid"></div>
         <style>#monthly-spend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:2rem 0 0}@media(max-width:700px){#monthly-spend{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
         <div id="monthly-spend"></div>
@@ -176,6 +176,8 @@ rep('<style>', `<style>
   .g6-tag{display:inline-block;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;border:1px solid;margin-bottom:.2rem}
   .g6-tag.o{color:var(--cyan);border-color:var(--cyan)}.g6-tag.e{color:var(--magenta);border-color:var(--magenta)}
   .g6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin:2rem 0}
+  .section-label.sub{margin-top:4.5rem}
+  .section-label+*:not(.tw-about){margin-top:0!important}
   .mk-sub{font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:.04em;margin:1.8rem 0 .4rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block}
   .mk-lead{font-size:.78rem;line-height:1.7;color:var(--sub);margin:0 0 1rem;max-width:none}
   .mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:0 0 1rem}
@@ -284,8 +286,8 @@ rep('</body>', `<script>
   var cir = g.circana, cirTxt = cir && (cir.ytd || cir.month) ? 'In Circana charts: ' + (cir.month ? 'month #' + cir.month : '') + (cir.ytd ? ' · YTD #' + cir.ytd : '') : 'Not yet in Circana top 10 (latest report covers ' + (cir ? cir.monthLabel : 'n/a') + ', before the Nov 19 launch).';
   function twitchHtml() {
     var T = window.LIVE.twitch, fmt = function (n) { return n.toLocaleString('en-US'); };
-    var hd = '<p class="section-label" style="margin-top:2.5rem">// On Twitch right now · game categories</p>';
-    hd += '<p class="tw-about" style="color:var(--sub);font-size:.8rem;line-height:1.7;max-width:none;margin:-.4rem 0 1.2rem">Twitch is the world’s leading live-streaming platform, where creators broadcast games and chat with viewers in real time. It averaged about 2.07 million concurrent viewers in Q2 2026 (<a href="https://streamlabs.com/content-hub/post/streamlabs-and-hatchet-q2-2026-live-streaming-report" style="color:inherit">Streamlabs &amp; Hatchet</a>).</p>';
+    var hd = '<p class="section-label sub">// On Twitch right now · game categories</p>';
+    hd += '<p class="tw-about" style="color:var(--sub);font-size:.8rem;line-height:1.7;max-width:none;margin:-2rem 0 1.5rem">Twitch is the world’s leading live-streaming platform, where creators broadcast games and chat with viewers in real time. It averaged about 2.07 million concurrent viewers in Q2 2026 (<a href="https://streamlabs.com/content-hub/post/streamlabs-and-hatchet-q2-2026-live-streaming-report" style="color:inherit">Streamlabs &amp; Hatchet</a>).</p>';
     if (!T || !T.configured) return hd + '<div class="g6-note">Twitch live data is not connected yet.</div>';
     var games = T.games || T.top5;
     if (T.failed || !games || !games.length) return hd + '<div class="g6-note">Twitch data could not be refreshed on the last update.</div>';
@@ -374,7 +376,7 @@ rep('</body>', `<script>
     var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var card = function (c) { return '<a class="mk-card" href="' + c.url + '" target="_blank" rel="noopener">' + (c.img ? '<div class="mk-img"><img src="' + c.img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' + (c.img2 ? '<img src="' + c.img2 + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</div>' : '') + '<span class="mk-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4><p>' + esc(c.text) + '</p><span class="mk-meta">' + esc(c.source) + ' \u00b7 ' + esc(c.date) + '</span></a>'; };
     return '<div class="mk">' +
-      '<p class="section-label" style="margin-top:2.4rem">// The Marketing Machine</p>' +
+      '<p class="section-label sub">// The Marketing Machine</p>' +
       '<div class="mk-sub">Miami: Welcome to Vice City</div>' +
       '<p class="mk-lead">' + esc(M.miamiNote) + '</p>' +
       '<div class="mk-grid m3">' + M.miami.map(card).join('') + '</div>' +
@@ -387,7 +389,7 @@ rep('</body>', `<script>
     var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var card = function (c) { return '<a class="mk-card" href="' + c.url + '" target="_blank" rel="noopener">' + (c.img ? '<div class="mk-img"><img src="' + c.img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>' : '') + '<span class="mk-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4><p>' + esc(c.text) + '</p><span class="mk-meta">' + esc(c.source) + ' \u00b7 ' + esc(c.date) + '</span></a>'; };
     return '<div class="hv">' +
-      '<p class="section-label" style="margin-top:2.6rem">// Miami HEAT \u00d7 GTA VI</p>' +
+      '<p class="section-label sub">// Miami HEAT \u00d7 GTA VI</p>' +
       '<div class="hv-hero" style="background-image:linear-gradient(90deg,rgba(18,10,36,.92) 0%,rgba(18,10,36,.55) 55%,rgba(18,10,36,.25) 100%),url(' + "'" + H.bg + "'" + ')">' +
       '<div class="hv-kick">' + esc(H.kicker) + '</div><h3 class="hv-title">' + esc(H.title) + '</h3><p class="hv-lead">' + esc(H.lead) + '</p>' +
       '<div class="hv-tiles">' + H.tiles.map(function (t) { return '<div><b>' + esc(t.v) + '</b><span>' + esc(t.l) + '</span></div>'; }).join('') + '</div></div>' +
@@ -466,7 +468,7 @@ rep('</body>', `<script>
     '</div>' +
     storyHtml() +
     autoHtml() +
-    '<p class="section-label" style="margin-top:2rem">// In context (USD billions)</p>' +
+    '<p class="section-label sub">// In context (USD billions)</p>' +
     bars.map(function (b) { return '<div class="g6-bar"><div class="m"><span>' + b.l + '</span><span>$' + b.v.toFixed(2) + 'B</span></div><div class="t"><div class="f" style="width:' + (b.v / max * 100).toFixed(1) + '%' + (b.hi ? '' : ';opacity:.55') + '"></div></div></div>'; }).join('') +
     twitchHtml() +
     '<div class="g6-note"><strong>Independent estimate:</strong> Sensor Tower put digital sales through Nov 19 at about $' + g.independent.revenueUSD + 'B on about ' + g.independent.unitsM + 'M copies (about ' + Math.round(g.independent.ps5Share * 100) + '% PS5). ' + g.independent.note + '<br><br><strong>Read with care:</strong> ' + g.official.note + '</div>' +
@@ -816,6 +818,7 @@ rep('<style>', `<style>
 h = h.replace('<span id="bo-updated">live</span>', () => '<span id="bo-updated">live</span> · Artwork: The Movie Database (TMDB), not endorsed or certified by TMDB');
 
 // 12. Game sections: #1 as a full-width feature (logo + textless art), nine cards in a 3x3 grid (2 columns on phones)
+rep('<p class="section-label">// Top 10 Best-Selling Games of 2023</p>', '<p class="section-label sub">// Top 10 Best-Selling Games of 2023</p>');
 rep('</head>', '<script>' + String.raw`
 window.featureCard = function (o) {
   var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
