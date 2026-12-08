@@ -657,6 +657,10 @@ rep('<style>', `<style>
   @media(max-width:700px){
     .g6-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
     .g6-grid>.g6-card:first-child{grid-column:1/-1}
+    /* every info panel: centered text */
+    .stat-card,.hero-stat,.sentiment-card,.g6-card,.faith-panel,.eq-box,.platform-card,.job-state,.g6-note,.spend-strip>*{text-align:center!important}
+    .hero-stat,.stat-card,.sentiment-card,.faith-panel,.eq-box{align-items:center!important}
+    .platform-cards-grid .desc>div[style*="space-between"]{justify-content:center!important;gap:.8rem}
     .game-card-info,.movie-info{text-align:center!important}
     .game-card-info .game-genre-tag{align-self:center}
     .game-card-gross-item,.movie-gross-item{justify-content:center!important;gap:.6rem}
