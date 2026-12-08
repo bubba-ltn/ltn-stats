@@ -653,15 +653,15 @@ rep('<style>', `<style>
   #game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   @media(max-width:700px){#game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
   @media(min-width:1025px){.mv-gfeat .mv-bg{left:25%;right:auto;width:83.333%;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}}
-  /* phones: centered card text + data; an odd last card spans both columns as a banner so no cell is left empty */
+  /* phones: centered card text + data; the first card of each grid spans both columns (1fr) as a banner, the rest sit two per row (2fr) */
   @media(max-width:700px){
     .game-card-info,.movie-info{text-align:center!important}
     .game-card-info .game-genre-tag{align-self:center}
     .game-card-gross-item,.movie-gross-item{justify-content:center!important;gap:.6rem}
-    .game-grid>.game-card:last-child:nth-child(odd),.tw-row>.game-card:last-child:nth-child(odd),.movie-grid>.movie-card:last-child:nth-child(odd){grid-column:1/-1}
-    .game-grid>.game-card:last-child:nth-child(odd) .game-cover,.tw-row>.game-card:last-child:nth-child(odd) .game-cover{aspect-ratio:auto!important;height:200px}
-    .movie-grid>.movie-card:last-child:nth-child(odd) .movie-poster{aspect-ratio:auto!important;height:240px}
-    .game-grid>.game-card:last-child:nth-child(odd) .game-cover>img:not(.esrb-corner img),.tw-row>.game-card:last-child:nth-child(odd) .game-cover>img,.movie-grid>.movie-card:last-child:nth-child(odd) .movie-poster>img{object-fit:cover;object-position:center 20%}
+    .game-grid>.game-card:first-child,.tw-row>.game-card:first-child,.movie-grid>.movie-card:first-child{grid-column:1/-1}
+    .game-grid>.game-card:first-child .game-cover,.tw-row>.game-card:first-child .game-cover{aspect-ratio:auto!important;height:200px}
+    .movie-grid>.movie-card:first-child .movie-poster{aspect-ratio:auto!important;height:240px}
+    .game-grid>.game-card:first-child .game-cover>img:not(.esrb-corner img),.tw-row>.game-card:first-child .game-cover>img,.movie-grid>.movie-card:first-child .movie-poster>img{object-fit:cover;object-position:center 20%}
   }
   .mv-feature>.esrb-corner{top:.5rem;bottom:auto;right:.5rem}
   .mv-feature>.esrb-corner img,.mv-feature>.esrb-corner svg{height:42px!important}
