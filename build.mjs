@@ -349,8 +349,6 @@ rep('</body>', `<script>
     var M = g.marketing; if (!M) return '';
     var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var card = function (c) { return '<a class="mk-card" href="' + c.url + '" target="_blank" rel="noopener"><span class="mk-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4><p>' + esc(c.text) + '</p><span class="mk-meta">' + esc(c.source) + ' \u00b7 ' + esc(c.date) + '</span></a>'; };
-    var S = M.spend, max = Math.max.apply(null, S.rows.map(function (r) { return r.usd; }));
-    var bars = S.rows.map(function (r) { var w = Math.max(r.usd / max * 100, 0.6).toFixed(2); return '<div class="g6-bar"><div class="m"><span>' + esc(r.l) + '</span><span>' + r.fmt + '</span></div><div class="t"><div class="f" style="width:' + w + '%' + (r.hi ? '' : ';opacity:.55') + '"></div></div></div>'; }).join('');
     return '<div class="mk">' +
       '<p class="section-label" style="margin-top:2.4rem">// The Marketing Machine</p>' +
       '<div class="mk-sub">Miami: Welcome to Vice City</div>' +
@@ -358,10 +356,6 @@ rep('</body>', `<script>
       '<div class="mk-grid m3">' + M.miami.map(card).join('') + '</div>' +
       '<div class="mk-sub">Around the world</div>' +
       '<div class="mk-grid m4">' + M.world.map(card).join('') + '</div>' +
-      '<div class="mk-sub">Marketing spend vs. the Super Bowl</div>' +
-      '<p class="mk-lead">' + esc(S.note) + '</p>' + bars +
-      '<div class="mk-unk">' + esc(S.unknown) + '</div>' +
-      '<p class="mk-foot">' + esc(S.foot) + ' ' + S.sources.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>'; }).join(' \u00b7 ') + '</p>' +
       '</div>';
   }
   function trackHtml() {
