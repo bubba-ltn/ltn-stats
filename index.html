@@ -759,7 +759,8 @@ window.LIVE = {
           "date": "Oct 2, 2026",
           "source": "Video Games Chronicle",
           "url": "https://www.videogameschronicle.com/news/miami-heat-nba-team-to-rebrand-as-vice-city-in-gta-6-marketing-stunt/",
-          "text": "For \"A Night in Vice City\" on Nov 18, the eve of launch, the Heat played the Bucks as \"Vice City\" on a purpose-built Vice City court in reimagined uniforms. Nike and Travis Scott’s Cactus Jack designed the kit and merchandise."
+          "text": "For \"A Night in Vice City\" on Nov 18, the eve of launch, the Heat played the Bucks as \"Vice City\" on a purpose-built Vice City court in reimagined uniforms. Nike and Travis Scott’s Cactus Jack designed the kit and merchandise.",
+          "img": "https://www.videogameschronicle.com/files/2026/10/1200_vice-city-night.jpg"
         },
         {
           "tag": "Signage",
@@ -767,7 +768,8 @@ window.LIVE = {
           "date": "Oct 1, 2026",
           "source": "Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
-          "text": "A rooftop \"Welcome to Vice City\" sign went up on the Heat’s arena, reported to have cost $975,000. It is the one hard dollar figure in the Miami campaign."
+          "text": "A rooftop \"Welcome to Vice City\" sign went up on the Heat’s arena, reported to have cost $975,000. It is the one hard dollar figure in the Miami campaign.",
+          "img": "https://resizer.ladbiblegroup.com/ogimage/v3/assets/bltb5d92757ac1ee045/blt29d4b295a250b79f/6ab3ff0262f7cc6a631495b2/miami_vice_city_gta_6.png?crop=1200,675,x0,y0"
         },
         {
           "tag": "Politics",
@@ -783,7 +785,8 @@ window.LIVE = {
           "date": "Oct 2026",
           "source": "VICE",
           "url": "https://www.vice.com/en/article/gta-6-marketing-miami-vice-city/",
-          "text": "A Vice City blimp over South Florida, \"I ❤ VICE CITY\" buses, branded beach chairs and umbrellas on Miami Beach, plane banners over South Beach and wrapped GTA-style cars. Many sightings come from social posts rather than Rockstar."
+          "text": "A Vice City blimp over South Florida, \"I ❤ VICE CITY\" buses, branded beach chairs and umbrellas on Miami Beach, plane banners over South Beach and wrapped GTA-style cars. Many sightings come from social posts rather than Rockstar.",
+          "img": "https://www.vice.com/wp-content/uploads/sites/2/2026/10/gta-6-vice-city-blimp.jpg?w=1024"
         },
         {
           "tag": "Culture",
@@ -809,7 +812,8 @@ window.LIVE = {
           "date": "Nov 2026",
           "source": "Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
-          "text": "Large banners went up on Paris buildings, with the guns censored from the artwork to comply with French law."
+          "text": "Large banners went up on Paris buildings, with the guns censored from the artwork to comply with French law.",
+          "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Christmas%20market%20D%C3%A9fense%20%40%20Arche%20de%20la%20D%C3%A9fense%2001.jpg?width=640"
         },
         {
           "tag": "UK / Canada",
@@ -817,7 +821,8 @@ window.LIVE = {
           "date": "Nov 2026",
           "source": "Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
-          "text": "A banner greeted visitors at Rockstar North’s Edinburgh office, and Toronto’s Bloor-Yonge station carried an \"I love Vice City\" takeover."
+          "text": "A banner greeted visitors at Rockstar North’s Edinburgh office, and Toronto’s Bloor-Yonge station carried an \"I love Vice City\" takeover.",
+          "img": "https://commons.wikimedia.org/wiki/Special:FilePath/GTA%206%20Advertisements%20at%20Bloor-Yonge%20Station%2C%20November%2013%202026%20(03).jpg?width=640"
         },
         {
           "tag": "U.S. cities",
@@ -1652,6 +1657,7 @@ try { var x = new XMLHttpRequest(); x.open('GET', 'data.json?t=' + Math.floor(Da
   @media(min-width:1025px){.mk-grid.m3{grid-template-columns:repeat(3,minmax(0,1fr))}.mk-grid.m4{grid-template-columns:repeat(4,minmax(0,1fr))}}
   @media(max-width:700px){.mk-grid{grid-template-columns:minmax(0,1fr)}.mk-card,.mk-sub,.mk-lead,.mk-unk,.mk-foot{text-align:center}.mk-tag{align-self:center}}
   .mk-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--muted);padding:1.1rem 1.2rem;color:inherit;text-decoration:none;position:relative;overflow:hidden;transition:border-color .15s,transform .15s}
+  .mk-img{margin:-1.1rem -1.2rem .9rem;aspect-ratio:16/9;overflow:hidden;background:#120d22}.mk-img img{width:100%;height:100%;object-fit:cover;display:block}
   .mk-card:before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:var(--grad)}
   .mk-card:hover{border-color:var(--magenta);transform:translateY(-2px)}
   .mk-tag{align-self:flex-start;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--cyan);padding:.12rem .4rem;margin-bottom:.6rem}
@@ -2476,7 +2482,7 @@ window.gameFeature = function (g, label) {
   return window.featureCard({ label: label, title: g.title, logo: A.logo ? vq(A.logo) : '', logoMax: A.logoMax, bg: A.hero ? vq(A.hero) : pic, bgLeft: A.heroLeft, bgPoster: !A.hero, esrbTitle: g.title,
     meta: g.year + ' · ' + g.studio, stats: [{ v: g.globalSales, l: 'Rank' }, { v: g.usSales, l: 'Last month' }] });
 };
-</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261208184433635"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261208184433635"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta name="description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><link rel="canonical" href="https://stats.lovethynerd.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Love Thy Nerd"><meta property="og:url" content="https://stats.lovethynerd.com/"><meta property="og:title" content="Stats make stories better"><meta property="og:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta property="og:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Stats make stories better. Powered by Love Thy Nerd."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stats make stories better"><meta name="twitter:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta name="twitter:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta name="build" content="2026-12-08T18:44:33.635Z"><script>window.BUILD_V="20261208184433635";console.info("stats build 2026-12-08T18:44:33.635Z");</script></head>
+</script><link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261208184617798"><link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261208184617798"><meta name="application-name" content="Current Video Game Stats"><meta name="apple-mobile-web-app-title" content="Current Video Game Stats"><meta name="description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><link rel="canonical" href="https://stats.lovethynerd.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Love Thy Nerd"><meta property="og:url" content="https://stats.lovethynerd.com/"><meta property="og:title" content="Stats make stories better"><meta property="og:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta property="og:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Stats make stories better. Powered by Love Thy Nerd."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stats make stories better"><meta name="twitter:description" content="Up-to-date video game stats: the numbers behind the games, the players and the culture. Dug up by Love Thy Nerd."><meta name="twitter:image" content="https://stats.lovethynerd.com/assets/social-share.jpg"><meta name="build" content="2026-12-08T18:46:17.798Z"><script>window.BUILD_V="20261208184617798";console.info("stats build 2026-12-08T18:46:17.798Z");</script></head>
 <body>
 
 <nav id="nav">
@@ -3646,6 +3652,19 @@ document.querySelectorAll('.movie-card.reveal').forEach(el => observer.observe(e
 </script>
 <script>
 (function () {
+  function ext(root) {
+    (root || document).querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (!/^https?:\/\//i.test(h)) return;
+      try { if (new URL(h).origin === location.origin) return; } catch (e) { return; }
+      a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer');
+    });
+  }
+  ext(); new MutationObserver(function () { ext(); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) ext(a.parentNode || document); }, true);
+})();
+</script><script>
+(function () {
   var g = (window.LIVE || {}).gta, root = document.getElementById('gta6-root');
   if (!g || !root) { var s = document.getElementById('gta6'); if (s) s.style.display = 'none'; return; }
   var BO = ((window.LIVE.boxOffice || {}).rows || [])[0];
@@ -3745,7 +3764,7 @@ document.querySelectorAll('.movie-card.reveal').forEach(el => observer.observe(e
   function marketingHtml() {
     var M = g.marketing; if (!M) return '';
     var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-    var card = function (c) { return '<a class="mk-card" href="' + c.url + '" target="_blank" rel="noopener"><span class="mk-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4><p>' + esc(c.text) + '</p><span class="mk-meta">' + esc(c.source) + ' · ' + esc(c.date) + '</span></a>'; };
+    var card = function (c) { return '<a class="mk-card" href="' + c.url + '" target="_blank" rel="noopener">' + (c.img ? '<div class="mk-img"><img src="' + c.img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>' : '') + '<span class="mk-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4><p>' + esc(c.text) + '</p><span class="mk-meta">' + esc(c.source) + ' · ' + esc(c.date) + '</span></a>'; };
     return '<div class="mk">' +
       '<p class="section-label" style="margin-top:2.4rem">// The Marketing Machine</p>' +
       '<div class="mk-sub">Miami: Welcome to Vice City</div>' +
