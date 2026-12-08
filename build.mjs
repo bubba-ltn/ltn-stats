@@ -706,7 +706,7 @@ window.gameFeature = function (g, label) {
 rep('<style>', `<style>
   #game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   @media(max-width:700px){#game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-  @media(min-width:1025px){.mv-gfeat .mv-bg{left:33.333%!important;right:auto!important;width:84%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}}
+  @media(min-width:1025px){.mv-gfeat .mv-bg{left:33.333%!important;right:auto!important;width:84%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}.mv-gfeat.is-nerdy .mv-bg{left:25%!important}}
   /* phones: centered card text + data; the first card of each grid spans both columns (1fr) as a banner, the rest sit two per row (2fr) */
   @media(max-width:700px){
     .g6-thead{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
