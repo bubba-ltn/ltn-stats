@@ -246,7 +246,7 @@ rep('</body>', `<script>
   function twitchHtml() {
     var T = window.LIVE.twitch, fmt = function (n) { return n.toLocaleString('en-US'); };
     var hd = '<p class="section-label" style="margin-top:2.5rem">// On Twitch right now · game categories</p>';
-    hd += '<p class="tw-about" style="color:var(--sub);font-size:.8rem;line-height:1.7;max-width:62ch;margin:-.4rem 0 1.2rem">Twitch is the world’s leading live-streaming platform, where creators broadcast games and chat with viewers in real time. It averaged about 2.07 million concurrent viewers in Q2 2026 (<a href="https://streamlabs.com/content-hub/post/streamlabs-and-hatchet-q2-2026-live-streaming-report" style="color:inherit">Streamlabs &amp; Hatchet</a>).</p>';
+    hd += '<p class="tw-about" style="color:var(--sub);font-size:.8rem;line-height:1.7;max-width:none;margin:-.4rem 0 1.2rem">Twitch is the world’s leading live-streaming platform, where creators broadcast games and chat with viewers in real time. It averaged about 2.07 million concurrent viewers in Q2 2026 (<a href="https://streamlabs.com/content-hub/post/streamlabs-and-hatchet-q2-2026-live-streaming-report" style="color:inherit">Streamlabs &amp; Hatchet</a>).</p>';
     if (!T || !T.configured) return hd + '<div class="g6-note">Twitch live data is not connected yet.</div>';
     var games = T.games || T.top5;
     if (T.failed || !games || !games.length) return hd + '<div class="g6-note">Twitch data could not be refreshed on the last update.</div>';
