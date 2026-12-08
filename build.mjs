@@ -310,7 +310,7 @@ rep('</body>', `<script>
     '<p class="section-label">// Grand Theft Auto VI</p>' +
     '<div class="g6-head"><div class="g6-coverwrap"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><span class="g6-flame" title="Trending now">' + window.g6Flame + '</span>' + (g.esrb ? '<span class="esrb-corner g6-esrb-corner" title="ESRB: ' + g.esrb.label + '">' + window.esrbIconSvg(g.esrb.rating, g.esrb.label) + '</span>' : '') + '</div><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p>' + (g.esrb ? '<button type="button" class="g6-btn g6-btn-m" data-g6-rs aria-haspopup="dialog">Ratings summary</button>' : '') + '</div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" data-g6-rs aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
     '<div class="g6-grid">' +
-    estCard() + grossCard() +
+    grossCard() + estCard() +
     '<div class="g6-card"><div class="g6-num">$' + g.official.dayOneRetailUSD + 'B</div><div class="g6-lbl">Day-one retail sales (Rockstar est.)</div></div>' +
     '<div class="g6-card"><div class="g6-num">' + g.official.preReleaseUnitsM + 'M</div><div class="g6-lbl">Units sold pre-release</div></div>' +
     '<div class="g6-card"><div class="g6-num">' + g.metacritic + '</div><div class="g6-lbl">Metacritic score</div></div>' +
