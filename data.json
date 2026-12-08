@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T02:45:01.557Z",
+  "updated": "2026-12-08T02:59:07.088Z",
   "errors": [
     "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs"
   ],
@@ -558,7 +558,7 @@
       "monthLabel": "October 2026"
     },
     "auto": {
-      "asOf": "2026-12-08T02:45:26.122Z",
+      "asOf": "2026-12-08T02:59:21.239Z",
       "estimate": {
         "through": "end of Nov",
         "date": "2026-12-07",
@@ -1341,8 +1341,7 @@
     "Call of Duty: Modern Warfare 4": {
       "steamAppId": 4435490,
       "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/4138eadd1bb476b0499f6ee7690aba461fdf179c/library_hero.jpg",
-      "logo": "assets/logos/cod-mw4.webp",
-      "heroLeft": "37.5%"
+      "logo": "assets/logos/cod-mw4.webp"
     },
     "Grand Theft Auto VI": {
       "hero": "assets/gta6-lucia-jason.jpg",
