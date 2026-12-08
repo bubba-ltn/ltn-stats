@@ -739,6 +739,127 @@
           "sentences": []
         }
       ]
+    },
+    "marketing": {
+      "asOf": "2026-12-08",
+      "miamiNote": "Miami was branded, not legally renamed: no street, building or airport name was changed. An airport / Metromover / library takeover was reportedly pitched to Rockstar, but only reported as a proposal.",
+      "miami": [
+        {
+          "tag": "Sports",
+          "title": "The Miami Heat become the \"Vice City\" Heat",
+          "date": "Oct 2, 2026",
+          "source": "Video Games Chronicle",
+          "url": "https://www.videogameschronicle.com/news/miami-heat-nba-team-to-rebrand-as-vice-city-in-gta-6-marketing-stunt/",
+          "text": "For \"A Night in Vice City\" on Nov 18, the eve of launch, the Heat played the Bucks as \"Vice City\" on a purpose-built Vice City court in reimagined uniforms. Nike and Travis Scott’s Cactus Jack designed the kit and merchandise."
+        },
+        {
+          "tag": "Signage",
+          "title": "\"Welcome to Vice City\" lights up the Kaseya Center",
+          "date": "Oct 1, 2026",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
+          "text": "A rooftop \"Welcome to Vice City\" sign went up on the Heat’s arena, reported to have cost $975,000. It is the one hard dollar figure in the Miami campaign."
+        },
+        {
+          "tag": "Politics",
+          "title": "County approves it; the sheriff pushes back",
+          "date": "Sep 2026",
+          "source": "UNILAD Tech",
+          "url": "https://www.uniladtech.com/gaming/gta-stunt-transform-miami-rockstar-warned-police-797086-20260923",
+          "text": "Miami-Dade officials pitched Rockstar and the County Commission approved it in September. Sheriff Rosie Cordero-Stutz: \"Miami-Dade County is not Vice City.\" A reported pitch deck floated airport, Metromover and library takeovers."
+        },
+        {
+          "tag": "Street level",
+          "title": "Blimps, buses, beach chairs and a Vice City police Lambo",
+          "date": "Oct 2026",
+          "source": "VICE",
+          "url": "https://www.vice.com/en/article/gta-6-marketing-miami-vice-city/",
+          "text": "A Vice City blimp over South Florida, \"I ❤ VICE CITY\" buses, branded beach chairs and umbrellas on Miami Beach, plane banners over South Beach and wrapped GTA-style cars. Many sightings come from social posts rather than Rockstar."
+        },
+        {
+          "tag": "Culture",
+          "title": "Wynwood murals and a free festival",
+          "date": "Oct–Nov 2026",
+          "source": "VICE / Wikipedia",
+          "url": "https://www.vice.com/en/article/gta-6-marketing-miami-vice-city/",
+          "text": "Ten Wynwood Walls murals, free Wynwood Walls admission for Miami-Dade residents through 2028, and a Rockstar festival at Mana Wynwood on Nov 21–22."
+        },
+        {
+          "tag": "Nightlife",
+          "title": "E11even becomes Nine1Nine",
+          "date": "Nov 6, 2026",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
+          "text": "The Miami nightclub rebranded as the in-game club Nine1Nine, with a Flo Rida performance."
+        }
+      ],
+      "world": [
+        {
+          "tag": "Paris",
+          "title": "Building-sized banners in Paris",
+          "date": "Nov 2026",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
+          "text": "Large banners went up on Paris buildings, with the guns censored from the artwork to comply with French law."
+        },
+        {
+          "tag": "UK / Canada",
+          "title": "Edinburgh and Toronto get Vice City",
+          "date": "Nov 2026",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
+          "text": "A banner greeted visitors at Rockstar North’s Edinburgh office, and Toronto’s Bloor-Yonge station carried an \"I love Vice City\" takeover."
+        },
+        {
+          "tag": "U.S. cities",
+          "title": "Times Square, Hollywood and the tour buses",
+          "date": "Oct 2026",
+          "source": "VICE",
+          "url": "https://www.vice.com/en/article/gta-6-marketing-miami-vice-city/",
+          "text": "Times Square screens, a Brooklyn mural, a Hollywood Boulevard mural of Jason and Lucia, Spotify billboards in LA and NYC, and double-decker tour buses in New York and Chicago."
+        },
+        {
+          "tag": "Partners",
+          "title": "Nike, Cactus Jack and NBA 2K27",
+          "date": "Nov 27, 2026",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Marketing_of_Grand_Theft_Auto_VI",
+          "text": "Nike and Travis Scott’s Cactus Jack made the Vice City Heat jerseys, and NBA 2K27 shipped a \"Vice City\" edition with Bam Adebayo on the cover."
+        }
+      ],
+      "spend": {
+        "note": "Rockstar and Take-Two have not disclosed a GTA VI marketing budget. The NFL does not buy Super Bowl ads; advertisers do, so the fair comparison is what advertisers spent on the game.",
+        "rows": [
+          {
+            "l": "Kaseya Center \"Vice City\" sign (reported)",
+            "usd": 0.000975,
+            "fmt": "$975K",
+            "hi": true
+          },
+          {
+            "l": "One 30-second Super Bowl LX spot (average)",
+            "usd": 0.008,
+            "fmt": "~$8M"
+          },
+          {
+            "l": "Super Bowl LIX total ad sales (Fox + Tubi)",
+            "usd": 0.8,
+            "fmt": "$800M+"
+          }
+        ],
+        "unknown": "GTA VI total marketing budget: not disclosed",
+        "foot": "Super Bowl LX (NBC, Feb 2026) sold out and NBCU claims record ad sales, but no dollar total has been published; some spots sold for $10M or more. Super Bowl LIX is the latest published total (reported by Adweek).",
+        "sources": [
+          {
+            "t": "Adweek: Super Bowl 60 sets ad sales record",
+            "u": "https://www.adweek.com/convergent-tv/super-bowl-60-sets-ad-sales-record-nbcu/"
+          },
+          {
+            "t": "TV Tech: NBCU sells out Super Bowl LX",
+            "u": "https://www.tvtechnology.com/news/nbcu-reports-record-nfl-revenue-sells-out-ad-inventory-for-super-bowl-lx"
+          }
+        ]
+      }
     }
   },
   "images": {

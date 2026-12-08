@@ -176,6 +176,21 @@ rep('<style>', `<style>
   .g6-tag{display:inline-block;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;border:1px solid;margin-bottom:.2rem}
   .g6-tag.o{color:var(--cyan);border-color:var(--cyan)}.g6-tag.e{color:var(--magenta);border-color:var(--magenta)}
   .g6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin:2rem 0}
+  .mk-sub{font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:.04em;margin:1.8rem 0 .4rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block}
+  .mk-lead{font-size:.78rem;line-height:1.7;color:var(--sub);margin:0 0 1rem;max-width:none}
+  .mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:0 0 1rem}
+  @media(min-width:1025px){.mk-grid.m3{grid-template-columns:repeat(3,minmax(0,1fr))}.mk-grid.m4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:700px){.mk-grid{grid-template-columns:minmax(0,1fr)}.mk-card,.mk-sub,.mk-lead,.mk-unk,.mk-foot{text-align:center}.mk-tag{align-self:center}}
+  .mk-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--muted);padding:1.1rem 1.2rem;color:inherit;text-decoration:none;position:relative;overflow:hidden;transition:border-color .15s,transform .15s}
+  .mk-card:before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:var(--grad)}
+  .mk-card:hover{border-color:var(--magenta);transform:translateY(-2px)}
+  .mk-tag{align-self:flex-start;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--cyan);padding:.12rem .4rem;margin-bottom:.6rem}
+  .mk-card h4{font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.15rem;line-height:1.2;margin:0 0 .5rem}
+  .mk-card p{font-size:.72rem;line-height:1.65;color:var(--sub);margin:0 0 .8rem;flex:1}
+  .mk-meta{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);opacity:.8}
+  .mk-unk{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta);border:1px dashed var(--magenta);padding:.6rem .8rem;margin:.9rem 0}
+  .mk-foot{font-size:.62rem;line-height:1.7;color:var(--sub);margin:0 0 1.5rem}.mk-foot a{color:inherit}
+
   .g6-card{background:var(--card);border:1px solid var(--muted);padding:1.4rem}
   .g6-num{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .g6-lbl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-top:.6rem}
@@ -330,6 +345,25 @@ rep('</body>', `<script>
     var who = e.analyst ? e.analyst + ' est.' : 'est.', when = e.through ? 'through ' + e.through : 'reported ' + e.date;
     return '<div class="g6-card g6-est"><div class="g6-num">$' + e.usd.toFixed(1) + 'B</div><div class="g6-lbl"><a href="' + e.url + '" target="_blank" rel="noopener" style="color:inherit">Gross sales to date (' + who + ', ' + when + ')</a></div></div>';
   }
+  function marketingHtml() {
+    var M = g.marketing; if (!M) return '';
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var card = function (c) { return '<a class="mk-card" href="' + c.url + '" target="_blank" rel="noopener"><span class="mk-tag">' + esc(c.tag) + '</span><h4>' + esc(c.title) + '</h4><p>' + esc(c.text) + '</p><span class="mk-meta">' + esc(c.source) + ' \u00b7 ' + esc(c.date) + '</span></a>'; };
+    var S = M.spend, max = Math.max.apply(null, S.rows.map(function (r) { return r.usd; }));
+    var bars = S.rows.map(function (r) { var w = Math.max(r.usd / max * 100, 0.6).toFixed(2); return '<div class="g6-bar"><div class="m"><span>' + esc(r.l) + '</span><span>' + r.fmt + '</span></div><div class="t"><div class="f" style="width:' + w + '%' + (r.hi ? '' : ';opacity:.55') + '"></div></div></div>'; }).join('');
+    return '<div class="mk">' +
+      '<p class="section-label" style="margin-top:2.4rem">// The Marketing Machine</p>' +
+      '<div class="mk-sub">Miami: Welcome to Vice City</div>' +
+      '<p class="mk-lead">' + esc(M.miamiNote) + '</p>' +
+      '<div class="mk-grid m3">' + M.miami.map(card).join('') + '</div>' +
+      '<div class="mk-sub">Around the world</div>' +
+      '<div class="mk-grid m4">' + M.world.map(card).join('') + '</div>' +
+      '<div class="mk-sub">Marketing spend vs. the Super Bowl</div>' +
+      '<p class="mk-lead">' + esc(S.note) + '</p>' + bars +
+      '<div class="mk-unk">' + esc(S.unknown) + '</div>' +
+      '<p class="mk-foot">' + esc(S.foot) + ' ' + S.sources.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>'; }).join(' \u00b7 ') + '</p>' +
+      '</div>';
+  }
   function trackHtml() {
     var pts = (g.timeline || []).slice(), e = g.estimate, ae = g.auto && g.auto.estimate; if (ae && (!e || ae.unitsM >= e.unitsM)) e = ae;
     var ge = g.grossEstimate, age = g.auto && g.auto.grossEstimate; if (age && (!ge || age.usd >= ge.usd)) ge = age;
@@ -390,6 +424,7 @@ rep('</body>', `<script>
   root.innerHTML =
     '<p class="section-label">// Grand Theft Auto VI</p>' +
     '<div class="g6-head"><div class="g6-coverwrap"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><span class="g6-flame" title="Trending now">' + window.g6Flame + '</span>' + (g.esrb ? '<span class="esrb-corner g6-esrb-corner" title="ESRB: ' + g.esrb.label + '">' + window.esrbIconSvg(g.esrb.rating, g.esrb.label) + '</span>' : '') + '</div><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + '<br>' + g.publisher + '<br>Released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms.split(' — ').join('<br>') + '<br>' + g.price.split(' · ').join('<br>') + '</p>' + (g.esrb ? '<button type="button" class="g6-btn g6-btn-m" data-g6-rs aria-haspopup="dialog">Ratings summary</button>' : '') + '</div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" data-g6-rs aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
+    marketingHtml() +
     trackHtml() +
     '<div class="g6-grid">' +
     '<div class="g6-card"><div class="g6-num">$' + g.official.dayOneRetailUSD + 'B</div><div class="g6-lbl">Day-one retail sales (Rockstar est.)</div></div>' +
