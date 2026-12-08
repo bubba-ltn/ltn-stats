@@ -359,7 +359,7 @@ rep('</body>', `<script>
   }
   root.innerHTML =
     '<p class="section-label">// Grand Theft Auto VI</p>' +
-    '<div class="g6-head"><div class="g6-coverwrap"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><span class="g6-flame" title="Trending now">' + window.g6Flame + '</span>' + (g.esrb ? '<span class="esrb-corner g6-esrb-corner" title="ESRB: ' + g.esrb.label + '">' + window.esrbIconSvg(g.esrb.rating, g.esrb.label) + '</span>' : '') + '</div><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p>' + (g.esrb ? '<button type="button" class="g6-btn g6-btn-m" data-g6-rs aria-haspopup="dialog">Ratings summary</button>' : '') + '</div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" data-g6-rs aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
+    '<div class="g6-head"><div class="g6-coverwrap"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><span class="g6-flame" title="Trending now">' + window.g6Flame + '</span>' + (g.esrb ? '<span class="esrb-corner g6-esrb-corner" title="ESRB: ' + g.esrb.label + '">' + window.esrbIconSvg(g.esrb.rating, g.esrb.label) + '</span>' : '') + '</div><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + '<br>' + g.publisher + '<br>Released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms.split(' — ').join('<br>') + '<br>' + g.price.split(' · ').join('<br>') + '</p>' + (g.esrb ? '<button type="button" class="g6-btn g6-btn-m" data-g6-rs aria-haspopup="dialog">Ratings summary</button>' : '') + '</div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" data-g6-rs aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
     trackHtml() +
     '<div class="g6-grid">' +
     '<div class="g6-card"><div class="g6-num">$' + g.official.dayOneRetailUSD + 'B</div><div class="g6-lbl">Day-one retail sales (Rockstar est.)</div></div>' +
@@ -622,8 +622,11 @@ rep('<style>', `<style>
     .g6-head .g6-cover{display:block;width:100%!important;height:auto!important;aspect-ratio:3/4;object-fit:cover;border:0!important;filter:saturate(.7) brightness(.82);transform:scale(1.09)}
     .g6-flame{display:flex;position:absolute;top:.5rem;left:.5rem;z-index:3;width:34px;height:34px;align-items:center;justify-content:center;background:rgba(10,10,25,.74);border-radius:8px;line-height:0}
     .g6-esrb-corner{display:block}
-    .g6-hmain{padding:.3rem 1.3rem 1.5rem}
-    .g6-hmain .demo-title{font-size:2rem}
+    .g6-hmain{padding:.3rem 1.3rem 1.5rem;text-align:center}
+    .g6-hmain p{margin-left:auto;margin-right:auto;line-height:1.7}
+    .g6-hmain .g6-btn-m{display:block;margin:1.1rem auto 0}
+    .g6-hmain .demo-title{font-size:2rem;text-align:center!important}
+    .g6-titlerow{justify-content:center!important;text-align:center}
     .g6-esrb-col{display:none!important}
     .g6-btn-m{display:inline-block;margin-top:1.1rem}
   }`);
