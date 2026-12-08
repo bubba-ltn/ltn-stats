@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T01:47:26.338Z",
+  "updated": "2026-12-08T02:12:43.889Z",
   "errors": [
     "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs"
   ],
@@ -450,13 +450,55 @@
       "title": "Rockstar's Grand Theft Auto VI Has Sold Around 58.5 Million Units and Grossed $5 Billion by November's End, GameDiscoverCo Data Shows",
       "url": "https://wccftech.com/grand-theft-auto-vi-sales-58-5-million-units-5-billion-revenue/"
     },
+    "timeline": [
+      {
+        "date": "2026-11-19",
+        "label": "Launch day",
+        "units": 32.5,
+        "usd": 3.79,
+        "kind": "official",
+        "who": "Rockstar / Take-Two",
+        "note": "32.5M units pre-release; $3.79B retail sales through launch day",
+        "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records"
+      },
+      {
+        "date": "2026-11-23",
+        "label": "Launch weekend",
+        "units": 47,
+        "usd": null,
+        "kind": "estimate",
+        "who": "Sensor Tower",
+        "note": "Digital + physical copies through the weekend",
+        "url": "https://www.forbes.com/sites/conormurray/2026/11/24/gta-vi-sold-47-million-copies-over-launch-weekend-and-siphoned-players-from-call-of-duty-fortnite/"
+      },
+      {
+        "date": "2026-11-26",
+        "label": "First week",
+        "units": 53,
+        "usd": 4.7,
+        "kind": "estimate",
+        "who": "Alinea Analytics",
+        "note": "PS5 about 75% of sales",
+        "url": "https://wccftech.com/grand-theft-auto-vi-53-million-units-4-7-billion-first-week-alinea-analytics/"
+      },
+      {
+        "date": "2026-11-30",
+        "label": "End of November",
+        "units": 58.5,
+        "usd": 5,
+        "kind": "estimate",
+        "who": "GameDiscoverCo",
+        "note": "About 50% above pre-release modelling",
+        "url": "https://wccftech.com/grand-theft-auto-vi-sales-58-5-million-units-5-billion-revenue/"
+      }
+    ],
     "circana": {
       "month": null,
       "ytd": null,
       "monthLabel": "October 2026"
     },
     "auto": {
-      "asOf": "2026-12-08T01:47:39.474Z",
+      "asOf": "2026-12-08T02:12:58.565Z",
       "estimate": {
         "through": "end of Nov",
         "date": "2026-12-07",

@@ -156,6 +156,25 @@ rep('<section id="sentiment">', `<section id="gta6" style="background:linear-gra
 h = h.replace('<li><a href="#sentiment">Sentiment</a></li>', '<li><a href="#gta6">GTA VI</a></li>\n    <li><a href="#sentiment">Sentiment</a></li>');
 h = h.replace('<li><a href="#sentiment" class="nav-close-link">Sentiment</a></li>', '<li><a href="#gta6" class="nav-close-link">GTA VI</a></li>\n  <li><a href="#sentiment" class="nav-close-link">Sentiment</a></li>');
 rep('<style>', `<style>
+  .g6-track{margin:2rem 0;background:var(--card);border:1px solid var(--muted);padding:1.6rem 1.6rem 1.2rem;position:relative;overflow:hidden}
+  .g6-track:before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+  .g6-thead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-bottom:1.2rem}
+  .g6-big{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2.6rem,7vw,4.6rem);line-height:.95;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .g6-bigl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-top:.5rem;line-height:1.5}
+  .g6-bigl b{color:var(--cyan);font-weight:600}
+  .g6-svg{width:100%;height:auto;display:block;margin:.4rem 0 0}
+  .g6-leg{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin:.4rem 0 1rem}
+  .g6-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.45rem;vertical-align:-1px}
+  .g6-ms{border-top:1px solid var(--muted)}
+  .g6-msr{display:grid;grid-template-columns:5.2rem minmax(0,1.4fr) 9.5rem minmax(0,1.1fr);gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.78rem}
+  .g6-msr .d{color:var(--sub);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+  .g6-msr .l{font-weight:600;color:#fff}.g6-msr .l small{display:block;font-weight:400;color:var(--sub);font-size:.68rem;margin-top:.15rem;line-height:1.4}
+  .g6-msr .nn{display:flex;justify-content:flex-end;gap:1.1rem}
+  .g6-msr .n{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.15rem;color:var(--cyan);text-align:right;min-width:3.6rem}
+  .g6-msr .s{text-align:right;font-size:.66rem;letter-spacing:.06em;color:var(--sub)}
+  .g6-msr .s a{color:inherit;text-decoration:underline}
+  .g6-tag{display:inline-block;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;border:1px solid;margin-bottom:.2rem}
+  .g6-tag.o{color:var(--cyan);border-color:var(--cyan)}.g6-tag.e{color:var(--magenta);border-color:var(--magenta)}
   .g6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin:2rem 0}
   .g6-card{background:var(--card);border:1px solid var(--muted);padding:1.4rem}
   .g6-num{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -294,6 +313,38 @@ rep('</body>', `<script>
     var who = e.analyst ? e.analyst + ' est.' : 'est.', when = e.through ? 'through ' + e.through : 'reported ' + e.date;
     return '<div class="g6-card g6-est"><div class="g6-num">$' + e.usd.toFixed(1) + 'B</div><div class="g6-lbl"><a href="' + e.url + '" target="_blank" rel="noopener" style="color:inherit">Gross sales to date (' + who + ', ' + when + ')</a></div></div>';
   }
+  function trackHtml() {
+    var pts = (g.timeline || []).slice(), e = g.estimate, ae = g.auto && g.auto.estimate; if (ae && (!e || ae.unitsM >= e.unitsM)) e = ae;
+    var ge = g.grossEstimate, age = g.auto && g.auto.grossEstimate; if (age && (!ge || age.usd >= ge.usd)) ge = age;
+    var last = pts[pts.length - 1];
+    if (e && last && e.unitsM > last.units + 0.05) pts.push({ date: e.date, label: 'Latest estimate', units: e.unitsM, usd: (ge && ge.usd) || e.usd || null, kind: 'estimate', who: e.analyst || e.source, note: e.through ? 'Through ' + e.through : '', url: e.url });
+    else if (ge && last && ge.usd > (last.usd || 0) + 0.05) { last = pts[pts.length - 1] = Object.assign({}, last, { usd: ge.usd }); }
+    if (!pts.length) return '';
+    var cur = pts[pts.length - 1], curUsd = (ge && ge.usd >= (cur.usd || 0)) ? ge.usd : cur.usd;
+    var fd = function (d) { var t = new Date(d + 'T12:00:00'); return t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+    var sm = window.innerWidth < 700, W = sm ? 420 : 640, H = sm ? 270 : 240, L = sm ? 40 : 44, R = sm ? 24 : 28, T = 44, B = 38, F1 = sm ? 16 : 13, F2 = sm ? 12 : 10;
+    var t0 = new Date(pts[0].date + 'T12:00:00').getTime(), t1 = new Date(cur.date + 'T12:00:00').getTime(), span = Math.max(t1 - t0, 864e5 * 3);
+    var maxU = Math.ceil(cur.units / 20) * 20, X = function (d) { return L + (new Date(d + 'T12:00:00').getTime() - t0) / span * (W - L - R); }, Y = function (u) { return T + (1 - u / maxU) * (H - T - B); };
+    var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p.date).toFixed(1) + ' ' + Y(p.units).toFixed(1); }).join(' ');
+    var area = line + ' L' + X(cur.date).toFixed(1) + ' ' + (H - B) + ' L' + X(pts[0].date).toFixed(1) + ' ' + (H - B) + ' Z';
+    var grid = [0, 20, 40, 60].filter(function (v) { return v <= maxU; }).map(function (v) { return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="rgba(255,255,255,.08)"/><text x="' + (L - 8) + '" y="' + (Y(v) + 3).toFixed(1) + '" text-anchor="end" fill="#9a8fc4" font-size="' + F2 + '">' + v + 'M</text>'; }).join('');
+    var dots = pts.map(function (p, i) {
+      var x = X(p.date), y = Y(p.units), off = p.kind === 'official', col = off ? '#00e5ff' : '#e040fb', anchor = i === 0 ? 'start' : (i === pts.length - 1 ? 'end' : 'middle');
+      return '<g><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (i === pts.length - 1 ? 7 : 5.5) + '" fill="' + (off ? col : '#0d0b1f') + '" stroke="' + col + '" stroke-width="2.5"><title>' + p.label + ': ' + p.units + 'M units' + (p.usd ? ', $' + p.usd.toFixed(2) + 'B' : '') + ' (' + (off ? 'official' : 'estimate') + ', ' + p.who + ')</title></circle>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y - 13).toFixed(1) + '" text-anchor="' + anchor + '" fill="#fff" font-size="' + F1 + '" font-weight="700" font-family="Rajdhani,sans-serif">' + p.units + 'M</text>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (H - B + 16) + '" text-anchor="' + anchor + '" fill="#9a8fc4" font-size="' + F2 + '">' + fd(p.date) + '</text></g>';
+    }).join('');
+    var svg = '<svg class="g6-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cumulative GTA VI units sold, in millions, by date"><defs><linearGradient id="g6a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e040fb" stop-opacity=".38"/><stop offset="1" stop-color="#e040fb" stop-opacity="0"/></linearGradient><linearGradient id="g6l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#e040fb"/></linearGradient></defs>' + grid + '<path d="' + area + '" fill="url(#g6a)"/><path d="' + line + '" fill="none" stroke="url(#g6l)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' + dots + '</svg>';
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var rows = pts.slice().reverse().map(function (p) {
+      return '<div class="g6-msr"><div class="d">' + fd(p.date) + '</div><div class="l">' + esc(p.label) + '<small>' + esc(p.note || '') + '</small></div><div class="nn"><div class="n">' + p.units + 'M</div><div class="n">' + (p.usd ? '$' + p.usd.toFixed(p.usd % 1 ? 2 : 1) + 'B' : '—') + '</div></div><div class="s"><span class="g6-tag ' + (p.kind === 'official' ? 'o' : 'e') + '">' + (p.kind === 'official' ? 'Official' : 'Estimate') + '</span><br><a href="' + p.url + '" target="_blank" rel="noopener">' + esc(p.who) + '</a></div></div>';
+    }).join('');
+    return '<div class="g6-track"><div class="g6-thead">' +
+      '<div><div class="g6-big">' + (curUsd ? '$' + curUsd.toFixed(1) + 'B' : '—') + '</div><div class="g6-bigl"><b>Gross sales to date</b><br>' + esc(cur.who) + ' est. · ' + (cur.note ? esc(cur.note) : fd(cur.date)) + '</div></div>' +
+      '<div><div class="g6-big">' + cur.units + 'M</div><div class="g6-bigl"><b>Units sold to date</b><br>' + esc(cur.who) + ' est. · updated ' + fd(cur.date) + '</div></div></div>' +
+      svg + '<div class="g6-leg"><span><i style="background:#00e5ff"></i>Official</span><span><i style="border:2px solid #e040fb;box-sizing:border-box"></i>Analyst estimate</span><span>Cumulative units sold</span></div>' +
+      '<div class="g6-ms"><div class="g6-msr h" style="border-bottom:0;padding-bottom:.2rem"><div class="d">Date</div><div class="d">Milestone</div><div class="d" style="text-align:right">Units · Gross</div><div class="d" style="text-align:right">Source</div></div>' + rows + '</div></div>';
+  }
   function autoHtml() {
     var a = g.auto; if (!a) return '';
     var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }, out = '';
@@ -309,8 +360,8 @@ rep('</body>', `<script>
   root.innerHTML =
     '<p class="section-label">// Grand Theft Auto VI</p>' +
     '<div class="g6-head"><div class="g6-coverwrap"><img class="g6-cover" id="g6-cover" alt="Grand Theft Auto VI cover" referrerpolicy="no-referrer"><span class="g6-flame" title="Trending now">' + window.g6Flame + '</span>' + (g.esrb ? '<span class="esrb-corner g6-esrb-corner" title="ESRB: ' + g.esrb.label + '">' + window.esrbIconSvg(g.esrb.rating, g.esrb.label) + '</span>' : '') + '</div><div class="g6-hmain"><div class="g6-titlerow"><h2 class="demo-title">The Biggest<br>Launch Ever.</h2></div><p style="color:var(--sub);font-size:.82rem;max-width:56ch;margin-top:1rem">' + g.developer + ' · ' + g.publisher + ' · released ' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '<br>' + g.platforms + '<br>' + g.price + '</p>' + (g.esrb ? '<button type="button" class="g6-btn g6-btn-m" data-g6-rs aria-haspopup="dialog">Ratings summary</button>' : '') + '</div>' + (g.esrb ? '<div class="g6-esrb-col">' + esrbBadge(g.esrb) + '<button type="button" class="g6-btn" id="g6-rs" data-g6-rs aria-haspopup="dialog">Ratings summary</button></div>' : '') + '</div>' +
+    trackHtml() +
     '<div class="g6-grid">' +
-    grossCard() + estCard() +
     '<div class="g6-card"><div class="g6-num">$' + g.official.dayOneRetailUSD + 'B</div><div class="g6-lbl">Day-one retail sales (Rockstar est.)</div></div>' +
     '<div class="g6-card"><div class="g6-num">' + g.official.preReleaseUnitsM + 'M</div><div class="g6-lbl">Units sold pre-release</div></div>' +
     '<div class="g6-card"><div class="g6-num">' + g.metacritic + '</div><div class="g6-lbl">Metacritic score</div></div>' +
@@ -655,6 +706,12 @@ rep('<style>', `<style>
   @media(min-width:1025px){.mv-gfeat .mv-bg{left:25%;right:auto;width:83.333%;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}}
   /* phones: centered card text + data; the first card of each grid spans both columns (1fr) as a banner, the rest sit two per row (2fr) */
   @media(max-width:700px){
+    .g6-thead{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+    .g6-track{padding:1.2rem 1rem .8rem}
+    .g6-msr{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:'d s' 'l l' 'nn nn'!important;gap:.4rem .8rem;text-align:left!important;padding:.9rem 0!important}
+    .g6-msr .d{grid-area:d;align-self:center;color:var(--cyan);white-space:nowrap}.g6-msr .l{grid-area:l}.g6-msr .nn{grid-area:nn;justify-content:flex-start;gap:1.6rem}.g6-msr .s{grid-area:s;text-align:right}
+    .g6-msr .n{min-width:0!important;font-size:1.3rem;text-align:left!important}.g6-msr.h{display:none}
+    .g6-msr .s br{display:none}.g6-msr .s a{margin-left:.5rem}
     .g6-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
     .g6-grid>.g6-card:first-child{grid-column:1/-1}
     /* every info panel: centered text */
