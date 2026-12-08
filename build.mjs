@@ -655,6 +655,8 @@ rep('<style>', `<style>
   @media(min-width:1025px){.mv-gfeat .mv-bg{left:25%;right:auto;width:83.333%;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}}
   /* phones: centered card text + data; the first card of each grid spans both columns (1fr) as a banner, the rest sit two per row (2fr) */
   @media(max-width:700px){
+    .g6-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    .g6-grid>.g6-card:first-child{grid-column:1/-1}
     .game-card-info,.movie-info{text-align:center!important}
     .game-card-info .game-genre-tag{align-self:center}
     .game-card-gross-item,.movie-gross-item{justify-content:center!important;gap:.6rem}
