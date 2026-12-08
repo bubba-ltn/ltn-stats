@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T02:12:43.889Z",
+  "updated": "2026-12-08T02:45:01.557Z",
   "errors": [
     "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs"
   ],
@@ -492,13 +492,73 @@
         "url": "https://wccftech.com/grand-theft-auto-vi-sales-58-5-million-units-5-billion-revenue/"
       }
     ],
+    "preTimeline": [
+      {
+        "date": "Jun 25",
+        "title": "Pre-orders open",
+        "text": "The campaign begins."
+      },
+      {
+        "date": "Aug",
+        "title": "\"An Extended Look\" trailer",
+        "text": "Sensor Tower estimates the Netflix premiere drove a sixfold jump in pre-orders."
+      },
+      {
+        "date": "Nov 9",
+        "title": "Take-Two earnings call",
+        "text": "CEO Strauss Zelnick calls pre-orders \"unprecedented\" but gives no number."
+      },
+      {
+        "date": "Nov 10",
+        "title": "Preload opens 9 days early",
+        "text": "PlayStation says it is the most pre-ordered game in the history of its store."
+      },
+      {
+        "date": "Nov 19",
+        "title": "32.5M units pre-sold",
+        "text": "Rockstar reports a record across platforms, before the game even launched.",
+        "hi": true
+      }
+    ],
+    "launchFacts": [
+      {
+        "big": "$3.79B",
+        "label": "Day-one retail sales",
+        "text": "Nearly 5x GTA V's ~$800M first day. Take-Two calls it the biggest entertainment launch in history."
+      },
+      {
+        "big": "99",
+        "label": "Metacritic",
+        "text": "Ties the highest-rated game of all time. Nominated for Game of the Year at The Game Awards."
+      },
+      {
+        "big": "#1",
+        "label": "U.S. physical, 2026",
+        "text": "After one week (Circana): the biggest U.S. physical launch in units and dollars since Zelda: Tears of the Kingdom."
+      },
+      {
+        "big": "~480M",
+        "label": "GTA series units",
+        "text": "The franchise total, now at nearly 480 million units sold."
+      },
+      {
+        "big": "61% / 56%",
+        "label": "Played on launch day",
+        "text": "Share of active PS5 players (U.S.) and Xbox players (worldwide) who played GTA VI on day one (Circana)."
+      },
+      {
+        "big": "8h 33m",
+        "label": "Avg. PS5 session",
+        "text": "Xbox averaged 8h 14m. Fortnite was a distant second at 10% of players."
+      }
+    ],
     "circana": {
       "month": null,
       "ytd": null,
       "monthLabel": "October 2026"
     },
     "auto": {
-      "asOf": "2026-12-08T02:12:58.565Z",
+      "asOf": "2026-12-08T02:45:26.122Z",
       "estimate": {
         "through": "end of Nov",
         "date": "2026-12-07",

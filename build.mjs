@@ -179,6 +179,22 @@ rep('<style>', `<style>
   .g6-card{background:var(--card);border:1px solid var(--muted);padding:1.4rem}
   .g6-num{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .g6-lbl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-top:.6rem}
+  .g6-story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.4rem;margin:2.4rem 0}
+  .g6-story h3{font-family:'Rajdhani',sans-serif;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin:0 0 1.2rem}
+  .g6-tl{position:relative;padding-left:1.8rem}
+  .g6-tl:before{content:'';position:absolute;left:.45rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--cyan),var(--magenta))}
+  .g6-ti{position:relative;margin:0 0 1.3rem}
+  .g6-ti:before{content:'';position:absolute;left:-1.8rem;top:.3rem;width:11px;height:11px;border-radius:50%;background:var(--bg,#0d0b1f);border:2px solid var(--cyan);box-sizing:border-box}
+  .g6-ti.hi:before{background:var(--magenta);border-color:var(--magenta);box-shadow:0 0 12px var(--magenta)}
+  .g6-ti .dt{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+  .g6-ti .tt{font-weight:600;color:#fff;font-size:.95rem;margin:.1rem 0 .2rem}
+  .g6-ti .tx{font-size:.8rem;line-height:1.6;color:var(--sub)}
+  .g6-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+  .g6-fact{background:var(--card);border:1px solid var(--muted);padding:1.1rem 1.2rem;position:relative;overflow:hidden}
+  .g6-fact:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad)}
+  .g6-fact .fb{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .g6-fact .fl{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:.45rem 0 .4rem}
+  .g6-fact .ft{font-size:.74rem;line-height:1.55;color:#cfc8ea}
   .g6-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin:2rem 0}
   .g6-cols h3{font-family:'Rajdhani',sans-serif;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem}
   .g6-cols li{font-size:.85rem;line-height:1.7;color:#ddd;margin:0 0 .7rem 1.1rem}
@@ -345,6 +361,19 @@ rep('</body>', `<script>
       svg + '<div class="g6-leg"><span><i style="background:#00e5ff"></i>Official</span><span><i style="border:2px solid #e040fb;box-sizing:border-box"></i>Analyst estimate</span><span>Cumulative units sold</span></div>' +
       '<div class="g6-ms"><div class="g6-msr h" style="border-bottom:0;padding-bottom:.2rem"><div class="d">Date</div><div class="d">Milestone</div><div class="d" style="text-align:right">Units · Gross</div><div class="d" style="text-align:right">Source</div></div>' + rows + '</div></div>';
   }
+  function storyHtml() {
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    if (!g.preTimeline || !g.launchFacts) {
+      return '<div class="g6-cols"><div><h3>Pre-sales</h3><ul>' + (g.preSales || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div><h3>Launch day</h3><ul>' + (g.launchDay || []).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>';
+    }
+    var tl = g.preTimeline.map(function (e) {
+      return '<div class="g6-ti' + (e.hi ? ' hi' : '') + '"><div class="dt">' + esc(e.date) + '</div><div class="tt">' + esc(e.title) + '</div><div class="tx">' + esc(e.text) + '</div></div>';
+    }).join('');
+    var facts = g.launchFacts.map(function (f) {
+      return '<div class="g6-fact"><div class="fb">' + esc(f.big) + '</div><div class="fl">' + esc(f.label) + '</div><div class="ft">' + esc(f.text) + '</div></div>';
+    }).join('');
+    return '<div class="g6-story"><div><h3>The road to launch</h3><div class="g6-tl">' + tl + '</div></div><div><h3>Launch day &amp; after</h3><div class="g6-facts">' + facts + '</div></div></div>';
+  }
   function autoHtml() {
     var a = g.auto; if (!a) return '';
     var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }, out = '';
@@ -366,8 +395,7 @@ rep('</body>', `<script>
     '<div class="g6-card"><div class="g6-num">' + g.official.preReleaseUnitsM + 'M</div><div class="g6-lbl">Units sold pre-release</div></div>' +
     '<div class="g6-card"><div class="g6-num">' + g.metacritic + '</div><div class="g6-lbl">Metacritic score</div></div>' +
     '</div>' +
-    '<div class="g6-cols"><div><h3>Pre-sales</h3><ul>' + g.preSales.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
-    '<div><h3>Launch day</h3><ul>' + g.launchDay.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
+    storyHtml() +
     autoHtml() +
     '<p class="section-label" style="margin-top:2rem">// In context (USD billions)</p>' +
     bars.map(function (b) { return '<div class="g6-bar"><div class="m"><span>' + b.l + '</span><span>$' + b.v.toFixed(2) + 'B</span></div><div class="t"><div class="f" style="width:' + (b.v / max * 100).toFixed(1) + '%' + (b.hi ? '' : ';opacity:.55') + '"></div></div></div>'; }).join('') +
@@ -709,6 +737,14 @@ rep('<style>', `<style>
   @media(min-width:1025px){.mv-gfeat .mv-bg{left:33.333%!important;right:auto!important;width:84%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}.mv-gfeat.is-nerdy .mv-bg{left:25%!important}}
   /* phones: centered card text + data; the first card of each grid spans both columns (1fr) as a banner, the rest sit two per row (2fr) */
   @media(max-width:700px){
+    .g6-story{grid-template-columns:minmax(0,1fr)!important;gap:2rem!important}
+    .g6-story h3{text-align:center!important}
+    .g6-facts{grid-template-columns:minmax(0,1fr)!important}
+    .g6-fact{text-align:center!important}.g6-fact:before{display:none!important}
+    .g6-tl{padding-left:0!important}.g6-tl:before{left:50%!important;margin-left:-1px}
+    .g6-ti{text-align:center!important;padding-top:1.4rem!important;margin-bottom:1.4rem!important}
+    .g6-ti:before{left:50%!important;top:0!important;margin-left:-5px}
+    .g6-ti>div{position:relative;background:#1b1631;display:block}
     .g6-thead{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
     .g6-track{padding:1.2rem 1rem .8rem;text-align:center}
     .g6-big,.g6-bigl{text-align:center}
