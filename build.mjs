@@ -405,6 +405,7 @@ rep('</body>', `<script>
     '<p style="font-size:.7rem;color:var(--sub);margin-top:.8rem">' + cirTxt + '</p>' +
     '<p style="margin-top:1rem;font-size:.6rem;color:#555;line-height:1.8;letter-spacing:.05em">Sources (as of ' + g.asOf + '): ' + g.sources.map(function (s) { return '<a href="' + s.u + '" style="color:inherit">' + s.t + '</a>'; }).join(' · ') + '</p>';
   document.querySelectorAll('[data-g6-rs]').forEach(function (b) { if (g.esrb) b.addEventListener('click', function () { openRatings(g.esrb, b); }); });
+  (function () { var fit = function () { var m = document.querySelector('.g6-hmain'), w = document.querySelector('.g6-coverwrap'); if (!m || !w) return; w.style.width = window.innerWidth > 700 ? Math.round(m.offsetHeight * 0.75) + 'px' : ''; }; fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); })();
   var gi = (window.LIVE.images || {})['Grand Theft Auto VI']; if (gi) document.getElementById('g6-cover').src = gi;
 })();
 </script>
@@ -735,6 +736,12 @@ rep('<style>', `<style>
   #game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   @media(max-width:700px){#game-grid.game-grid,#monthly-grid.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
   @media(min-width:1025px){.mv-gfeat .mv-bg{left:33.333%!important;right:auto!important;width:84%!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%);mask-image:linear-gradient(to right,transparent 0%,#000 14%)}.mv-gfeat.is-nerdy .mv-bg{left:25%!important}}
+  /* desktop/tablet: box art is exactly as tall as the title + details beside it (3:4, scales with the text block) */
+  @media(min-width:701px){
+    .g6-head{align-items:stretch!important}
+    .g6-coverwrap{align-self:stretch!important;flex:0 0 auto!important;position:relative;min-width:120px}
+    .g6-head .g6-cover{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+  }
   /* phones: centered card text + data; the first card of each grid spans both columns (1fr) as a banner, the rest sit two per row (2fr) */
   @media(max-width:700px){
     .g6-story{grid-template-columns:minmax(0,1fr)!important;gap:2rem!important}
