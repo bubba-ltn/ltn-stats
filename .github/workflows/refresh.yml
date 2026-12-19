@@ -2,9 +2,13 @@ name: Refresh data and deploy
 
 on:
   schedule:
-    # 04:00 and 05:00 UTC; the guard step only continues when it is 12 AM in New York
+    # GitHub often starts scheduled runs hours late, so try several times after midnight Eastern;
+    # the guard step lets only the first run of each Eastern day refresh the data
     - cron: "0 4 * * *"
     - cron: "0 5 * * *"
+    - cron: "0 7 * * *"
+    - cron: "0 10 * * *"
+    - cron: "0 13 * * *"
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -24,14 +28,19 @@ jobs:
     outputs:
       run: ${{ steps.guard.outputs.run }}
     steps:
-      - name: Only run at midnight Eastern (for scheduled runs)
+      - name: Only refresh once per Eastern day (for scheduled runs)
         id: guard
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=America/New_York date +%H)" != "00" ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
+          run=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            today=$(TZ=America/New_York date +%F)
+            upd=$(curl -fsS "https://stats.lovethynerd.com/data.json?nocache=$RANDOM" | jq -r '.updated' 2>/dev/null || true)
+            last=""
+            if [ -n "$upd" ] && [ "$upd" != "null" ]; then last=$(TZ=America/New_York date -d "$upd" +%F 2>/dev/null || true); fi
+            echo "today(ET)=$today last refresh(ET)=$last"
+            if [ "$last" = "$today" ]; then run=false; fi
           fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         if: steps.guard.outputs.run == 'true'
       - uses: actions/setup-node@v4
