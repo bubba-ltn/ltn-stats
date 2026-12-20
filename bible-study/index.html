@@ -465,15 +465,28 @@ var idleT;function wake(){ui.classList.remove('idle');document.body.classList.re
   idleT=setTimeout(function(){if(!ui.contains(document.activeElement)){ui.classList.add('idle');document.body.classList.add('idle');}},3500);}
 ['mousemove','touchstart','focusin'].forEach(function(ev){addEventListener(ev,wake,{passive:true});});
 fit();fromHash();wake();
-/* Twitch card: same-origin data.json (refreshed by the stats site's own job). Falls back to the printed numbers. */
+/* Twitch card. Order: (1) the daily number from this site's own data.json, shown at once;
+   (2) the live number from our Cloudflare Worker (set TWITCH_LIVE_URL below), refreshed each minute while slide 4 is showing. */
+var TWITCH_LIVE_URL='';
+var twNum=document.querySelector('[data-tw=num]'),twLabel=document.querySelector('[data-tw=label]');
 function fmtK(v){return v>=1e6?(v/1e6).toFixed(2)+'M':v>=1000?(v/1000).toFixed(1)+'K':String(v);}
+function etTime(iso){try{return new Date(iso).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET';}catch(e){return '';}}
+function setTw(v,rank,iso,approx){if(!twNum||!twLabel||!v)return;twNum.textContent=(approx?'~':'')+fmtK(v);
+  var when=iso?etTime(iso):'';twLabel.textContent='watching right now: '+(rank?'the #'+rank+' game on Twitch':'on Twitch')+(when?' ('+when+')':'');}
 fetch('../data.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
-  var g=d&&d.twitch&&d.twitch.gta;if(!g||!g.viewers)return;
-  var n=document.querySelector('[data-tw=num]'),l=document.querySelector('[data-tw=label]');if(!n||!l)return;
-  var when='';try{when=new Date(d.twitch.asOf).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET';}catch(e){}
-  n.textContent=fmtK(g.viewers);
-  l.textContent='watching right now: '+(g.gameRank?'the #'+g.gameRank+' game on Twitch':'on Twitch')+(when?' ('+when+')':'');
+  var g=d&&d.twitch&&d.twitch.gta;if(g&&g.viewers&&!liveOk)setTw(g.viewers,g.gameRank,d.twitch.asOf,false);
 }).catch(function(){});
+var liveOk=false,liveBusy=false;
+function liveTw(){
+  if(!TWITCH_LIVE_URL||liveBusy||document.hidden||!slides[cur]||slides[cur].id!=='s-twitch')return;
+  liveBusy=true;var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort();},8000);
+  fetch(TWITCH_LIVE_URL,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(j&&j.viewers){liveOk=true;setTw(j.viewers,j.rank,j.asOf,j.approx);}
+  }).catch(function(){}).then(function(){clearTimeout(t);liveBusy=false;});
+}
+setInterval(liveTw,60000);
+var _show=show;show=function(i,q){_show(i,q);if(slides[cur]&&slides[cur].id==='s-twitch')liveTw();};
+liveTw();
 })();
 </script>
 </body>
