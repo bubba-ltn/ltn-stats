@@ -39,7 +39,6 @@ section.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow
 section.slide.past{transform:translateX(-90px)}
 section.slide.active{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
 section.slide:not(.active) .a{animation:none}
-section.slide aside{display:none}
 #bar{position:fixed;left:0;top:0;height:6px;width:100%;background:#1f1f3a;z-index:20}
 #bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e040fb,#7c3aed 55%,#00e5ff);transition:width .4s ease}
 #ui{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(22,22,45,.88);border:1px solid #3d2e5e;z-index:30;transition:opacity .35s ease;font:600 16px/1 Inter,Arial,sans-serif;color:#fff}
@@ -63,8 +62,6 @@ section.slide aside{display:none}
 #ui button:focus-visible{outline:3px solid #00e5ff;outline-offset:2px}
 #ui button[disabled]{opacity:.4;cursor:default}
 #count{min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
-#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;padding:20px 28px 96px;background:rgba(13,13,26,.96);border-top:2px solid #7c3aed;color:#e9ecf2;font:400 20px/1.5 Inter,Arial,sans-serif;z-index:25;display:none}
-#notes.on{display:block}
 #help{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(13,13,26,.9);z-index:40;color:#fff;font:400 20px/1.7 Inter,Arial,sans-serif}
 #help.on{display:flex}
 #help div{background:#1f1f3a;border:1px solid #3d2e5e;border-radius:20px;padding:28px 36px;max-width:560px}
@@ -145,8 +142,6 @@ p{margin:0}
 <h1 class="a d1">Grand Theft<br>Auto <span>VI</span></h1>
 <p class="lead a d3">What the data says about the game our neighbors are playing, and how we meet them where they are.</p>
 <p class="foot">Data as of December 2, 2026 · Love Thy Nerd · lovethynerd.com</p>
-
-<aside>Welcome. Tonight is not a call to panic or to shame anyone. It is a look at what a huge part of our culture is spending its time on, what is in it, and what Scripture says about reaching people exactly where they are. Content is described in plain, non-graphic terms.</aside>
 </section>
 <section id="s-scale" class="slide dark hasbg" aria-roledescription="slide">
 <img class="bgimg" src="assets/skyline.jpg" alt="" data-alt="decorative">
@@ -160,8 +155,6 @@ p{margin:0}
 <div class="card a d6"><p class="num">~58.5M</p><p class="cb">Estimated copies sold by end of November (analyst estimate)</p></div>
 </div>
 <p class="foot">Sources: Rockstar/Take-Two via CNBC and AP; Metacritic; GameDiscoverCo via Wccftech (estimate, Dec 1, 2026) · Image: Rockstar Games</p>
-
-<aside>Rockstar and Take-Two call it the biggest entertainment launch in history. The $3.79B is retail spending, not Take-Two revenue. The 58.5M figure is an independent analyst estimate, not an official count; the next official update is expected in February 2027.</aside>
 </section>
 <section id="s-players" class="slide dark hasbg" aria-roledescription="slide">
 <img class="bgimg" src="assets/carmeet.jpg" alt="" data-alt="decorative">
@@ -175,8 +168,6 @@ p{margin:0}
 <div class="card a d6"><p class="num">37</p><p class="cb">is the average age of a gamer. These are adults, parents, coworkers.</p></div>
 </div>
 <p class="foot">Sources: Circana Player Engagement Tracker; ESA Essential Facts 2026 · Image: Rockstar Games</p>
-
-<aside>Eight and a half hours, on a single day, is more than most people spend at work. Ask the group where those people are in our lives: our workplaces, our families, our church parking lot.</aside>
 </section>
 <section id="s-twitch" class="slide dark hasbg" aria-roledescription="slide">
 <img class="bgimg" src="assets/crowd.jpg" alt="" data-alt="decorative">
@@ -191,7 +182,6 @@ p{margin:0}
 <div class="card a d6"><p class="num" data-tw="num">61.7K</p><p class="cb" data-tw="label">watching right now: the #2 game on Twitch (Dec 19, 10:30 PM CT)</p></div>
 </div>
 <p class="foot">Sources: SullyGnome; Dot Esports; Twitch directory, Dec 19 · Image: Rockstar Games</p>
-<aside>Peak concurrent viewers: 3,311,563 per SullyGnome, the Twitch stats tracker (Dot Esports reported 3,293,515 on Nov 18, 2026 when it passed Fortnite’s 3,291,525 record from Dec 2023; League of Legends’ record is 3,145,012). Hours watched (about 279M) is SullyGnome’s total since launch. The game unlocks at midnight local time in each region, so New Zealand viewers began watching while it was still Nov 18 in the U.S. The 61.7K live figure and #2-game rank (behind Path of Exile 2) come from the Twitch directory on the evening of Dec 19, 2026. This is a snapshot, not a live feed: it can be refreshed before you present by asking for it again. Cross-platform totals (Twitch, YouTube, Kick) are estimated at 6 to 8 million peak but vary by source, so we show the Twitch figure only. Tie-in: this is how many people were watching, not only playing.</aside>
 </section>
 <section id="s-rating" class="slide dark" aria-roledescription="slide">
 <p class="eyebrow a">The official rating</p>
@@ -200,8 +190,6 @@ p{margin:0}
 <div class="chips a d3"><span class="chip">Blood and Gore</span><span class="chip">Intense Violence</span><span class="chip">Mature Humor</span><span class="chip">Nudity</span><span class="chip">Strong Language</span><span class="chip">Strong Sexual Content</span><span class="chip">Use of Drugs and Alcohol</span></div>
 <p class="lead a d4">Also includes in-game purchases. We will take these one at a time, in plain words, with nothing graphic on screen.</p>
 <p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M)</p>
-
-<aside>The ESRB is the industry’s own ratings board. Note that these descriptors come from the rating itself, not from us. We chose not to show any footage or images.</aside>
 </section>
 <section id="s-theft" class="slide dark hasbg" aria-roledescription="slide">
 <img class="bgimg" src="assets/heist.jpg" alt="" data-alt="decorative">
@@ -216,8 +204,6 @@ p{margin:0}
 </div>
 <div class="verse a d6"><p class="vt">“You shall not steal.”</p><p class="vr">Exodus 20:15 (ESV)</p></div>
 <p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M) · Image: Rockstar Games</p>
-
-<aside>ESRB: missions ‘often involve criminal activity (e.g., stealing cars, executing heists, distributing drugs).’ The point to land: the player is rewarded for the very things God prohibits.</aside>
 </section>
 <section id="s-drugs" class="slide dark" aria-roledescription="slide">
 <p class="eyebrow a">What it contains · 2 of 6</p>
@@ -230,8 +216,6 @@ p{margin:0}
 </div>
 <div class="verse a d6"><p class="vt">“Do not get drunk with wine, for that is debauchery, but be filled with the Spirit.”</p><p class="vr">Ephesians 5:18 (ESV)</p></div>
 <p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M)</p>
-
-<aside>Keep this pastoral. Many in any room have family members affected by addiction. The game treats substance use as a power-up or a joke; real life does not.</aside>
 </section>
 <section id="s-language" class="slide dark" aria-roledescription="slide">
 <p class="eyebrow a">What it contains · 3 of 6</p>
@@ -244,8 +228,6 @@ p{margin:0}
 </div>
 <div class="verse a d6"><p class="vt">“Let no corrupting talk come out of your mouths, but only such as is good for building up.”</p><p class="vr">Ephesians 4:29 (ESV)</p></div>
 <p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M) · How often these appear is not measured in our data</p>
-
-<aside>We deliberately do not print the words. The ESRB names three that appear. Our dataset does not count how often, so avoid saying ‘constantly’ unless you have your own source.</aside>
 </section>
 <section id="s-murder" class="slide dark hasbg" aria-roledescription="slide">
 <img class="bgimg" src="assets/rifle.jpg" alt="" data-alt="decorative">
@@ -260,8 +242,6 @@ p{margin:0}
 </div>
 <div class="verse a d6"><p class="vt">“You shall not murder.”</p><p class="vr">Exodus 20:13 (ESV)</p></div>
 <p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M) · Image: Rockstar Games</p>
-
-<aside>Be careful with tone: do not describe any specifics beyond what is on the slide. The ESRB also notes players may come across scenes of torture victims; the group does not need more detail than that.</aside>
 </section>
 <section id="s-sexual" class="slide dark" aria-roledescription="slide">
 <p class="eyebrow a">What it contains · 5 of 6</p>
@@ -274,8 +254,6 @@ p{margin:0}
 </div>
 <div class="verse a d6"><p class="vt">“Flee from sexual immorality.”</p><p class="vr">1 Corinthians 6:18 (ESV)</p></div>
 <p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M)</p>
-
-<aside>Plain and brief. The ESRB says the game is rated 17+, but it is widely known that many younger players get access. Invite parents in the room to share what they have seen or decided at home.</aside>
 </section>
 <section id="s-occult" class="slide dark" aria-roledescription="slide">
 <p class="eyebrow a">What it contains · 6 of 6</p>
@@ -286,8 +264,6 @@ p{margin:0}
 </div>
 <div class="verse a d6"><p class="vt">“There shall not be found among you anyone who burns his son or his daughter as an offering, anyone who practices divination … or a sorcerer.”</p><p class="vr">Deuteronomy 18:10 (ESV)</p></div>
 <p class="foot">Sources: Video Games Chronicle guide (Dec 2, 2026); IGN (Nov 30, 2026) · Not in the main story, and VGC found no reward tied to it</p>
-
-<aside>Sourced from Video Games Chronicle’s guide (Dec 2, 2026) and IGN’s guide video (Nov 30, 2026): a hidden, optional ‘Easter egg’ event in an abandoned Capri warehouse with a blood pentagram, candles, an altar, and a journal reading ‘The only escape is to burn.’ The player triggers it by carrying a person to the circle; demons then appear and are defeated with fire. VGC saw no reward tied to it. Be fair to the group: it is optional, not part of the main story, and the ESRB’s published summary does not list it, so it is not typical of play. It is still something the game lets a player do, and the slide’s verse is Deuteronomy 18:10. Keep the description brief and non-graphic.</aside>
 </section>
 <section id="s-wanted" class="slide dark" aria-roledescription="slide">
 <p class="eyebrow a">What ties it together</p>
@@ -296,8 +272,6 @@ p{margin:0}
 <p class="lead a d4">The Bible tells the whole story. Sin has real wages, and there is a real gift.</p>
 <div class="verse a d6"><p class="vt">“For the wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord.”</p><p class="vr">Romans 6:23 (ESV)</p></div>
 <p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M)</p>
-
-<aside>This is the pivot of the evening. Up to here, the facts. From here on, the good news, and the good in the game and in the people who play it.</aside>
 </section>
 <section id="s-good" class="slide dark hasbg" aria-roledescription="slide">
 <img class="bgimg" src="assets/keys.jpg" alt="" data-alt="decorative">
@@ -312,8 +286,6 @@ p{margin:0}
 <div class="card a d7"><h3 class="ct">Hard work</h3><p class="cb">Showing up and putting in the effort.</p></div>
 </div>
 <p class="foot">Image: Rockstar Games</p>
-
-<aside>Your list. Add your own examples from play. Note: in our review research, reviews did not confirm fishing or home repair as features, so only say what you have seen yourself. These ideas are good in themselves, with no verse needed on each; Scripture shows up where it fits.</aside>
 </section>
 <section id="s-story" class="slide dark hasbg" aria-roledescription="slide">
 <img class="bgimg" src="assets/convertible.jpg" alt="" data-alt="decorative">
@@ -329,8 +301,6 @@ p{margin:0}
 <div class="card a d8"><h3 class="ct">Second chances</h3><p class="cb">Rebuilding a life after a conviction is part of the story.</p></div>
 </div>
 <p class="foot">Sources: NPR, Video Games Chronicle, Shacknews reviews, Nov 2026 · Image: Rockstar Games</p>
-
-<aside>If you want a verse here, John 15:13 (“Greater love has no one than this, that someone lay down his life for his friends,” ESV) fits the sacrifice theme. These themes come from published reviews and previews, not from our dataset or from play, so keep to what they say. Reviewers: NPR calls it a grounded love story; VGC says the leads’ relationship is the lynchpin; Shacknews describes a love story in an open world; one pre-release preview listed hope, sacrifice, selfishness. Loyalty and second chances are inferred from reviews of the setup (a couple trying to get right by the law). Note the honest counterpoint: these virtues sit inside a story of crime, which is itself a good talking point.</aside>
 </section>
 <section id="s-discern" class="slide light" aria-roledescription="slide">
 <p class="eyebrow a">Both are true</p>
@@ -338,15 +308,11 @@ p{margin:0}
 <p class="quote a d2">“Whatever is true, whatever is honorable, whatever is just, whatever is pure, whatever is lovely, whatever is commendable … think about these things.”</p>
 <p class="ref a d3" style="color:#00e5ff">Philippians 4:8 (ESV)</p>
 <p class="lead a d4">“Do not be conformed to this world, but be transformed by the renewal of your mind.” Romans 12:2</p>
-
-<aside>Not every person who plays this game is chasing sin. Many are chasing story, friendship, a sense of freedom. Discernment is a personal and family decision: invite people to think about what they let shape their minds, without shaming those in the room who play.</aside>
 </section>
 <section id="s-commission" class="slide gold" aria-roledescription="slide">
 <p class="eyebrow a">The Great Commission</p>
 <p class="quote a d2" style="font-size:64px">“Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all that I have commanded you. And behold, I am with you always, to the end of the age.”</p>
 <p class="ref a d4" style="color:#ffffff">Matthew 28:19–20 (ESV)</p>
-
-<aside>Pause here. Read it slowly. The commission says ‘go,’ not ‘wait for them to come.’ Every nation includes the gamers.</aside>
 </section>
 <section id="s-where" class="slide light" aria-roledescription="slide">
 <p class="eyebrow a">Meet people where they are</p>
@@ -355,8 +321,6 @@ p{margin:0}
 <div class="card a d3"><h3 class="ct">“All things to all people”</h3><p class="cb">“I have become all things to all people, that by all means I might save some.”</p><p class="ref" style="margin-top:20px;color:#00e5ff">1 Corinthians 9:22</p></div>
 <div class="card a d4"><h3 class="ct">Paul in Athens</h3><p class="cb">“Men of Athens, I perceive that in every way you are very religious.” He began with their own culture, then pointed to Christ.</p><p class="ref" style="margin-top:20px;color:#00e5ff">Acts 17:22</p></div>
 </div>
-
-<aside>Paul went to the marketplace and the Areopagus, he did not stay in the synagogue. He quoted their poets (Acts 17:28). He did not endorse the idols; he engaged them. Today’s ‘Athens’ includes online games and group chats.</aside>
 </section>
 <section id="s-lost" class="slide light" aria-roledescription="slide">
 <p class="eyebrow a">Why we go</p>
@@ -365,8 +329,6 @@ p{margin:0}
 <div class="card a d3"><h3 class="ct">To seek and to save</h3><p class="cb">“For the Son of Man came to seek and to save the lost.”</p><p class="ref" style="margin-top:20px;color:#00e5ff">Luke 19:10</p></div>
 <div class="card a d4"><h3 class="ct">Not the healthy</h3><p class="cb">“Those who are well have no need of a physician, but those who are sick. I came not to call the righteous, but sinners.”</p><p class="ref" style="margin-top:20px;color:#00e5ff">Mark 2:17</p></div>
 </div>
-
-<aside>Jesus ate with tax collectors. His method was presence first, then truth. Ask: who in our circles plays this game, and when did we last ask them about it with real curiosity?</aside>
 </section>
 <section id="s-start" class="slide dark" aria-roledescription="slide">
 <p class="eyebrow a">Where to begin</p>
@@ -377,8 +339,6 @@ p{margin:0}
 <div class="card a d5"><h3 class="ct">3. Pray</h3><p class="cb">Name three people you know who play. Pray for them by name this week.</p></div>
 </div>
 <p class="foot">The Great Commission starts with one conversation</p>
-
-<aside>These are suggestions. Invite the group to add their own. Keep it practical: one person, one question, this week.</aside>
 </section>
 <section id="s-close" class="slide dark hasbg" aria-roledescription="slide">
 <img class="bgimg" src="assets/sunset.jpg" alt="" data-alt="decorative">
@@ -388,8 +348,6 @@ p{margin:0}
 <p class="ref a d4">Jesus’ prayer · John 17:15–16 (ESV)</p>
 <p class="lead a d5">Thank you for listening. Questions and discussion.</p>
 <p class="foot">Image: Rockstar Games</p>
-
-<aside>Close in prayer: for wisdom, for compassion for the lost, for families navigating this, and for boldness to love our neighbors where they are.</aside>
 </section>
 <section id="s-sources" class="slide light" aria-roledescription="slide">
 <p class="eyebrow a">For reference</p>
@@ -406,8 +364,6 @@ p{margin:0}
 <li>Content descriptions are summarized from the ESRB.</li>
 <li>Ritual event: Video Games Chronicle guide (Dec 2, 2026) and IGN guide video (Nov 30, 2026)</li>
 </ul>
-
-<aside>Reference slide, skip in the live presentation if you wish. All figures current as of December 2026.</aside>
 </section>
 </main></div>
 <div id="ui" role="group" aria-label="Slide controls">
@@ -416,13 +372,11 @@ p{margin:0}
  <button id="next" type="button" aria-label="Next slide">Next &#8594;</button>
  <button id="pr" type="button" aria-label="Pair a phone as a presenter remote">Phone</button>
  <button id="fs" type="button" aria-label="Full screen">Full screen</button>
- <button id="nt" type="button" aria-label="Show speaker notes" aria-pressed="false">Notes</button>
  <button id="hp" type="button" aria-label="Keyboard help">?</button>
 </div>
-<div id="notes" role="region" aria-label="Speaker notes" tabindex="-1"></div>
 <div id="help" role="dialog" aria-modal="true" aria-label="Keyboard help"><div>
 <h2>Keyboard</h2>
-<p><kbd>&#8594;</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd> next &nbsp; <kbd>&#8592;</kbd> <kbd>Page Up</kbd> back<br><kbd>Home</kbd> first &nbsp; <kbd>End</kbd> last<br><kbd>F</kbd> full screen &nbsp; <kbd>N</kbd> notes &nbsp; <kbd>?</kbd> this help<br>Click or tap the right side to advance, the left side to go back, or swipe.</p>
+<p><kbd>&#8594;</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd> next &nbsp; <kbd>&#8592;</kbd> <kbd>Page Up</kbd> back<br><kbd>Home</kbd> first &nbsp; <kbd>End</kbd> last<br><kbd>F</kbd> full screen &nbsp; <kbd>?</kbd> this help<br>Click or tap the right side to advance, the left side to go back, or swipe.</p>
 <p><button type="button" id="hx" style="all:unset;cursor:pointer;background:#7c3aed;color:#fff;padding:12px 20px;border-radius:12px;font:600 16px Inter,Arial,sans-serif">Close</button></p>
 </div></div>
 <div id="pair" role="dialog" aria-modal="true" aria-label="Control from your phone"><div class="box">
@@ -442,8 +396,8 @@ p{margin:0}
 (function(){
 var slides=[].slice.call(document.querySelectorAll('section.slide')),N=slides.length,cur=0,remoteApply=false;
 var stage=document.getElementById('stage'),bar=document.querySelector('#bar i'),count=document.getElementById('count');
-var ui=document.getElementById('ui'),notes=document.getElementById('notes'),live=document.getElementById('live'),help=document.getElementById('help');
-var prev=document.getElementById('prev'),next=document.getElementById('next'),fs=document.getElementById('fs'),nt=document.getElementById('nt');
+var ui=document.getElementById('ui'),live=document.getElementById('live'),help=document.getElementById('help');
+var prev=document.getElementById('prev'),next=document.getElementById('next'),fs=document.getElementById('fs');
 function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';stage.style.transformOrigin='50% 50%';}
 function title(el){var h=el.querySelector('h1,h2');return h?h.textContent.replace(/\s+/g,' ').trim():'';}
 function show(i,quiet){
@@ -452,7 +406,6 @@ function show(i,quiet){
     if(k===i){s.removeAttribute('aria-hidden');}else{s.setAttribute('aria-hidden','true');}});
   bar.style.width=((i+1)/N*100)+'%';count.textContent=(i+1)+' / '+N;
   prev.disabled=i===0;next.disabled=i===N-1;
-  var a=slides[i].querySelector('aside');notes.textContent=a?a.textContent.trim():'No notes for this slide.';
   live.textContent='Slide '+(i+1)+' of '+N+': '+title(slides[i]);
   if(!quiet&&history.replaceState)history.replaceState(null,'','#'+(i+1));
   if(!remoteApply&&window.__ds)__ds.send({t:'goto',i:cur});
@@ -470,15 +423,13 @@ addEventListener('keydown',function(e){
   else if(k==='Home'){show(0);e.preventDefault();}
   else if(k==='End'){show(N-1);e.preventDefault();}
   else if(k==='f'||k==='F'){toggleFs();}
-  else if(k==='n'||k==='N'){toggleNotes();}
   else if(k==='?'){help.classList.add('on');}
   wake();
 });
 prev.onclick=function(){go(-1)};next.onclick=function(){go(1)};
 function toggleFs(){var d=document;if(!d.fullscreenEnabled)return;if(d.fullscreenElement){d.exitFullscreen();}else{d.documentElement.requestFullscreen().catch(function(){});}}
-function toggleNotes(){var on=notes.classList.toggle('on');nt.setAttribute('aria-pressed',on);}
 if(!document.fullscreenEnabled)fs.style.display='none';
-fs.onclick=toggleFs;nt.onclick=toggleNotes;
+fs.onclick=toggleFs;
 /* ---- presenter remote (see sync.js) ---- */
 var pair=document.getElementById('pair'),pst=document.getElementById('ps'),phoneSeen=false;
 function startSync(room){
