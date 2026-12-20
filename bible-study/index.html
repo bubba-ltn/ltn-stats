@@ -466,8 +466,8 @@ var idleT;function wake(){ui.classList.remove('idle');document.body.classList.re
 ['mousemove','touchstart','focusin'].forEach(function(ev){addEventListener(ev,wake,{passive:true});});
 fit();fromHash();wake();
 /* Twitch card. Order: (1) the daily number from this site's own data.json, shown at once;
-   (2) the live number from our Cloudflare Worker (set TWITCH_LIVE_URL below), refreshed each minute while slide 4 is showing. */
-var TWITCH_LIVE_URL='';
+   (2) the ~10-minute number from the `live` branch (written by .github/workflows/twitch-live.yml), re-checked each minute while slide 4 is showing. */
+var TWITCH_LIVE_URL='https://raw.githubusercontent.com/bubba-ltn/ltn-stats/live/twitch-live.json';
 var twNum=document.querySelector('[data-tw=num]'),twLabel=document.querySelector('[data-tw=label]');
 function fmtK(v){return v>=1e6?(v/1e6).toFixed(2)+'M':v>=1000?(v/1000).toFixed(1)+'K':String(v);}
 function etTime(iso){try{return new Date(iso).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET';}catch(e){return '';}}

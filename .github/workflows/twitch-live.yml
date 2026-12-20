@@ -1,0 +1,42 @@
+name: Twitch live count
+
+# Every ~10 minutes: scrape Twitch's public directory and save a tiny JSON file on the `live` branch
+# (replaced each time, so no history builds up). The Bible study slide reads it. GitHub may start runs late.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: twitch-live
+  cancel-in-progress: true
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install headless browser
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Scrape Twitch
+        run: node scrape-twitch-live.mjs
+      - name: Save on the live branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd live-out
+          git init -q -b live
+          git config user.name "stats-bot"
+          git config user.email "stats-bot@users.noreply.github.com"
+          git add twitch-live.json
+          git commit -qm "Twitch live count $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live
