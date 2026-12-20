@@ -834,7 +834,7 @@ window.featureCard = function (o) {
 window.gameFeature = function (g, label) {
   var A = (window.LIVE && window.LIVE.gameArt || {})[g.title] || {}, pic = ((window.LIVE && window.LIVE.images) || {})[g.title] || '';
   var vq = function (p) { return /^https?:/.test(p) ? p : p + '?v=' + (window.BUILD_V || ''); };
-  return window.featureCard({ label: label, title: g.title, logo: A.logo ? vq(A.logo) : '', logoMax: A.logoMax, bg: A.hero ? vq(A.hero) : pic, bgLeft: A.heroLeft, bgPoster: !A.hero, esrbTitle: g.title,
+  return window.featureCard({ label: label, title: g.title, logo: A.logo ? vq(A.logo) : '', logoMax: A.logoMax, bgPos: A.heroPos, bg: A.hero ? vq(A.hero) : pic, bgLeft: A.heroLeft, bgPoster: !A.hero, accent: /grand theft auto vi/i.test(g.title), esrbTitle: g.title,
     meta: g.year + ' · ' + g.studio, stats: [{ v: g.globalSales, l: 'Rank' }, { v: g.usSales, l: 'Last month' }] });
 };
 ` + '</script></head>');
