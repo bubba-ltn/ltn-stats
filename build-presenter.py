@@ -9,6 +9,7 @@ assert len(slides) > 10
 bank = []
 for s in slides:
     s = s.replace(' aria-roledescription="slide"', '')
+    s = re.sub(r'<aside>.*?</aside>', '', s, flags=re.S)
     bank.append(s)
 N = len(slides)
 TITLE = 'Presenter: GTA VI Bible Study'
@@ -29,29 +30,26 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #00e5ff;outline-offset:2px}
 #top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid #2a2a4a}
-#top h1{margin:0;font:700 20px/1 Rajdhani,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;flex:1;color:#00e5ff;white-space:nowrap}
-.pchip{font-size:14px;font-weight:600;padding:6px 10px;border-radius:999px;background:#3d2e5e;white-space:nowrap}
+#top h1{margin:0;font:700 20px/1 Rajdhani,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;flex:none;color:#00e5ff;white-space:nowrap}
+.pchip{font-size:14px;font-weight:600;padding:6px 10px;border-radius:999px;background:#3d2e5e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;text-align:center}
 .pchip.ok{background:#14532d;color:#bbf7d0}
-.mini{all:unset;box-sizing:border-box;min-height:40px;padding:0 12px;border-radius:10px;background:#1f1f3a;border:1px solid #3d2e5e;font:600 15px/38px Inter,Arial,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.mini{flex:none;all:unset;box-sizing:border-box;min-height:40px;padding:0 12px;border-radius:10px;background:#1f1f3a;border:1px solid #3d2e5e;font:600 15px/38px Inter,Arial,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
 #wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:10px 12px}
 #stagecol{flex:none}
-.lbl{display:flex;justify-content:space-between;align-items:baseline;font:700 15px/1 Rajdhani,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#c9b8e8;margin:2px 2px 6px}
+#row{display:flex;gap:8px;align-items:flex-start}
+.col{flex:1;min-width:0}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font:700 14px/1 Rajdhani,Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#c9b8e8;margin:0 2px 6px;white-space:nowrap;overflow:hidden}
 .lbl b{color:#fff}
-.pv{position:relative;width:100%%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#1a1a2e;border:1px solid #3d2e5e}
-.pv.small{width:62%%;margin-top:0}
+.lbl span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pv{position:relative;width:100%%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#1a1a2e;border:1px solid #3d2e5e}
+#pvNow{border:3px solid #ef4444}
 .pv .scaler{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
 .pv section.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;opacity:1;visibility:visible;transform:none;transition:none}
 .pv .a{animation:none!important;opacity:1!important;transform:none!important}
-.pv aside{display:none}
-.pv.end{display:flex;align-items:center;justify-content:center;color:#c9b8e8;font:600 16px/1 Inter,Arial,sans-serif}
-#row2{display:flex;gap:10px;align-items:flex-end}
-#nextcol{flex:1;min-width:0}
+.pv.end{display:flex;align-items:center;justify-content:center;color:#c9b8e8;font:600 14px/1 Inter,Arial,sans-serif}
 #notescol{flex:1;min-height:0;display:flex;flex-direction:column;background:#16162b;border:1px solid #2a2a4a;border-radius:14px;overflow:hidden}
-[role=tablist]{display:flex;flex:none}
-[role=tab]{all:unset;box-sizing:border-box;flex:1;text-align:center;min-height:44px;line-height:44px;font:600 15px/44px Inter,Arial,sans-serif;cursor:pointer;background:#1f1f3a;color:#c9b8e8}
-[role=tab][aria-selected=true]{background:#2a2250;color:#fff;box-shadow:inset 0 -3px #7c3aed}
-.panel{flex:1;min-height:0;overflow:auto;padding:12px 14px;font-size:20px;line-height:1.5;-webkit-overflow-scrolling:touch}
-#mine{display:block;width:100%%;border:0;background:transparent;color:#fff;font:400 20px/1.5 Inter,Arial,sans-serif;resize:none;padding:12px 14px}
+#notescol h2{flex:none;margin:0;padding:10px 14px 0;font:700 15px/1 Rajdhani,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#c9b8e8}
+#mine{display:block;flex:1;min-height:0;width:100%%;border:0;background:transparent;color:#fff;font:400 22px/1.5 Inter,Arial,sans-serif;resize:none;padding:10px 14px}
 #mine::placeholder{color:#8f8aa8}
 #mineNote{flex:none;font-size:13px;color:#a99fc7;padding:4px 14px 8px}
 #bar{flex:none;display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #2a2a4a;background:#0d0d1a}
@@ -72,7 +70,7 @@ dialog li span.n{min-width:28px;color:#c9b8e8;font-variant-numeric:tabular-nums}
 #bank{display:none}
 @media (orientation:landscape) and (min-width:700px){
   #wrap{flex-direction:row}
-  #stagecol{width:48%%;display:flex;flex-direction:column;justify-content:center}
+  #stagecol{width:48%%}
   #notescol{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -89,21 +87,17 @@ dialog li span.n{min-width:28px;color:#c9b8e8;font-variant-numeric:tabular-nums}
 </header>
 <main id="wrap">
  <div id="stagecol" role="region" aria-label="Slide previews">
-  <div class="lbl"><b>Now</b><span id="pos">1 of %(N)d</span></div>
-  <div class="pv" id="pvNow" aria-hidden="true"><div class="scaler"></div></div>
-  <div class="lbl" style="margin-top:10px"><b>Next</b><span id="nextTitle"></span></div>
-  <div class="pv small" id="pvNext" aria-hidden="true"><div class="scaler"></div></div>
+  <div id="row">
+   <div class="col"><div class="lbl"><b>Now</b><span id="pos">1 of %(N)d</span></div>
+    <div class="pv" id="pvNow" aria-hidden="true"><div class="scaler"></div></div></div>
+   <div class="col"><div class="lbl"><b>Next</b><span id="nextTitle"></span></div>
+    <div class="pv" id="pvNext" aria-hidden="true"><div class="scaler"></div></div></div>
+  </div>
  </div>
- <div id="notescol" role="region" aria-label="Notes">
-  <div role="tablist" aria-label="Notes">
-   <button role="tab" id="tabA" aria-selected="true" aria-controls="panelA" type="button">Slide notes</button>
-   <button role="tab" id="tabB" aria-selected="false" aria-controls="panelB" type="button">My notes</button>
-  </div>
-  <div class="panel" id="panelA" role="tabpanel" aria-labelledby="tabA" tabindex="0"></div>
-  <div id="panelB" role="tabpanel" aria-labelledby="tabB" hidden style="flex:1;min-height:0;display:none;flex-direction:column">
-   <textarea id="mine" aria-label="Your private notes for this slide" placeholder="Type your own notes for this slide. They stay on this phone and are never shown on the big screen." style="flex:1"></textarea>
-   <div id="mineNote">Saved on this phone only.</div>
-  </div>
+ <div id="notescol" role="region" aria-label="My notes">
+  <h2>My notes for this slide</h2>
+  <textarea id="mine" aria-label="Your private notes for this slide" placeholder="Type your own notes for this slide. They stay on this phone and are never shown on the big screen."></textarea>
+  <div id="mineNote">Saved on this phone only.</div>
  </div>
 </main>
 <nav id="bar" aria-label="Slide controls">
@@ -124,7 +118,6 @@ var bank=[].slice.call(document.querySelectorAll('#bank section.slide')),N=bank.
 function $(i){return document.getElementById(i);}
 var pvNow=$('pvNow'),pvNext=$('pvNext'),statusEl=$('status'),remoteApply=false,synced=false;
 function title(el){var h=el.querySelector('h1,h2');return h?h.textContent.replace(/\s+/g,' ').trim():'';}
-function noteOf(el){var a=el.querySelector('aside');return a?a.textContent.trim():'';}
 var titles=bank.map(title),ids=bank.map(function(b){return b.id;});
 function fill(box,idx){
   var sc=box.querySelector('.scaler');sc.textContent='';box.classList.remove('end');
@@ -144,7 +137,6 @@ function show(i,fromRemote){
   fill(pvNow,i);fill(pvNext,i+1);
   $('pos').textContent=(i+1)+' of '+N;$('list').textContent=(i+1)+' / '+N;
   $('nextTitle').textContent=i+1<N?titles[i+1]:'';
-  var n=noteOf(bank[i]);$('panelA').textContent=n||'No notes for this slide.';$('panelA').scrollTop=0;
   mine.value=store[ids[i]]||'';
   $('back').disabled=i===0;$('fwd').disabled=i===N-1;
   $('live').textContent='Slide '+(i+1)+' of '+N+': '+titles[i];
@@ -159,10 +151,6 @@ var sl=$('sl');titles.forEach(function(t,k){var li=document.createElement('li'),
   b.onclick=function(){$('sheet').close();show(k);};li.appendChild(b);sl.appendChild(li);});
 $('list').onclick=function(){var d=$('sheet');if(d.showModal)d.showModal();else d.setAttribute('open','');var c=d.querySelector('[aria-current]');if(c)c.scrollIntoView({block:'center'});};
 $('sheet').addEventListener('click',function(e){if(e.target===this)this.close();});
-/* tabs */
-function tab(a){var A=a==='A';$('tabA').setAttribute('aria-selected',A);$('tabB').setAttribute('aria-selected',!A);
-  $('panelA').hidden=!A;$('panelB').hidden=A;$('panelB').style.display=A?'none':'flex';if(!A)mine.focus();}
-$('tabA').onclick=function(){tab('A')};$('tabB').onclick=function(){tab('B')};
 /* swipe on the previews */
 var sx=null,sy=null;$('stagecol').addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
 $('stagecol').addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1);sx=null;},{passive:true});
