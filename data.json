@@ -1,8 +1,6 @@
 {
-  "updated": "2026-12-08T02:59:07.088Z",
-  "errors": [
-    "twitch scrape: Cannot find package 'playwright' imported from D:\\LTN VG Stats\\scrape-twitch.mjs"
-  ],
+  "updated": "2026-12-19T22:37:59.920Z",
+  "errors": [],
   "boxOffice": {
     "source": "Box Office Mojo",
     "url": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/",
@@ -26,8 +24,8 @@
       {
         "rank": 3,
         "title": "Spider-Man: Brand New Day",
-        "global": "$2.533B",
-        "domestic": "$964.1M",
+        "global": "$2.541B",
+        "domestic": "$968.0M",
         "year": 2026,
         "nerdy": true
       },
@@ -184,77 +182,70 @@
   "circana": {
     "source": "Circana (Mat Piscatella) — Top 10 Video Games",
     "url": "https://www.circana.com/post/top-10-video-games",
-    "posted": "Nov 19, 2026",
-    "headline": "Call of Duty: Modern Warfare 4 led October 2026",
-    "note": "October figures compiled from press coverage of Circana's report (Nov 19, 2026); replaced automatically once Circana's own page publishes the month. Publishers for a few titles are taken from coverage.",
-    "sources": [
-      "https://twistedvoxel.com/october-2026-us-video-game-sales/",
-      "https://www.nintendolife.com/news/2026/11/call-of-duty-modern-warfare-4-tops-best-selling-games-in-october-us",
-      "https://www.vgchartz.com/article/469692/us-monthly-october-2026/",
-      "https://otakukart.com/star-wars-galactic-racer-becomes-october-2026s-third-best-selling-game-in-the-us-behind-call-of-duty-and-gears-of-war/"
-    ],
+    "posted": "Dec 17, 2026",
+    "headline": null,
     "month": {
-      "label": "October 2026",
+      "label": "November 2026",
       "rows": [
         {
           "rank": 1,
           "last": "NEW",
-          "title": "Call of Duty: Modern Warfare 4",
-          "publisher": "Microsoft (Corp)"
+          "title": "Grand Theft Auto VI",
+          "publisher": "Take-Two Interactive"
         },
         {
           "rank": 2,
           "last": "NEW",
-          "title": "Gears of War: E-Day",
-          "publisher": "Microsoft (Corp)"
+          "title": "The Legend of Zelda: Ocarina of Time (2026)",
+          "publisher": "Nintendo"
         },
         {
           "rank": 3,
-          "last": "NEW",
-          "title": "Star Wars: Galactic Racer",
-          "publisher": "Fuse Games"
+          "last": "1",
+          "title": "Call of Duty: Modern Warfare 4",
+          "publisher": "Microsoft (Corp)"
         },
         {
           "rank": 4,
-          "last": "3",
-          "title": "EA Sports FC 27",
-          "publisher": "Electronic Arts"
-        },
-        {
-          "rank": 5,
-          "last": "2",
+          "last": "5",
           "title": "NBA 2K27",
           "publisher": "Take-Two Interactive"
         },
         {
-          "rank": 6,
-          "last": "NEW",
-          "title": "Final Fantasy Resonance",
-          "publisher": "Square Enix"
-        },
-        {
-          "rank": 7,
-          "last": "10",
+          "rank": 5,
+          "last": "7",
           "title": "Madden NFL 27",
           "publisher": "Electronic Arts"
         },
         {
+          "rank": 6,
+          "last": "4",
+          "title": "EA Sports FC 27",
+          "publisher": "Electronic Arts"
+        },
+        {
+          "rank": 7,
+          "last": "34",
+          "title": "Donkey Kong Bananza",
+          "publisher": "Nintendo"
+        },
+        {
           "rank": 8,
-          "last": "11",
-          "title": "Control: Resonant",
-          "publisher": "Remedy Entertainment"
+          "last": "10",
+          "title": "Nintendo Switch Sports Resort",
+          "publisher": "Nintendo"
         },
         {
           "rank": 9,
-          "last": "NEW",
-          "title": "Kingdom Hearts Collection I-III",
-          "publisher": "Square Enix"
+          "last": "18",
+          "title": "Grand Theft Auto V",
+          "publisher": "Take-Two Interactive"
         },
         {
           "rank": 10,
-          "last": "NEW",
-          "title": "Nintendo Switch Sports Resort",
-          "publisher": "Nintendo"
+          "last": "3",
+          "title": "Star Wars: Galactic Racer",
+          "publisher": "Multiple Video Game Publishers"
         }
       ]
     },
@@ -263,78 +254,77 @@
       "rows": [
         {
           "rank": 1,
+          "last": "NEW",
+          "title": "Grand Theft Auto VI",
+          "publisher": "Take-Two Interactive"
+        },
+        {
+          "rank": 2,
           "last": "1",
           "title": "NBA 2K27",
           "publisher": "Take-Two Interactive"
         },
         {
-          "rank": 2,
+          "rank": 3,
           "last": "2",
           "title": "Resident Evil: Requiem",
           "publisher": "Capcom USA"
         },
         {
-          "rank": 3,
+          "rank": 4,
+          "last": "NEW",
+          "title": "The Legend of Zelda: Ocarina of Time (2026)",
+          "publisher": "Nintendo"
+        },
+        {
+          "rank": 5,
+          "last": "13",
+          "title": "Call of Duty: Modern Warfare 4",
+          "publisher": "Microsoft (Corp)"
+        },
+        {
+          "rank": 6,
           "last": "3",
           "title": "007 First Light",
           "publisher": "IO Interactive"
         },
         {
-          "rank": 4,
+          "rank": 7,
           "last": "4",
           "title": "MLB: The Show 26",
           "publisher": "Multiple Video Game Publishers"
         },
         {
-          "rank": 5,
+          "rank": 8,
           "last": "5",
           "title": "Crimson Desert",
           "publisher": "Pearl Abyss"
         },
         {
-          "rank": 6,
-          "last": "6",
-          "title": "Call of Duty: Black Ops II",
-          "publisher": "Microsoft (Corp)"
-        },
-        {
-          "rank": 7,
-          "last": "7",
-          "title": "Forza Horizon 6",
-          "publisher": "Microsoft (Corp)"
-        },
-        {
-          "rank": 8,
-          "last": "8",
-          "title": "Tomodachi Life: Living the Dream",
-          "publisher": "Nintendo"
-        },
-        {
           "rank": 9,
-          "last": "12",
+          "last": "9",
           "title": "Madden NFL 27",
           "publisher": "Electronic Arts"
         },
         {
           "rank": 10,
-          "last": "9",
-          "title": "LEGO Batman: Legacy of the Dark Knight",
-          "publisher": "Warner Bros. Games"
+          "last": "6",
+          "title": "Call of Duty: Black Ops II",
+          "publisher": "Microsoft (Corp)"
         }
       ]
     },
     "spending": {
-      "period": "October 2026",
-      "totalM": 4245,
-      "totalYoY": -12,
-      "contentM": 3705,
-      "contentYoY": -14,
-      "hardwareM": 357,
-      "hardwareYoY": 2,
-      "accessoriesM": 183,
-      "accessoriesYoY": 3
-    },
-    "manual": true
+      "period": "November 2026",
+      "totalM": 7135,
+      "totalYoY": 31,
+      "contentM": 5656,
+      "contentYoY": 27,
+      "hardwareM": 1075,
+      "hardwareYoY": 56,
+      "accessoriesM": 403,
+      "accessoriesYoY": 22
+    }
   },
   "gta": {
     "asOf": "2026-12-02",
@@ -552,194 +542,6 @@
         "text": "Xbox averaged 8h 14m. Fortnite was a distant second at 10% of players."
       }
     ],
-    "circana": {
-      "month": null,
-      "ytd": null,
-      "monthLabel": "October 2026"
-    },
-    "auto": {
-      "asOf": "2026-12-08T02:59:21.239Z",
-      "estimate": {
-        "through": "end of Nov",
-        "date": "2026-12-07",
-        "source": "Wccftech",
-        "analyst": "GameDiscoverCo",
-        "title": "Rockstar’s Grand Theft Auto VI Has Sold Around 58.5 Million Units and Grossed $5 Billion by November’s End, GameDiscoverCo Data Shows",
-        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdjZqaFl4ckZkWENmWmd1Q2R5d2dQc0YyRHRTbmNLOVBTanZ4ZVdqV2RpRkxTWERINEF3b0xwQjBLZGhlR3BuWFZXTDVZdk1zcnNHRS1mOUF6V3JIVVdDMG5BVkZVLUNwdEdHZ3FFbGRtczZKelo2MkVwRzVRcWJxQ2tlQWhxUXBMSHczS9IBkgFBVV95cUxPbU0xRHpQWVpIMGFqYjF6a0UyR2F2TTdHeFBqSXc5TklJUjlHWlBDT0VjZGxELWpGbldfS0RRNlFPeFpIdm5BSmx4OFRoY2dNS3ZFYWFSaHhBM3hpSWFpNENaNzJlaWJHa0VRYWE4Qk10Y0V0S2dybnJjV1Q0WlktRFdCSUF3VWlVWm1GNVBzNjBoZw?oc=5",
-        "unitsM": 58.5,
-        "usd": 5
-      },
-      "grossEstimate": {
-        "through": "end of Nov",
-        "date": "2026-12-07",
-        "source": "Wccftech",
-        "analyst": "GameDiscoverCo",
-        "title": "Rockstar’s Grand Theft Auto VI Has Sold Around 58.5 Million Units and Grossed $5 Billion by November’s End, GameDiscoverCo Data Shows",
-        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdjZqaFl4ckZkWENmWmd1Q2R5d2dQc0YyRHRTbmNLOVBTanZ4ZVdqV2RpRkxTWERINEF3b0xwQjBLZGhlR3BuWFZXTDVZdk1zcnNHRS1mOUF6V3JIVVdDMG5BVkZVLUNwdEdHZ3FFbGRtczZKelo2MkVwRzVRcWJxQ2tlQWhxUXBMSHczS9IBkgFBVV95cUxPbU0xRHpQWVpIMGFqYjF6a0UyR2F2TTdHeFBqSXc5TklJUjlHWlBDT0VjZGxELWpGbldfS0RRNlFPeFpIdm5BSmx4OFRoY2dNS3ZFYWFSaHhBM3hpSWFpNENaNzJlaWJHa0VRYWE4Qk10Y0V0S2dybnJjV1Q0WlktRFdCSUF3VWlVWm1GNVBzNjBoZw?oc=5",
-        "usd": 5
-      },
-      "source": "ir.take2games.com press releases + Google News RSS",
-      "latest": {
-        "slug": "grand-theft-auto-vi-shatters-entertainment-box-office-records",
-        "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
-        "title": "Grand Theft Auto VI Shatters Entertainment Box Office Records with $3.79 Billion in Day One Retail Sales",
-        "date": "2026-11-20",
-        "checked": true,
-        "sentences": [
-          "Rockstar Games ®, a label of Take-Two Interactive Software, Inc. (NASDAQ: TTWO), is proud to announce that Grand Theft Auto VI day one retail sales* reached $3.79 billion, setting a new record for entertainment across any medium, and becoming the biggest entertainment launch in history."
-        ]
-      },
-      "news": [
-        {
-          "title": "GTA VI’s $3.79 billion debut has Zuckerberg joking and Musk laughing, but Take-Two investors still want more",
-          "source": "Fortune",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbWxyX2puY3RjSkYwSlJNT251RnVVNm82R1NwSE1hcUpNcEdGam5YU1p3cldWTS1NWHJBT3I1c3RNSHdMb29SRXVZR3FpYmNaRlA2WFFRMk5Dd3FsN1ZFTERGWVk0clRFTUZxekdaeHVVRVJRYzUwVHYtR25aWUdVVFJZVUk3VkxfSnlSMURVSmtHU1ZqVVdGUVRMQjNmbmk4aWZuTzg5bkhIWGRMR1NrdENfbFRzSE9BN0F3a2hvSEZDeFpnQmVyRHpFOA?oc=5",
-          "date": "2026-11-25"
-        },
-        {
-          "title": "GTA 6 Day One Sales Record: $3.79B Launch Explained",
-          "source": "25YearsLaterSite.com",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUVpuQ1ZvU2F2aThEQmFmS3ZxZUtSTEg0c0xYUXZYY3RqaS1QTFlOb21SU1N6QmlGTTd4N00tMmhuaUJERjdiSnFRVlhoU3puT3hiWi1qaEpsV2tDTjFyeFFWZUVkOFRrbE1XMEw2ejJ0TXEwXzZJR3RyTVFrYlA2YUt6UmZlTVgtdTlwVF9jamlvSG1zc1Z0Wg?oc=5",
-          "date": "2026-11-25"
-        },
-        {
-          "title": "GTA VI Sales Record: $3.79B in One Day, Why It Worked",
-          "source": "shattered.io",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdXAxTTFPRFdoMGJTY1dPcng0Q1dCaFNtQkQ4ZDA0aWtLcE4xR2dVVldUMURlYXJOb25NclVYakI3VFFwTXNKMXdWT0V4WGp1NzNaaFdWaXdjcHhKb1EyaTFpaFNsVHJPOGZGLWxDNHFULXBXcE5BcXdJYmhUVUJ3a083NEJCemQxejIzNmY1TGUwcUlNTzBvYy1ZOGFxcVBLWm5j?oc=5",
-          "date": "2026-11-25"
-        },
-        {
-          "title": "Grand Theft Auto VI sales hit $3.79 billion in first day",
-          "source": "qz.com",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1idkI3YkExSnJ5aGVJMmFiNG9YZl9NN2Z3VFV5M3BBWnhiZUxHc2pBbGM4Z1JiVEFuNXhXLVZadDRaYVBHWEZpUGI5QlFfWkdjaHlJSmlrZzUwUTVaU09ZdklVY0ZTZHZqbjRucXR0eW5PUGJJ?oc=5",
-          "date": "2026-11-26"
-        },
-        {
-          "title": "Analysts Predict 'Grand Theft Auto VI' Pulled $4.7 Billion In First Week",
-          "source": "Complex",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQeVhzenVOLWR4eldtU2dRVTRnYms1ZXhRT2JlWFZrbnRLNUNsU2lQUS1JdGh5OUdHUE52RGlocUJXZTg5SHA1V1VJZmhQUmZCSFFwV3AyY1JraGRKb2pGc3gtTEdKdElnMmp0N3RuTFpHZDlCeTJOdHlZMDBOaGhHZzlhNk9iT3NqWUI0REhyakVucG9U?oc=5",
-          "date": "2026-11-28"
-        }
-      ],
-      "items": [
-        {
-          "slug": "grand-theft-auto-vi-shatters-entertainment-box-office-records",
-          "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
-          "title": "Grand Theft Auto VI Shatters Entertainment Box Office Records with $3.79 Billion in Day One Retail Sales",
-          "date": "2026-11-20",
-          "checked": true,
-          "sentences": [
-            "Rockstar Games ®, a label of Take-Two Interactive Software, Inc. (NASDAQ: TTWO), is proud to announce that Grand Theft Auto VI day one retail sales* reached $3.79 billion, setting a new record for entertainment across any medium, and becoming the biggest entertainment launch in history."
-          ]
-        },
-        {
-          "slug": "rockstar-games-announces-grand-theft-auto-vi-now-available",
-          "url": "https://www.take2games.com/ir/news/rockstar-games-announces-grand-theft-auto-vi-now-available",
-          "title": "Rockstar Games Announces Grand Theft Auto VI Now Available",
-          "date": "2026-11-19",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "take-two-interactive-software-inc-reports-results-fiscal-4",
-          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-reports-results-fiscal-4",
-          "title": "Take-Two Interactive Software, Inc. Reports Results for Fiscal Second Quarter 2027",
-          "date": "2026-11-09",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "take-two-interactive-software-inc-report-second-quarter-fiscal-8",
-          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-report-second-quarter-fiscal-8",
-          "title": "Take-Two Interactive Software, Inc. to Report Second Quarter Fiscal Year 2027 Results on Monday, November 9, 2026",
-          "date": "2026-10-13",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "words-friends-expands-its-dictionary-25000-new-words-herald-next",
-          "url": "https://www.take2games.com/ir/news/words-friends-expands-its-dictionary-25000-new-words-herald-next",
-          "title": "Words With Friends Expands Its Dictionary with 25,000 New Words to Herald the Next Era of Word Games",
-          "date": "2026-10-08",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "take-two-interactive-host-webcast-2026-annual-meeting",
-          "url": "https://www.take2games.com/ir/news/take-two-interactive-host-webcast-2026-annual-meeting",
-          "title": "Take-Two Interactive to Host Webcast of 2026 Annual Meeting of Stockholders",
-          "date": "2026-09-10",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "ball-over-everything-nbar-2k27-now-available-worldwide",
-          "url": "https://www.take2games.com/ir/news/ball-over-everything-nbar-2k27-now-available-worldwide",
-          "title": "Ball Over Everything in NBA® 2K27 Now Available Worldwide",
-          "date": "2026-09-04",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "zynga-poker-taps-keegan-michael-key-bring-out-your-inner-winner",
-          "url": "https://www.take2games.com/ir/news/zynga-poker-taps-keegan-michael-key-bring-out-your-inner-winner",
-          "title": "Zynga Poker Taps Keegan-Michael Key To Bring Out Your ‘Inner Winner’",
-          "date": "2026-09-01",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "take-two-interactive-software-inc-reports-results-fiscal-first-6",
-          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-reports-results-fiscal-first-6",
-          "title": "Take-Two Interactive Software, Inc. Reports Results for Fiscal First Quarter 2027",
-          "date": "2026-08-07",
-          "checked": true,
-          "sentences": [
-            "With these positive trends and excitement around the November 19 th launch of Grand Theft Auto VI, we are reiterating our Fiscal 2027 Net Bookings outlook of $8.0 to $8.2 billion."
-          ]
-        },
-        {
-          "slug": "nbar-2k27-cover-athletes-revealed-victor-wembanyama-caitlin",
-          "url": "https://www.take2games.com/ir/news/nbar-2k27-cover-athletes-revealed-victor-wembanyama-caitlin",
-          "title": "NBA® 2K27 Cover Athletes Revealed: Victor Wembanyama, Caitlin Clark, and Derrick Rose",
-          "date": "2026-07-22",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "take-two-interactive-software-inc-report-first-quarter-fiscal-7",
-          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-report-first-quarter-fiscal-7",
-          "title": "Take-Two Interactive Software, Inc. to Report First Quarter Fiscal Year 2027 Results on Friday, August 7, 2026",
-          "date": "2026-07-09",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "rockstar-games-announces-pre-orders-grand-theft-auto-vi",
-          "url": "https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi",
-          "title": "Rockstar Games Announces Pre-Orders for Grand Theft Auto VI",
-          "date": "2026-06-24",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "take-two-interactive-software-inc-reports-results-fourth-2",
-          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-reports-results-fourth-2",
-          "title": "Take-Two Interactive Software, Inc. Reports Results for Fourth Quarter and Fiscal Year 2026",
-          "date": "2026-05-21",
-          "checked": true,
-          "sentences": []
-        },
-        {
-          "slug": "take-two-interactive-software-inc-present-td-cowen-54th-annual",
-          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-present-td-cowen-54th-annual",
-          "title": "Take-Two Interactive Software, Inc. to Present at the TD Cowen 54th Annual Technology, Media & Telecom Conference",
-          "date": "2026-05-11",
-          "checked": true,
-          "sentences": []
-        }
-      ]
-    },
     "marketing": {
       "asOf": "2026-12-08",
       "miamiNote": "Miami was branded, not legally renamed: no street, building or airport name was changed. An airport / Metromover / library takeover was reportedly pitched to Rockstar, but only reported as a proposal.",
@@ -975,6 +777,194 @@
           "u": "https://www.colorwaysports.com/stories/miami-heat-vice-city-jerseys-gta-6-2026"
         }
       ]
+    },
+    "circana": {
+      "month": 1,
+      "ytd": 1,
+      "monthLabel": "November 2026"
+    },
+    "auto": {
+      "asOf": "2026-12-19T22:38:12.811Z",
+      "estimate": {
+        "through": null,
+        "date": "2026-12-10",
+        "source": "Polygon.com",
+        "analyst": null,
+        "title": "GTA 6 Is About to Enter an Elite Club as Sales Hit 60 Million",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAzWmhmNTBLNS1RNWtLSmk3enJFWnhOLWlPUm55R3JLdGxMQmF5YzlSeklkWVFpa2hIbnhJanRwZUo5ZjVheExCZ2Z4STBaVGhVLUs3enRObmJ0c2VVYl9IaWJKQXVJaUtYSGlScUVJSzRoRVk?oc=5",
+        "unitsM": 60,
+        "usd": null
+      },
+      "grossEstimate": {
+        "through": null,
+        "date": "2026-12-10",
+        "source": "TweakTown",
+        "analyst": null,
+        "title": "GTA 6 is approaching 60 million sales and $5 billion in revenue, with PS5 driving 77% of sales",
+        "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNRDltX1VsS1FuM1Z4RDF1WWZDWExUamhFMkxsZnMwRzNmVWNqM05uOUsxYkhZdEcwU29ZZnlnMFFxOHFCX2ZqcUZEY09DblRpTVh5S0hnMXQzdlRaWEl3MWtPdEVoZGNtd0w1dnY0M1NiYndtVXBDQlplM0oyVXRRZFRyb2Nfb0U0R2VNei1tc2pickY2RTlIdzVDUDhoV2FJUlYxeFN1YklYTHUyQjlkS3I1V0h5blczUW5OVUQzNzhTMGhQc3JOQm8tbHJtbEZzTUxxTFRjTTlPN3VZN1lqMU0xN0R0RDliamx3?oc=5",
+        "usd": 5
+      },
+      "source": "ir.take2games.com press releases + Google News RSS",
+      "latest": {
+        "slug": "grand-theft-auto-vi-shatters-entertainment-box-office-records",
+        "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
+        "title": "Grand Theft Auto VI Shatters Entertainment Box Office Records with $3.79 Billion in Day One Retail Sales",
+        "date": "2026-11-20",
+        "checked": true,
+        "sentences": [
+          "Rockstar Games ®, a label of Take-Two Interactive Software, Inc. (NASDAQ: TTWO), is proud to announce that Grand Theft Auto VI day one retail sales* reached $3.79 billion, setting a new record for entertainment across any medium, and becoming the biggest entertainment launch in history."
+        ]
+      },
+      "news": [
+        {
+          "title": "How Much Money Has GTA 6 Made So Far? December 2026 Sales Update",
+          "source": "VICE",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9rdThaZm9GVnhfeW5NUEdrYkNKZ3F6MnNiVGhYeU5GclZJNFdtQ3FRbkhQdGI1RFVmSWc4bnZnZnlrb2NyaVhhUkh4TEY1T1FpN0pQbWJxOUFndnd3b2hMS3I5T2xJNW5iQ0Rrb2JjRXNEZ3M?oc=5",
+          "date": "2026-12-16"
+        },
+        {
+          "title": "Grand Theft Auto VI sets records for November (and every other month) | Circana",
+          "source": "GamesBeat",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMWVWR1lxYjBWRlhuUzNRNzV0UXZnM2k5cmhfZkl5dzlLR1pmbkRQMm96a3k0bzlEY21FOHhjekt3Nm9yWF8ydFN3TW1vcmxVS2hiaGVIZ2VMVEZ0OEZQT2poc0VxOFUwcW53bFd5NkpwV1NrSUNzdzdRRUQ4X29KeTBtUE5XYWhJbENteDJuRzFtMlBTRmVxZGp0LXhBX3c?oc=5",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "British retail sales rose 0.3% in November as GTA VI boosted consoles",
+          "source": "The Next Web",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSnkydG1ZYXdybnRVR19QWlFaak9QbGRGNWlWM3FZV2M3RFhRTWZFY0FIdVBUbTZpRWprcndyNDVCSW9vWmVpVk5HSnVoU3BmZE83MEQ4R2hCQWxnYnNsQWxJOEwyZXlSV2lwYU9VOVhqaWRwcFV3UmVXbUlxZHdBTWJaRQ?oc=5",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "Is Record GTA VI Sales Altering The Investment Case For Take Two (TTWO)?",
+          "source": "Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOY0tVUnJuR1oxREZ5RDFVSkFwaHBiU3RnT1duS0NMUUJmVHEzakVFc2djbEdHaVZuU0N4ZlZsZjFOb2lsTm12X0ROZDBUdzM3SVVtYW5DTnlKX3dvQkpPMXFHWUpqc0FhWTgtN1pwV0I4WFdNREhEeTJiYWI3SWludnUzcnFQZXhuTm42M1lKakpsUmg4WWU0bVNGb093V2ozSlJhT1VGV191VVJTN09ZNElTbzhIZkp0dWVielFCRFFQRnEwRURBdVlNZ1d1bUJJVGZrazNBVjlMUkgzdWc?oc=5",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Grand Theft Auto VI helps drive surprise rise in British retail sales",
+          "source": "The European Magazine",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQaEZYZTZZR0NjbkhNX3h3ZUhHVGtyUFkwMVhYRkRIWjFXRUVGQTVwLVR1OHBibDRxSUtkNUp2TnB1VHBWLVVDMmpBZk8wM19kRHF5ODQ3Wkw1d05CVXFZUGMtSGJKUG9ZQVVNR1dPdlV0b1NwYXcyVkhTYmZkWVVOUnV3VmxkelZoZWQ1Q1JBNWI4T0tBRzBLT3NWVDBfWVRxYndRT3kxNm9pdjRLRW5N?oc=5",
+          "date": "2026-12-18"
+        }
+      ],
+      "items": [
+        {
+          "slug": "new-era-bioshock-begins-now",
+          "url": "https://www.take2games.com/ir/news/new-era-bioshock-begins-now",
+          "title": "A New Era of BioShock Begins Now",
+          "date": "2026-12-10",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "grand-theft-auto-vi-shatters-entertainment-box-office-records",
+          "url": "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records",
+          "title": "Grand Theft Auto VI Shatters Entertainment Box Office Records with $3.79 Billion in Day One Retail Sales",
+          "date": "2026-11-20",
+          "checked": true,
+          "sentences": [
+            "Rockstar Games ®, a label of Take-Two Interactive Software, Inc. (NASDAQ: TTWO), is proud to announce that Grand Theft Auto VI day one retail sales* reached $3.79 billion, setting a new record for entertainment across any medium, and becoming the biggest entertainment launch in history."
+          ]
+        },
+        {
+          "slug": "rockstar-games-announces-grand-theft-auto-vi-now-available",
+          "url": "https://www.take2games.com/ir/news/rockstar-games-announces-grand-theft-auto-vi-now-available",
+          "title": "Rockstar Games Announces Grand Theft Auto VI Now Available",
+          "date": "2026-11-19",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-reports-results-fiscal-4",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-reports-results-fiscal-4",
+          "title": "Take-Two Interactive Software, Inc. Reports Results for Fiscal Second Quarter 2027",
+          "date": "2026-11-09",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-report-second-quarter-fiscal-8",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-report-second-quarter-fiscal-8",
+          "title": "Take-Two Interactive Software, Inc. to Report Second Quarter Fiscal Year 2027 Results on Monday, November 9, 2026",
+          "date": "2026-10-13",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "words-friends-expands-its-dictionary-25000-new-words-herald-next",
+          "url": "https://www.take2games.com/ir/news/words-friends-expands-its-dictionary-25000-new-words-herald-next",
+          "title": "Words With Friends Expands Its Dictionary with 25,000 New Words to Herald the Next Era of Word Games",
+          "date": "2026-10-08",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-host-webcast-2026-annual-meeting",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-host-webcast-2026-annual-meeting",
+          "title": "Take-Two Interactive to Host Webcast of 2026 Annual Meeting of Stockholders",
+          "date": "2026-09-10",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "ball-over-everything-nbar-2k27-now-available-worldwide",
+          "url": "https://www.take2games.com/ir/news/ball-over-everything-nbar-2k27-now-available-worldwide",
+          "title": "Ball Over Everything in NBA® 2K27 Now Available Worldwide",
+          "date": "2026-09-04",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "zynga-poker-taps-keegan-michael-key-bring-out-your-inner-winner",
+          "url": "https://www.take2games.com/ir/news/zynga-poker-taps-keegan-michael-key-bring-out-your-inner-winner",
+          "title": "Zynga Poker Taps Keegan-Michael Key To Bring Out Your ‘Inner Winner’",
+          "date": "2026-09-01",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-reports-results-fiscal-first-6",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-reports-results-fiscal-first-6",
+          "title": "Take-Two Interactive Software, Inc. Reports Results for Fiscal First Quarter 2027",
+          "date": "2026-08-07",
+          "checked": true,
+          "sentences": [
+            "With these positive trends and excitement around the November 19 th launch of Grand Theft Auto VI, we are reiterating our Fiscal 2027 Net Bookings outlook of $8.0 to $8.2 billion."
+          ]
+        },
+        {
+          "slug": "nbar-2k27-cover-athletes-revealed-victor-wembanyama-caitlin",
+          "url": "https://www.take2games.com/ir/news/nbar-2k27-cover-athletes-revealed-victor-wembanyama-caitlin",
+          "title": "NBA® 2K27 Cover Athletes Revealed: Victor Wembanyama, Caitlin Clark, and Derrick Rose",
+          "date": "2026-07-22",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-report-first-quarter-fiscal-7",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-report-first-quarter-fiscal-7",
+          "title": "Take-Two Interactive Software, Inc. to Report First Quarter Fiscal Year 2027 Results on Friday, August 7, 2026",
+          "date": "2026-07-09",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "rockstar-games-announces-pre-orders-grand-theft-auto-vi",
+          "url": "https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi",
+          "title": "Rockstar Games Announces Pre-Orders for Grand Theft Auto VI",
+          "date": "2026-06-24",
+          "checked": true,
+          "sentences": []
+        },
+        {
+          "slug": "take-two-interactive-software-inc-reports-results-fourth-2",
+          "url": "https://www.take2games.com/ir/news/take-two-interactive-software-inc-reports-results-fourth-2",
+          "title": "Take-Two Interactive Software, Inc. Reports Results for Fourth Quarter and Fiscal Year 2026",
+          "date": "2026-05-21",
+          "checked": true,
+          "sentences": []
+        }
+      ]
     }
   },
   "images": {
@@ -1025,94 +1015,98 @@
     "Star Wars: The Force Awakens": "https://en.wikipedia.org/wiki/Special:FilePath/Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg?width=330",
     "Avengers: Infinity War": "https://en.wikipedia.org/wiki/Special:FilePath/Avengers_Infinity_War_poster.jpg?width=330",
     "Spider-Man: No Way Home": "https://en.wikipedia.org/wiki/Special:FilePath/Spider-Man_No_Way_Home_poster.jpg?width=330",
-    "Zootopia 2": "https://en.wikipedia.org/wiki/Special:FilePath/Zootopia_2_%282025_film%29.jpg?width=330"
+    "Zootopia 2": "https://en.wikipedia.org/wiki/Special:FilePath/Zootopia_2_%282025_film%29.jpg?width=330",
+    "The Legend of Zelda: Ocarina of Time (2026)": "https://en.wikipedia.org/wiki/Special:FilePath/OcarinaofTime2026.jpeg?width=330",
+    "Donkey Kong Bananza": "https://en.wikipedia.org/wiki/Special:FilePath/Donkey_Kong_Bananza_updated_box_art.png?width=330",
+    "Grand Theft Auto V": "https://en.wikipedia.org/wiki/Special:FilePath/Grand_Theft_Auto_V.png?width=330"
   },
   "twitch": {
     "configured": true,
     "mode": "scrape",
-    "asOf": "2026-12-04T06:00:44.949Z",
+    "asOf": "2026-12-19T22:38:27.157Z",
     "source": "twitch.tv/directory (public page)",
     "games": [
       {
-        "name": "Grand Theft Auto VI",
-        "viewers": 114000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
+        "name": "Path of Exile 2",
+        "viewers": 101000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1702520304_IGDB-285x380.jpg",
         "rank": 1,
         "overallRank": 2
       },
       {
-        "name": "Counter-Strike",
-        "viewers": 105000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
+        "name": "Grand Theft Auto VI",
+        "viewers": 84600,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
         "rank": 2,
         "overallRank": 3
       },
       {
-        "name": "Overwatch",
-        "viewers": 94800,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/515025-285x380.jpg",
+        "name": "League of Legends",
+        "viewers": 79100,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
         "rank": 3,
         "overallRank": 4
       },
       {
-        "name": "ROB RUN",
-        "viewers": 90700,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1753787976_IGDB-285x380.jpg",
+        "name": "World of Warcraft",
+        "viewers": 76000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
         "rank": 4,
         "overallRank": 5
       },
       {
-        "name": "World of Warcraft",
-        "viewers": 58500,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
+        "name": "Fortnite",
+        "viewers": 67800,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/33214-285x380.jpg",
         "rank": 5,
         "overallRank": 6
       },
       {
-        "name": "League of Legends",
-        "viewers": 41700,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
+        "name": "Minecraft",
+        "viewers": 65300,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/27471_IGDB-285x380.jpg",
         "rank": 6,
+        "overallRank": 7
+      },
+      {
+        "name": "Counter-Strike",
+        "viewers": 63600,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
+        "rank": 7,
         "overallRank": 8
       },
       {
-        "name": "Fortnite",
-        "viewers": 31200,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/33214-285x380.jpg",
-        "rank": 7,
+        "name": "Marvel Rivals",
+        "viewers": 56000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1264310518_IGDB-285x380.jpg",
+        "rank": 8,
         "overallRank": 9
       },
       {
-        "name": "VALORANT",
-        "viewers": 29200,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/516575-285x380.jpg",
-        "rank": 8,
+        "name": "Rocket League",
+        "viewers": 54900,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/30921-285x380.jpg",
+        "rank": 9,
         "overallRank": 10
       },
       {
-        "name": "Teamfight Tactics",
-        "viewers": 22200,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/513143-285x380.jpg",
-        "rank": 9,
-        "overallRank": 11
-      },
-      {
-        "name": "Marvel Rivals",
-        "viewers": 19100,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1264310518_IGDB-285x380.jpg",
+        "name": "VALORANT",
+        "viewers": 54500,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/516575-285x380.jpg",
         "rank": 10,
-        "overallRank": 12
+        "overallRank": 11
       }
     ],
     "gta": {
       "name": "Grand Theft Auto VI",
-      "viewers": 114000,
+      "viewers": 84600,
       "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
-      "overallRank": 2,
-      "gameRank": 1
+      "overallRank": 3,
+      "gameRank": 2
     },
     "nonGameAhead": [
-      "Just Chatting"
+      "Just Chatting",
+      "Path of Exile 2"
     ],
     "categoriesCaptured": 30
   },
@@ -1465,6 +1459,12 @@
       "contentM": 3705,
       "hardwareM": 357,
       "accessoriesM": 183
+    },
+    "November 2026": {
+      "totalM": 7135,
+      "contentM": 5656,
+      "hardwareM": 1075,
+      "accessoriesM": 403
     }
   },
   "esrb": {
@@ -1476,35 +1476,27 @@
       "rating": "M",
       "label": "MATURE 17+"
     },
-    "Gears of War: E-Day": {
-      "rating": "M",
-      "label": "MATURE 17+"
-    },
-    "Star Wars: Galactic Racer": {
-      "rating": "E10+",
-      "label": "EVERYONE 10+"
-    },
-    "EA Sports FC 27": {
-      "rating": "E",
-      "label": "EVERYONE"
-    },
     "NBA 2K27": {
       "rating": "E",
       "label": "EVERYONE"
-    },
-    "Final Fantasy Resonance": {
-      "rating": "E10+",
-      "label": "EVERYONE 10+"
     },
     "Madden NFL 27": {
       "rating": "E",
       "label": "EVERYONE"
     },
-    "Control: Resonant": {
+    "EA Sports FC 27": {
+      "rating": "E",
+      "label": "EVERYONE"
+    },
+    "Nintendo Switch Sports Resort": {
+      "rating": "E10+",
+      "label": "EVERYONE 10+"
+    },
+    "Grand Theft Auto V": {
       "rating": "M",
       "label": "MATURE 17+"
     },
-    "Nintendo Switch Sports Resort": {
+    "Star Wars: Galactic Racer": {
       "rating": "E10+",
       "label": "EVERYONE 10+"
     },
@@ -1528,19 +1520,7 @@
       "rating": "M",
       "label": "MATURE 17+"
     },
-    "Forza Horizon 6": {
-      "rating": "E",
-      "label": "EVERYONE"
-    },
-    "Tomodachi Life: Living the Dream": {
-      "rating": "E",
-      "label": "EVERYONE"
-    },
-    "Counter-Strike": {
-      "rating": "M",
-      "label": "MATURE 17+"
-    },
-    "Overwatch": {
+    "League of Legends": {
       "rating": "T",
       "label": "TEEN"
     },
@@ -1548,13 +1528,17 @@
       "rating": "T",
       "label": "TEEN"
     },
-    "League of Legends": {
-      "rating": "T",
-      "label": "TEEN"
-    },
     "Fortnite": {
       "rating": "T",
       "label": "TEEN"
+    },
+    "Minecraft": {
+      "rating": "E10+",
+      "label": "EVERYONE 10+"
+    },
+    "Counter-Strike": {
+      "rating": "M",
+      "label": "MATURE 17+"
     },
     "VALORANT": {
       "rating": "T",
@@ -1586,6 +1570,10 @@
       "logo": "assets/logos/gta6.png",
       "logoMax": 300,
       "heroPos": "center 22%"
+    },
+    "Path of Exile 2": {
+      "steamAppId": 2694490,
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/38d0e2e13e32f2f140fdda780b66fd02c850db76/library_hero.jpg"
     }
   }
 }
