@@ -17,5 +17,9 @@
     "logo": "assets/logos/gta6.png",
     "logoMax": 300,
     "heroPos": "center 22%"
+  },
+  "Path of Exile 2": {
+    "steamAppId": 2694490,
+    "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/38d0e2e13e32f2f140fdda780b66fd02c850db76/library_hero.jpg"
   }
 }
