@@ -3,13 +3,10 @@ main = "relay.js"
 compatibility_date = "2024-11-01"
 
 [vars]
-# Pages allowed to connect, comma separated
+# Pages allowed to use the relay, comma separated
 ALLOWED_ORIGIN = "https://stats.lovethynerd.com"
 
-[[durable_objects.bindings]]
-name = "ROOM"
-class_name = "Room"
-
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["Room"]
+[[d1_databases]]
+binding = "DB"
+database_name = "ltn-deck-relay-db"
+database_id = "f799d01f-7fdb-422d-84cf-98b10bb559f7"

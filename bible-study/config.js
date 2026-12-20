@@ -1,3 +1,2 @@
-/* Address of your Cloudflare relay (see worker/README.md), like 'wss://ltn-deck-relay.yourname.workers.dev'.
-   Leave empty until it is deployed: the deck and presenter screen then sync only inside one browser. */
-window.DECK_RELAY = '';
+/* Address of your Cloudflare relay (see worker/README.md). Leave empty to sync only inside one browser. */
+window.DECK_RELAY = 'https://ltn-deck-relay.ltn-tv-admin.workers.dev';

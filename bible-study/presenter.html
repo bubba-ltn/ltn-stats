@@ -497,7 +497,7 @@ var ds=new DeckSync({room:room,onMessage:function(m){
   else if(m.t==='hello'){ds.send({t:'goto',i:cur});}
 },onStatus:function(s){if(!synced)setStatus(s==='local'?'No code: same-browser only':s==='norelay'?'Relay not set up':s==='offline'?'Offline, retrying\u2026':'Waiting for the deck\u2026',false);if(s==='online'&&room)ds.send({t:'hello'});}});
 ds.connect();
-var hi=0;function hello(){if(synced||hi++>40)return;ds.send({t:'hello'});setTimeout(hello,3000);}hello();
+function hello(){ds.send({t:'hello'});setTimeout(hello,synced?10000:3000);}hello();
 var n0=parseInt((location.hash||'').slice(1),10);show(isNaN(n0)?0:n0-1,true);
 })();
 </script>
