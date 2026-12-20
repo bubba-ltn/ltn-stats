@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presenter: GTA VI Bible Study</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d0d1a;color:#fff;font:400 18px/1.45 Inter,Arial,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #00e5ff;outline-offset:2px}
+#top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid #2a2a4a}
+#top h1{margin:0;font:700 20px/1 Rajdhani,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;flex:1;color:#00e5ff;white-space:nowrap}
+.pchip{font-size:14px;font-weight:600;padding:6px 10px;border-radius:999px;background:#3d2e5e;white-space:nowrap}
+.pchip.ok{background:#14532d;color:#bbf7d0}
+.mini{all:unset;box-sizing:border-box;min-height:40px;padding:0 12px;border-radius:10px;background:#1f1f3a;border:1px solid #3d2e5e;font:600 15px/38px Inter,Arial,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+#wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:10px 12px}
+#stagecol{flex:none}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;font:700 15px/1 Rajdhani,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#c9b8e8;margin:2px 2px 6px}
+.lbl b{color:#fff}
+.pv{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#1a1a2e;border:1px solid #3d2e5e}
+.pv.small{width:62%;margin-top:0}
+.pv .scaler{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+.pv section.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;opacity:1;visibility:visible;transform:none;transition:none}
+.pv .a{animation:none!important;opacity:1!important;transform:none!important}
+.pv aside{display:none}
+.pv.end{display:flex;align-items:center;justify-content:center;color:#c9b8e8;font:600 16px/1 Inter,Arial,sans-serif}
+#row2{display:flex;gap:10px;align-items:flex-end}
+#nextcol{flex:1;min-width:0}
+#notescol{flex:1;min-height:0;display:flex;flex-direction:column;background:#16162b;border:1px solid #2a2a4a;border-radius:14px;overflow:hidden}
+[role=tablist]{display:flex;flex:none}
+[role=tab]{all:unset;box-sizing:border-box;flex:1;text-align:center;min-height:44px;line-height:44px;font:600 15px/44px Inter,Arial,sans-serif;cursor:pointer;background:#1f1f3a;color:#c9b8e8}
+[role=tab][aria-selected=true]{background:#2a2250;color:#fff;box-shadow:inset 0 -3px #7c3aed}
+.panel{flex:1;min-height:0;overflow:auto;padding:12px 14px;font-size:20px;line-height:1.5;-webkit-overflow-scrolling:touch}
+#mine{display:block;width:100%;border:0;background:transparent;color:#fff;font:400 20px/1.5 Inter,Arial,sans-serif;resize:none;padding:12px 14px}
+#mine::placeholder{color:#8f8aa8}
+#mineNote{flex:none;font-size:13px;color:#a99fc7;padding:4px 14px 8px}
+#bar{flex:none;display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #2a2a4a;background:#0d0d1a}
+#bar button{all:unset;box-sizing:border-box;cursor:pointer;min-height:64px;border-radius:16px;text-align:center;font:700 22px/64px Rajdhani,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;-webkit-tap-highlight-color:transparent}
+#bar #back{flex:1;background:#1f1f3a;border:1px solid #3d2e5e}
+#bar #fwd{flex:2;background:#7c3aed}
+#bar #list{flex:1;background:#1f1f3a;border:1px solid #3d2e5e;font-size:18px!important;font-variant-numeric:tabular-nums}
+#bar button:active{filter:brightness(1.25)}
+#bar button[disabled]{opacity:.35}
+dialog{background:#1f1f3a;color:#fff;border:1px solid #3d2e5e;border-radius:16px;padding:0;width:min(92vw,520px);max-height:80dvh}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{margin:0;padding:14px 16px;font:700 20px/1 Rajdhani,Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#00e5ff;position:sticky;top:0;background:#1f1f3a}
+dialog ol{list-style:none;margin:0;padding:0 8px 12px;overflow:auto;max-height:calc(80dvh - 56px)}
+dialog li button{all:unset;box-sizing:border-box;display:flex;gap:12px;width:100%;min-height:52px;padding:10px 12px;border-radius:10px;cursor:pointer;align-items:center;font-size:18px}
+dialog li button[aria-current=true]{background:#2a2250}
+dialog li span.n{min-width:28px;color:#c9b8e8;font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#bank{display:none}
+@media (orientation:landscape) and (min-width:700px){
+  #wrap{flex-direction:row}
+  #stagecol{width:48%;display:flex;flex-direction:column;justify-content:center}
+  #notescol{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* ---- slide styles (from the deck) ---- */
+/* ---- slide styles (from the deck) ---- */
+section{box-sizing:border-box;padding:128px 128px 160px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:30px;line-height:1.45;display:flex;flex-direction:column}
+section.dark{background:#1a1a2e;color:#ffffff}
+section.light{background:#16213e;color:#ffffff}
+section.gold{background:linear-gradient(135deg,#7c3aed 0%,#8f37e4 30%,#b038ee 65%,#d03df8 100%);color:#ffffff}
+h1,h2,h3{font-family:Rajdhani,Arial,sans-serif;font-weight:700;margin:0;text-transform:uppercase}
+h1{font-size:176px;line-height:.92;letter-spacing:-.02em}
+h1 span{color:#e040fb}
+h2{font-size:88px;line-height:1;letter-spacing:-.01em}
+h3{font-size:44px;line-height:1.1;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{font-family:Rajdhani,Arial,sans-serif;font-size:28px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#00e5ff;margin-bottom:20px}
+.gold .eyebrow{color:#ffffff}
+.lead{font-size:32px;color:#c9b8e8;margin-top:24px;max-width:1400px}
+.card{box-sizing:border-box;background:#1f1f3a;border:1px solid #3d2e5e;border-radius:20px;padding:36px}
+.light .card{background:#1f1f3a}
+.cards{display:grid;gap:32px;margin-top:48px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card .ct{margin-bottom:12px;color:#ffffff}
+.card .cb{font-size:28px;color:#d6cdee}
+.num{font-family:Rajdhani,Arial,sans-serif;font-size:96px;font-weight:700;line-height:1;color:#e040fb;margin-bottom:12px}
+.wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;margin-top:48px}
+.wrap .card{width:392px}
+.w3 .card{width:528px}
+.chips{display:flex;flex-wrap:wrap;gap:20px;margin-top:48px}
+.chip{background:#1f1f3a;border:2px solid #00e5ff;border-radius:999px;padding:12px 30px;font-family:Rajdhani,Arial,sans-serif;font-size:34px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.verse{margin-top:auto;border-top:1px solid #3d2e5e;padding-top:28px}
+.verse .vt{font-family:Rajdhani,Arial,sans-serif;font-weight:600;font-size:42px;line-height:1.2;max-width:1500px}
+.verse .vr{font-family:Rajdhani,Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#00e5ff;margin-top:10px}
+.quote{font-family:Rajdhani,Arial,sans-serif;font-weight:600;font-size:68px;line-height:1.15;max-width:1560px}
+.ref{font-family:Rajdhani,Arial,sans-serif;font-size:30px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:32px;color:#00e5ff}
+.gold .ref{color:#ffffff}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#a99fc7}
+.frame{background:#1f1f3a;border:2px dashed #e040fb;border-radius:20px;object-fit:cover}
+.pic{border-radius:20px;object-fit:cover}
+.split{display:flex;gap:64px;margin-top:48px;align-items:stretch}
+.split .txt{flex:1;display:flex;flex-direction:column}
+.ph{border:2px dashed #e040fb;color:#f0a8fc;border-radius:20px;padding:28px 36px;font-size:28px;font-weight:700}
+.cover{position:relative;overflow:hidden;background:#1a1a2e}
+.cover .bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.cover .scrim{position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(26,26,46,.96) 0%,rgba(26,26,46,.86) 40%,rgba(26,26,46,.55) 70%,rgba(26,26,46,.3) 100%)}
+.cover .logo{position:absolute;right:128px;top:112px;width:300px;height:231px;object-fit:contain}
+.cover .eyebrow,.cover h1,.cover .lead,.cover .foot{position:relative}
+.cover .foot{position:absolute}
+.bgimg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.bgscrim{position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(26,26,46,.62) 0%,rgba(26,26,46,.86) 100%)}
+.bgscrim.lt{background:linear-gradient(90deg,rgba(26,26,46,.94) 0%,rgba(26,26,46,.78) 45%,rgba(26,26,46,.35) 100%)}
+.hasbg .eyebrow,.hasbg h2,.hasbg .lead,.hasbg .cards,.hasbg .verse,.hasbg .quote,.hasbg .ref{position:relative}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.a{animation:rise .6s ease-out both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}.d6{animation-delay:.85s}.d7{animation-delay:1s}
+
+
+</style>
+</head>
+<body>
+<header id="top">
+ <h1>Presenter</h1>
+ <span class="pchip" id="status" role="status">Starting&hellip;</span>
+ <button class="mini" id="timer" type="button" aria-label="Timer: tap to start or pause">0:00</button>
+ <button class="mini" id="treset" type="button" aria-label="Reset timer">&#8634;</button>
+</header>
+<main id="wrap">
+ <div id="stagecol" role="region" aria-label="Slide previews">
+  <div class="lbl"><b>Now</b><span id="pos">1 of 21</span></div>
+  <div class="pv" id="pvNow" aria-hidden="true"><div class="scaler"></div></div>
+  <div class="lbl" style="margin-top:10px"><b>Next</b><span id="nextTitle"></span></div>
+  <div class="pv small" id="pvNext" aria-hidden="true"><div class="scaler"></div></div>
+ </div>
+ <div id="notescol" role="region" aria-label="Notes">
+  <div role="tablist" aria-label="Notes">
+   <button role="tab" id="tabA" aria-selected="true" aria-controls="panelA" type="button">Slide notes</button>
+   <button role="tab" id="tabB" aria-selected="false" aria-controls="panelB" type="button">My notes</button>
+  </div>
+  <div class="panel" id="panelA" role="tabpanel" aria-labelledby="tabA" tabindex="0"></div>
+  <div id="panelB" role="tabpanel" aria-labelledby="tabB" hidden style="flex:1;min-height:0;display:none;flex-direction:column">
+   <textarea id="mine" aria-label="Your private notes for this slide" placeholder="Type your own notes for this slide. They stay on this phone and are never shown on the big screen." style="flex:1"></textarea>
+   <div id="mineNote">Saved on this phone only.</div>
+  </div>
+ </div>
+</main>
+<nav id="bar" aria-label="Slide controls">
+ <button id="back" type="button" aria-label="Previous slide">&#8592; Back</button>
+ <button id="list" type="button" aria-label="Choose a slide" aria-haspopup="dialog">1 / 21</button>
+ <button id="fwd" type="button" aria-label="Next slide">Next &#8594;</button>
+</nav>
+<dialog id="sheet" aria-label="All slides"><h2>Jump to slide</h2><ol id="sl"></ol></dialog>
+<div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+<div id="bank">
+<section id="s-cover" class="slide dark cover">
+<img class="bg" src="assets/vice-city.jpg" alt="" data-alt="decorative">
+<div class="scrim"></div>
+<img class="logo a d3" src="assets/gta6-logo.png" alt="Grand Theft Auto VI logo">
+<p class="eyebrow a">Adult Bible Study · Culture briefing</p>
+<h1 class="a d1">Grand Theft<br>Auto <span>VI</span></h1>
+<p class="lead a d3">What the data says about the game our neighbors are playing, and how we meet them where they are.</p>
+<p class="foot">Data as of December 2, 2026 · Love Thy Nerd · lovethynerd.com</p>
+
+<aside>Welcome. Tonight is not a call to panic or to shame anyone. It is a look at what a huge part of our culture is spending its time on, what is in it, and what Scripture says about reaching people exactly where they are. Content is described in plain, non-graphic terms.</aside>
+</section>
+<section id="s-scale" class="slide dark hasbg">
+<img class="bgimg" src="assets/skyline.jpg" alt="" data-alt="decorative">
+<div class="bgscrim "></div>
+<p class="eyebrow a">Launched November 19, 2026</p>
+<h2 class="a d1">This is not a niche.</h2>
+<div class="cards c4">
+<div class="card a d3"><p class="num">$3.79B</p><p class="cb">Day-one retail sales worldwide (Rockstar estimate)</p></div>
+<div class="card a d4"><p class="num">32.5M</p><p class="cb">Copies sold before the game even released</p></div>
+<div class="card a d5"><p class="num">99</p><p class="cb">Metacritic score, tying the highest-rated game of all time</p></div>
+<div class="card a d6"><p class="num">~58.5M</p><p class="cb">Estimated copies sold by end of November (analyst estimate)</p></div>
+</div>
+<p class="foot">Sources: Rockstar/Take-Two via CNBC and AP; Metacritic; GameDiscoverCo via Wccftech (estimate, Dec 1, 2026) · Image: Rockstar Games</p>
+
+<aside>Rockstar and Take-Two call it the biggest entertainment launch in history. The $3.79B is retail spending, not Take-Two revenue. The 58.5M figure is an independent analyst estimate, not an official count; the next official update is expected in February 2027.</aside>
+</section>
+<section id="s-players" class="slide dark hasbg">
+<img class="bgimg" src="assets/carmeet.jpg" alt="" data-alt="decorative">
+<div class="bgscrim "></div>
+<p class="eyebrow a">Who is playing</p>
+<h2 class="a d1">Millions of our neighbors played on day one.</h2>
+<div class="cards c4">
+<div class="card a d3"><p class="num">61%</p><p class="cb">of active U.S. PlayStation 5 players played GTA VI on launch day</p></div>
+<div class="card a d4"><p class="num">8h 33m</p><p class="cb">average time played on PS5 on that first day (Xbox: 8h 14m)</p></div>
+<div class="card a d5"><p class="num">212M</p><p class="cb">Americans play video games (ESA, 2026)</p></div>
+<div class="card a d6"><p class="num">37</p><p class="cb">is the average age of a gamer. These are adults, parents, coworkers.</p></div>
+</div>
+<p class="foot">Sources: Circana Player Engagement Tracker; ESA Essential Facts 2026 · Image: Rockstar Games</p>
+
+<aside>Eight and a half hours, on a single day, is more than most people spend at work. Ask the group where those people are in our lives: our workplaces, our families, our church parking lot.</aside>
+</section>
+<section id="s-twitch" class="slide dark hasbg">
+<img class="bgimg" src="assets/crowd.jpg" alt="" data-alt="decorative">
+<div class="bgscrim "></div>
+<p class="eyebrow a">On Twitch</p>
+<h2 class="a d1">3.3 million people watched at once.</h2>
+<p class="lead a d2">The peak came on launch eve, before the game had even unlocked in the U.S.</p>
+<div class="cards c4">
+<div class="card a d3"><p class="num">3.31M</p><p class="cb">peak viewers at once on Twitch, the most ever for a game</p></div>
+<div class="card a d4"><p class="num">#1 ever</p><p class="cb">ahead of Fortnite (3.29M) and League of Legends (3.15M)</p></div>
+<div class="card a d5"><p class="num">279M</p><p class="cb">hours of GTA VI watched on Twitch so far</p></div>
+<div class="card a d6"><p class="num" data-tw="num">61.7K</p><p class="cb" data-tw="label">watching right now: the #2 game on Twitch (Dec 19, 10:30 PM CT)</p></div>
+</div>
+<p class="foot">Sources: SullyGnome; Dot Esports; Twitch directory, Dec 19 · Image: Rockstar Games</p>
+<aside>Peak concurrent viewers: 3,311,563 per SullyGnome, the Twitch stats tracker (Dot Esports reported 3,293,515 on Nov 18, 2026 when it passed Fortnite’s 3,291,525 record from Dec 2023; League of Legends’ record is 3,145,012). Hours watched (about 279M) is SullyGnome’s total since launch. The game unlocks at midnight local time in each region, so New Zealand viewers began watching while it was still Nov 18 in the U.S. The 61.7K live figure and #2-game rank (behind Path of Exile 2) come from the Twitch directory on the evening of Dec 19, 2026. This is a snapshot, not a live feed: it can be refreshed before you present by asking for it again. Cross-platform totals (Twitch, YouTube, Kick) are estimated at 6 to 8 million peak but vary by source, so we show the Twitch figure only. Tie-in: this is how many people were watching, not only playing.</aside>
+</section>
+<section id="s-rating" class="slide dark">
+<p class="eyebrow a">The official rating</p>
+<h2 class="a d1">Rated M for Mature, 17+</h2>
+<p class="lead a d2">The ESRB’s own content descriptors are the starting point for everything that follows.</p>
+<div class="chips a d3"><span class="chip">Blood and Gore</span><span class="chip">Intense Violence</span><span class="chip">Mature Humor</span><span class="chip">Nudity</span><span class="chip">Strong Language</span><span class="chip">Strong Sexual Content</span><span class="chip">Use of Drugs and Alcohol</span></div>
+<p class="lead a d4">Also includes in-game purchases. We will take these one at a time, in plain words, with nothing graphic on screen.</p>
+<p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M)</p>
+
+<aside>The ESRB is the industry’s own ratings board. Note that these descriptors come from the rating itself, not from us. We chose not to show any footage or images.</aside>
+</section>
+<section id="s-theft" class="slide dark hasbg">
+<img class="bgimg" src="assets/heist.jpg" alt="" data-alt="decorative">
+<div class="bgscrim "></div>
+<p class="eyebrow a">What it contains · 1 of 6</p>
+<h2 class="a d1">Theft and organized crime</h2>
+<p class="lead a d2">Crime is not a side feature. It is the premise of the whole game.</p>
+<div class="cards c3">
+<div class="card a d3"><h3 class="ct">Stealing cars</h3><p class="cb">Missions often involve stealing vehicles from other people.</p></div>
+<div class="card a d4"><h3 class="ct">Heists</h3><p class="cb">Players plan and carry out robberies as part of the story.</p></div>
+<div class="card a d5"><h3 class="ct">Running drugs</h3><p class="cb">Distributing drugs is a mission type, rewarded by the game.</p></div>
+</div>
+<div class="verse a d6"><p class="vt">“You shall not steal.”</p><p class="vr">Exodus 20:15 (ESV)</p></div>
+<p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M) · Image: Rockstar Games</p>
+
+<aside>ESRB: missions ‘often involve criminal activity (e.g., stealing cars, executing heists, distributing drugs).’ The point to land: the player is rewarded for the very things God prohibits.</aside>
+</section>
+<section id="s-drugs" class="slide dark">
+<p class="eyebrow a">What it contains · 2 of 6</p>
+<h2 class="a d1">Drug and alcohol use</h2>
+<p class="lead a d2">Players can obtain and use a range of substances, and cutscenes show characters doing the same.</p>
+<div class="cards c3">
+<div class="card a d3"><h3 class="ct">The substances</h3><p class="cb">Marijuana, cocaine, hallucinogens, MDMA, and alcohol.</p></div>
+<div class="card a d4"><h3 class="ct">In the story</h3><p class="cb">Cutscenes show characters smoking from pipes and snorting lines.</p></div>
+<div class="card a d5"><h3 class="ct">The only cost</h3><p class="cb">Use blurs the screen and impairs controls: a game effect, not a life consequence.</p></div>
+</div>
+<div class="verse a d6"><p class="vt">“Do not get drunk with wine, for that is debauchery, but be filled with the Spirit.”</p><p class="vr">Ephesians 5:18 (ESV)</p></div>
+<p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M)</p>
+
+<aside>Keep this pastoral. Many in any room have family members affected by addiction. The game treats substance use as a power-up or a joke; real life does not.</aside>
+</section>
+<section id="s-language" class="slide dark">
+<p class="eyebrow a">What it contains · 3 of 6</p>
+<h2 class="a d1">Excessive language</h2>
+<p class="lead a d2">Rated ‘Strong Language,’ and paired with crude humor throughout.</p>
+<div class="cards c3">
+<div class="card a d3"><h3 class="ct">Profanity</h3><p class="cb">The ESRB confirms the f-word appears in the game.</p></div>
+<div class="card a d4"><h3 class="ct">Vulgar and demeaning terms</h3><p class="cb">Including a vulgar term used against women.</p></div>
+<div class="card a d5"><h3 class="ct">A racial slur</h3><p class="cb">The ESRB confirms one appears. We will not repeat it.</p></div>
+</div>
+<div class="verse a d6"><p class="vt">“Let no corrupting talk come out of your mouths, but only such as is good for building up.”</p><p class="vr">Ephesians 4:29 (ESV)</p></div>
+<p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M) · How often these appear is not measured in our data</p>
+
+<aside>We deliberately do not print the words. The ESRB names three that appear. Our dataset does not count how often, so avoid saying ‘constantly’ unless you have your own source.</aside>
+</section>
+<section id="s-murder" class="slide dark hasbg">
+<img class="bgimg" src="assets/rifle.jpg" alt="" data-alt="decorative">
+<div class="bgscrim "></div>
+<p class="eyebrow a">What it contains · 4 of 6</p>
+<h2 class="a d1">Murder and violence</h2>
+<p class="lead a d2">Killing is the main way the game is played.</p>
+<div class="cards c3">
+<div class="card a d3"><h3 class="ct">The tools</h3><p class="cb">Pistols, machine guns, sniper rifles, explosives, machetes, and bats.</p></div>
+<div class="card a d4"><h3 class="ct">The targets</h3><p class="cb">Players can attack and kill ordinary civilians and police.</p></div>
+<div class="card a d5"><h3 class="ct">Graphic by design</h3><p class="cb">Rated ‘Intense Violence’ with gore and dismemberment effects.</p></div>
+</div>
+<div class="verse a d6"><p class="vt">“You shall not murder.”</p><p class="vr">Exodus 20:13 (ESV)</p></div>
+<p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M) · Image: Rockstar Games</p>
+
+<aside>Be careful with tone: do not describe any specifics beyond what is on the slide. The ESRB also notes players may come across scenes of torture victims; the group does not need more detail than that.</aside>
+</section>
+<section id="s-sexual" class="slide dark">
+<p class="eyebrow a">What it contains · 5 of 6</p>
+<h2 class="a d1">Sexual immorality</h2>
+<p class="lead a d2">Rated ‘Strong Sexual Content’ and ‘Nudity,’ and played by adults and, inevitably, by teens.</p>
+<div class="cards c3">
+<div class="card a d3"><h3 class="ct">Interactive scenes</h3><p class="cb">Players control lap-dance sequences in strip-club settings.</p></div>
+<div class="card a d4"><h3 class="ct">Romance leads to sex</h3><p class="cb">Raising affection between certain characters unlocks sex scenes that fade to black.</p></div>
+<div class="card a d5"><h3 class="ct">Nudity and crude jokes</h3><p class="cb">Nudity appears in sex scenes and in comedic settings, with sexual humor throughout.</p></div>
+</div>
+<div class="verse a d6"><p class="vt">“Flee from sexual immorality.”</p><p class="vr">1 Corinthians 6:18 (ESV)</p></div>
+<p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M)</p>
+
+<aside>Plain and brief. The ESRB says the game is rated 17+, but it is widely known that many younger players get access. Invite parents in the room to share what they have seen or decided at home.</aside>
+</section>
+<section id="s-occult" class="slide dark">
+<p class="eyebrow a">What it contains · 6 of 6</p>
+<h2 class="a d1">Ritual sacrifice and the occult</h2>
+<div class="cards c2">
+<div class="card a d2" style="min-width:0;width:799px;align-self:start;min-height:415px;padding:33.4px;border:0.9px solid #3d2e5e;border-radius:18.6px;box-sizing:border-box"><h3 class="ct" style="margin:0 0 11.15px 0;font-size:40.8px;letter-spacing:0.8px">A hidden event players can stumble onto</h3><p class="cb" style="font-size:26px">An unmarked, optional secret inside an abandoned warehouse in Capri, with a blood-drawn pentagram, candles and an altar.</p><p class="cb" style="margin:14.86px 0 0 0;font-size:26px">The player starts the “ritual” by bringing a human sacrifice to the circle. A demonic encounter follows and ends in fire.</p></div>
+<img class="a d3 frame" alt="Grand Theft Auto VI_20261125110939_" src="assets/ritual.jpg" style="width:832px;height:340px;box-sizing:border-box">
+</div>
+<div class="verse a d6"><p class="vt">“There shall not be found among you anyone who burns his son or his daughter as an offering, anyone who practices divination … or a sorcerer.”</p><p class="vr">Deuteronomy 18:10 (ESV)</p></div>
+<p class="foot">Sources: Video Games Chronicle guide (Dec 2, 2026); IGN (Nov 30, 2026) · Not in the main story, and VGC found no reward tied to it</p>
+
+<aside>Sourced from Video Games Chronicle’s guide (Dec 2, 2026) and IGN’s guide video (Nov 30, 2026): a hidden, optional ‘Easter egg’ event in an abandoned Capri warehouse with a blood pentagram, candles, an altar, and a journal reading ‘The only escape is to burn.’ The player triggers it by carrying a person to the circle; demons then appear and are defeated with fire. VGC saw no reward tied to it. Be fair to the group: it is optional, not part of the main story, and the ESRB’s published summary does not list it, so it is not typical of play. It is still something the game lets a player do, and the slide’s verse is Deuteronomy 18:10. Keep the description brief and non-graphic.</aside>
+</section>
+<section id="s-wanted" class="slide dark">
+<p class="eyebrow a">What ties it together</p>
+<h2 class="a d1">The only penalty for sin is a ‘Wanted’ level.</h2>
+<p class="lead a d2">Killing civilians raises your Wanted level, which the ESRB says ‘negatively affects players’ progression.’ It is a game mechanic. Conscience, guilt and repentance never enter in.</p>
+<p class="lead a d4">The Bible tells the whole story. Sin has real wages, and there is a real gift.</p>
+<div class="verse a d6"><p class="vt">“For the wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord.”</p><p class="vr">Romans 6:23 (ESV)</p></div>
+<p class="foot">Source: ESRB content summary for Grand Theft Auto VI (rated M)</p>
+
+<aside>This is the pivot of the evening. Up to here, the facts. From here on, the good news, and the good in the game and in the people who play it.</aside>
+</section>
+<section id="s-good" class="slide dark hasbg">
+<img class="bgimg" src="assets/keys.jpg" alt="" data-alt="decorative">
+<div class="bgscrim "></div>
+<p class="eyebrow a">But not everything in it is dark</p>
+<h2 class="a d1">Things worth celebrating</h2>
+<div class="wrap w3">
+<div class="card a d3"><h3 class="ct">Generosity</h3><p class="cb">Giving freely to the people around you.</p></div>
+<div class="card a d4"><h3 class="ct">Home repair</h3><p class="cb">Fixing up and rebuilding what has fallen apart.</p></div>
+<div class="card a d5"><h3 class="ct">Fishing</h3><p class="cb">Patience and quiet in the middle of a loud world.</p></div>
+<div class="card a d6"><h3 class="ct">Flying</h3><p class="cb">Seeing the world from above, with fresh eyes.</p></div>
+<div class="card a d7"><h3 class="ct">Hard work</h3><p class="cb">Showing up and putting in the effort.</p></div>
+</div>
+<p class="foot">Image: Rockstar Games</p>
+
+<aside>Your list. Add your own examples from play. Note: in our review research, reviews did not confirm fishing or home repair as features, so only say what you have seen yourself. These ideas are good in themselves, with no verse needed on each; Scripture shows up where it fits.</aside>
+</section>
+<section id="s-story" class="slide dark hasbg">
+<img class="bgimg" src="assets/convertible.jpg" alt="" data-alt="decorative">
+<div class="bgscrim "></div>
+<p class="eyebrow a">The good · In the storyline</p>
+<h2 class="a d1">Virtues in the story itself</h2>
+<div class="wrap w3">
+<div class="card a d3"><h3 class="ct">Loyalty and friendship</h3><p class="cb">The partnership between the two leads holds the game together.</p></div>
+<div class="card a d4"><h3 class="ct">Love</h3><p class="cb">Critics call it a love story at heart, beneath the crime.</p></div>
+<div class="card a d5"><h3 class="ct">Family</h3><p class="cb">Both leads chase a chance at finally being a family.</p></div>
+<div class="card a d6"><h3 class="ct">Hope</h3><p class="cb">They want to get right by the law and build a better life.</p></div>
+<div class="card a d7"><h3 class="ct">Self-Sacrifice</h3><p class="cb">Pre-release coverage lists this among its themes.</p></div>
+<div class="card a d8"><h3 class="ct">Second chances</h3><p class="cb">Rebuilding a life after a conviction is part of the story.</p></div>
+</div>
+<p class="foot">Sources: NPR, Video Games Chronicle, Shacknews reviews, Nov 2026 · Image: Rockstar Games</p>
+
+<aside>If you want a verse here, John 15:13 (“Greater love has no one than this, that someone lay down his life for his friends,” ESV) fits the sacrifice theme. These themes come from published reviews and previews, not from our dataset or from play, so keep to what they say. Reviewers: NPR calls it a grounded love story; VGC says the leads’ relationship is the lynchpin; Shacknews describes a love story in an open world; one pre-release preview listed hope, sacrifice, selfishness. Loyalty and second chances are inferred from reviews of the setup (a couple trying to get right by the law). Note the honest counterpoint: these virtues sit inside a story of crime, which is itself a good talking point.</aside>
+</section>
+<section id="s-discern" class="slide light">
+<p class="eyebrow a">Both are true</p>
+<h2 class="a d1">Discernment, not panic.</h2>
+<p class="quote a d2">“Whatever is true, whatever is honorable, whatever is just, whatever is pure, whatever is lovely, whatever is commendable … think about these things.”</p>
+<p class="ref a d3" style="color:#00e5ff">Philippians 4:8 (ESV)</p>
+<p class="lead a d4">“Do not be conformed to this world, but be transformed by the renewal of your mind.” Romans 12:2</p>
+
+<aside>Not every person who plays this game is chasing sin. Many are chasing story, friendship, a sense of freedom. Discernment is a personal and family decision: invite people to think about what they let shape their minds, without shaming those in the room who play.</aside>
+</section>
+<section id="s-commission" class="slide gold">
+<p class="eyebrow a">The Great Commission</p>
+<p class="quote a d2" style="font-size:64px">“Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all that I have commanded you. And behold, I am with you always, to the end of the age.”</p>
+<p class="ref a d4" style="color:#ffffff">Matthew 28:19–20 (ESV)</p>
+
+<aside>Pause here. Read it slowly. The commission says ‘go,’ not ‘wait for them to come.’ Every nation includes the gamers.</aside>
+</section>
+<section id="s-where" class="slide light">
+<p class="eyebrow a">Meet people where they are</p>
+<h2 class="a d1">Go to the lost, in the places they already are.</h2>
+<div class="cards c2">
+<div class="card a d3"><h3 class="ct">“All things to all people”</h3><p class="cb">“I have become all things to all people, that by all means I might save some.”</p><p class="ref" style="margin-top:20px;color:#00e5ff">1 Corinthians 9:22</p></div>
+<div class="card a d4"><h3 class="ct">Paul in Athens</h3><p class="cb">“Men of Athens, I perceive that in every way you are very religious.” He began with their own culture, then pointed to Christ.</p><p class="ref" style="margin-top:20px;color:#00e5ff">Acts 17:22</p></div>
+</div>
+
+<aside>Paul went to the marketplace and the Areopagus, he did not stay in the synagogue. He quoted their poets (Acts 17:28). He did not endorse the idols; he engaged them. Today’s ‘Athens’ includes online games and group chats.</aside>
+</section>
+<section id="s-lost" class="slide light">
+<p class="eyebrow a">Why we go</p>
+<h2 class="a d1">Jesus came for the people we are tempted to avoid.</h2>
+<div class="cards c2">
+<div class="card a d3"><h3 class="ct">To seek and to save</h3><p class="cb">“For the Son of Man came to seek and to save the lost.”</p><p class="ref" style="margin-top:20px;color:#00e5ff">Luke 19:10</p></div>
+<div class="card a d4"><h3 class="ct">Not the healthy</h3><p class="cb">“Those who are well have no need of a physician, but those who are sick. I came not to call the righteous, but sinners.”</p><p class="ref" style="margin-top:20px;color:#00e5ff">Mark 2:17</p></div>
+</div>
+
+<aside>Jesus ate with tax collectors. His method was presence first, then truth. Ask: who in our circles plays this game, and when did we last ask them about it with real curiosity?</aside>
+</section>
+<section id="s-start" class="slide dark">
+<p class="eyebrow a">Where to begin</p>
+<h2 class="a d1">Three simple ways to start.</h2>
+<div class="cards c3">
+<div class="card a d3"><h3 class="ct">1. Ask</h3><p class="cb">“What are you playing, and what do you like about it?” Curiosity opens doors that judgment closes.</p></div>
+<div class="card a d4"><h3 class="ct">2. Listen</h3><p class="cb">Games show what people long for: adventure, belonging, a fresh start, a place to matter.</p></div>
+<div class="card a d5"><h3 class="ct">3. Pray</h3><p class="cb">Name three people you know who play. Pray for them by name this week.</p></div>
+</div>
+<p class="foot">The Great Commission starts with one conversation</p>
+
+<aside>These are suggestions. Invite the group to add their own. Keep it practical: one person, one question, this week.</aside>
+</section>
+<section id="s-close" class="slide dark hasbg">
+<img class="bgimg" src="assets/sunset.jpg" alt="" data-alt="decorative">
+<div class="bgscrim lt"></div>
+<p class="eyebrow a">In the world, not of it</p>
+<p class="quote a d2">“I do not ask that you take them out of the world, but that you keep them from the evil one. They are not of the world, just as I am not of the world.”</p>
+<p class="ref a d4">Jesus’ prayer · John 17:15–16 (ESV)</p>
+<p class="lead a d5">Thank you for listening. Questions and discussion.</p>
+<p class="foot">Image: Rockstar Games</p>
+
+<aside>Close in prayer: for wisdom, for compassion for the lost, for families navigating this, and for boldness to love our neighbors where they are.</aside>
+</section>
+<section id="s-sources" class="slide light">
+<p class="eyebrow a">For reference</p>
+<h2 class="a d1">Sources and notes</h2>
+<ul class="cb a d2" style="font-size:28px;line-height:1.6;margin-top:32px;padding-left:32px">
+<li>Rockstar/Take-Two launch figures via CNBC, AP and Variety (company estimates, Nov 20, 2026)</li>
+<li>Circana: launch-day play and first-week U.S. physical sales</li>
+<li>ESRB: rating and content summary for Grand Theft Auto VI (M, 17+)</li>
+<li>ESA 2026 Essential Facts about the U.S. video game industry</li>
+<li>GameDiscoverCo via Wccftech: ~58.5M units estimate (Dec 1, 2026)</li>
+<li>Story themes: NPR, Video Games Chronicle, Shacknews and Siliconera reviews (Nov 2026)</li>
+<li>Screenshots: Rockstar Games launch gallery (rockstargames.com/VI)</li>
+<li>Scripture: English Standard Version (ESV)</li>
+<li>Content descriptions are summarized from the ESRB.</li>
+<li>Ritual event: Video Games Chronicle guide (Dec 2, 2026) and IGN guide video (Nov 30, 2026)</li>
+</ul>
+
+<aside>Reference slide, skip in the live presentation if you wish. All figures current as of December 2026.</aside>
+</section>
+</div>
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<script>
+(function(){
+var bank=[].slice.call(document.querySelectorAll('#bank section.slide')),N=bank.length,cur=0;
+function $(i){return document.getElementById(i);}
+var pvNow=$('pvNow'),pvNext=$('pvNext'),statusEl=$('status'),remoteApply=false,synced=false;
+function title(el){var h=el.querySelector('h1,h2');return h?h.textContent.replace(/\s+/g,' ').trim():'';}
+function noteOf(el){var a=el.querySelector('aside');return a?a.textContent.trim():'';}
+var titles=bank.map(title),ids=bank.map(function(b){return b.id;});
+function fill(box,idx){
+  var sc=box.querySelector('.scaler');sc.textContent='';box.classList.remove('end');
+  if(idx>=N){box.classList.add('end');sc.style.display='none';var m=box.querySelector('.endmsg');if(!m){m=document.createElement('div');m.className='endmsg';m.textContent='End of the show';box.appendChild(m);}m.style.display='';return;}
+  var m2=box.querySelector('.endmsg');if(m2)m2.style.display='none';sc.style.display='';
+  var c=bank[idx].cloneNode(true);c.removeAttribute('id');sc.appendChild(c);fit(box);
+}
+function fit(box){var sc=box.querySelector('.scaler');if(sc)sc.style.transform='scale('+(box.clientWidth/1920)+')';}
+function fitAll(){fit(pvNow);fit(pvNext);}
+addEventListener('resize',fitAll);
+if(window.ResizeObserver){var ro=new ResizeObserver(fitAll);ro.observe(pvNow);ro.observe(pvNext);}
+/* my notes (kept on this phone only) */
+var KEY='ltn-bs-mynotes',mine=$('mine'),store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){store={};}
+var saveT;mine.addEventListener('input',function(){store[ids[cur]]=mine.value;clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}$('mineNote').textContent='Saved on this phone only.';},400);$('mineNote').textContent='Saving\u2026';});
+function show(i,fromRemote){
+  i=Math.max(0,Math.min(N-1,i));cur=i;
+  fill(pvNow,i);fill(pvNext,i+1);
+  $('pos').textContent=(i+1)+' of '+N;$('list').textContent=(i+1)+' / '+N;
+  $('nextTitle').textContent=i+1<N?titles[i+1]:'';
+  var n=noteOf(bank[i]);$('panelA').textContent=n||'No notes for this slide.';$('panelA').scrollTop=0;
+  mine.value=store[ids[i]]||'';
+  $('back').disabled=i===0;$('fwd').disabled=i===N-1;
+  $('live').textContent='Slide '+(i+1)+' of '+N+': '+titles[i];
+  var cs=document.querySelectorAll('#sl button');cs.forEach(function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  if(!fromRemote&&ds)ds.send({t:'goto',i:cur});
+}
+function go(d){show(cur+d);if(navigator.vibrate)navigator.vibrate(8);}
+$('back').onclick=function(){go(-1)};$('fwd').onclick=function(){go(1)};
+/* slide list */
+var sl=$('sl');titles.forEach(function(t,k){var li=document.createElement('li'),b=document.createElement('button');b.type='button';
+  var n=document.createElement('span');n.className='n';n.textContent=k+1;var tx=document.createElement('span');tx.textContent=t;b.appendChild(n);b.appendChild(tx);
+  b.onclick=function(){$('sheet').close();show(k);};li.appendChild(b);sl.appendChild(li);});
+$('list').onclick=function(){var d=$('sheet');if(d.showModal)d.showModal();else d.setAttribute('open','');var c=d.querySelector('[aria-current]');if(c)c.scrollIntoView({block:'center'});};
+$('sheet').addEventListener('click',function(e){if(e.target===this)this.close();});
+/* tabs */
+function tab(a){var A=a==='A';$('tabA').setAttribute('aria-selected',A);$('tabB').setAttribute('aria-selected',!A);
+  $('panelA').hidden=!A;$('panelB').hidden=A;$('panelB').style.display=A?'none':'flex';if(!A)mine.focus();}
+$('tabA').onclick=function(){tab('A')};$('tabB').onclick=function(){tab('B')};
+/* swipe on the previews */
+var sx=null,sy=null;$('stagecol').addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+$('stagecol').addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1);sx=null;},{passive:true});
+addEventListener('keydown',function(e){if(e.target&&(e.target.tagName==='TEXTAREA'))return;
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){go(1);e.preventDefault();}else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(-1);e.preventDefault();}});
+/* timer */
+var tStart=0,tAcc=0,tRun=false,tb=$('timer');
+function fmt(ms){var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');}
+function tick(){tb.textContent=fmt(tAcc+(tRun?Date.now()-tStart:0));}
+tb.onclick=function(){if(tRun){tAcc+=Date.now()-tStart;tRun=false;}else{tStart=Date.now();tRun=true;}tick();};
+$('treset').onclick=function(){tAcc=0;tRun=false;tick();};setInterval(tick,500);
+/* keep the screen awake while presenting */
+var wl=null;function wake(){if(navigator.wakeLock&&document.visibilityState==='visible'){navigator.wakeLock.request('screen').then(function(l){wl=l;}).catch(function(){});}}
+document.addEventListener('visibilitychange',wake);addEventListener('pointerdown',function f(){wake();removeEventListener('pointerdown',f);});wake();
+/* sync with the deck */
+var q=new URLSearchParams(location.search).get('room'),room=DeckSync.validRoom(q)?q:'';
+if(room){try{localStorage.setItem('ltn-bs-room',room);}catch(e){}}else{try{var r2=localStorage.getItem('ltn-bs-room');if(DeckSync.validRoom(r2))room=r2;}catch(e){}}
+function setStatus(t,ok){statusEl.textContent=t;statusEl.className='pchip'+(ok?' ok':'');}
+var ds=new DeckSync({room:room,onMessage:function(m){
+  if(m.t==='goto'||m.t==='state'){if(m.t==='goto'){synced=true;setStatus(room?'Connected':'Linked',true);}show(m.i,true);}
+  else if(m.t==='hello'){ds.send({t:'goto',i:cur});}
+},onStatus:function(s){if(!synced)setStatus(s==='local'?'No code: same-browser only':s==='norelay'?'Relay not set up':s==='offline'?'Offline, retrying\u2026':'Waiting for the deck\u2026',false);if(s==='online'&&room)ds.send({t:'hello'});}});
+ds.connect();
+var hi=0;function hello(){if(synced||hi++>40)return;ds.send({t:'hello'});setTimeout(hello,3000);}hello();
+var n0=parseInt((location.hash||'').slice(1),10);show(isNaN(n0)?0:n0-1,true);
+})();
+</script>
+</body>
+</html>

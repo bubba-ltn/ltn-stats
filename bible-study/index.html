@@ -45,6 +45,18 @@ section.slide aside{display:none}
 #ui{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(22,22,45,.88);border:1px solid #3d2e5e;z-index:30;transition:opacity .35s ease;font:600 16px/1 Inter,Arial,sans-serif;color:#fff}
 #ui.idle{opacity:0}
 :fullscreen #ui{display:none}
+#pair{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(13,13,26,.92);z-index:50;color:#fff;font:400 20px/1.5 Inter,Arial,sans-serif;padding:16px;box-sizing:border-box}
+#pair.on{display:flex}
+#pair .box{background:#1f1f3a;border:1px solid #3d2e5e;border-radius:20px;padding:28px 32px;max-width:520px;width:100%;text-align:center}
+#pair h2{font:700 30px/1.1 Rajdhani,Arial,sans-serif;text-transform:uppercase;margin:0 0 8px;color:#00e5ff}
+#pair canvas{width:240px;height:240px;border-radius:12px;background:#fff;display:block;margin:14px auto}
+#pair code{display:block;word-break:break-all;font:600 15px/1.4 Inter,Arial,sans-serif;background:#16213e;border-radius:10px;padding:10px 12px;margin:8px 0;user-select:all}
+#pair .st{font-weight:600;margin:6px 0 14px}
+#pair .st.ok{color:#7CF2A5}
+#pair button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;padding:0 20px;border-radius:12px;background:#7c3aed;color:#fff;font:600 16px/48px Inter,Arial,sans-serif;margin:4px}
+#pair button.alt{background:#3d2e5e}
+#pair button:focus-visible{outline:3px solid #00e5ff;outline-offset:2px}
+#pair small{display:block;color:#c9b8e8;font-size:15px;margin-top:10px}
 :-webkit-full-screen #ui{display:none}
 #ui button{all:unset;box-sizing:border-box;min-width:48px;height:48px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer;font:600 16px/1 Inter,Arial,sans-serif;color:#fff;background:#1f1f3a;white-space:nowrap}
 #ui button:hover{background:#3d2e5e}
@@ -402,6 +414,7 @@ p{margin:0}
  <button id="prev" type="button" aria-label="Previous slide">&#8592; Back</button>
  <span id="count" aria-hidden="true">1 / 21</span>
  <button id="next" type="button" aria-label="Next slide">Next &#8594;</button>
+ <button id="pr" type="button" aria-label="Pair a phone as a presenter remote">Phone</button>
  <button id="fs" type="button" aria-label="Full screen">Full screen</button>
  <button id="nt" type="button" aria-label="Show speaker notes" aria-pressed="false">Notes</button>
  <button id="hp" type="button" aria-label="Keyboard help">?</button>
@@ -412,10 +425,22 @@ p{margin:0}
 <p><kbd>&#8594;</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd> next &nbsp; <kbd>&#8592;</kbd> <kbd>Page Up</kbd> back<br><kbd>Home</kbd> first &nbsp; <kbd>End</kbd> last<br><kbd>F</kbd> full screen &nbsp; <kbd>N</kbd> notes &nbsp; <kbd>?</kbd> this help<br>Click or tap the right side to advance, the left side to go back, or swipe.</p>
 <p><button type="button" id="hx" style="all:unset;cursor:pointer;background:#7c3aed;color:#fff;padding:12px 20px;border-radius:12px;font:600 16px Inter,Arial,sans-serif">Close</button></p>
 </div></div>
+<div id="pair" role="dialog" aria-modal="true" aria-label="Control from your phone"><div class="box">
+<h2>Control from your phone</h2>
+<p style="margin:0">Scan with your phone, or open the address below on it.</p>
+<canvas id="qr" width="240" height="240" role="img" aria-label="QR code for the presenter screen"></canvas>
+<code id="pu"></code>
+<div class="st" id="ps" role="status">Waiting for your phone&hellip;</div>
+<button type="button" id="pn" class="alt">New code</button><button type="button" id="pc">Done</button>
+<small id="pnote">Only slide numbers are sent, through your own Cloudflare relay, and only while a code is active.</small>
+</div></div>
 <div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<script src="qrcode.js"></script>
 <script>
 (function(){
-var slides=[].slice.call(document.querySelectorAll('section.slide')),N=slides.length,cur=0;
+var slides=[].slice.call(document.querySelectorAll('section.slide')),N=slides.length,cur=0,remoteApply=false;
 var stage=document.getElementById('stage'),bar=document.querySelector('#bar i'),count=document.getElementById('count');
 var ui=document.getElementById('ui'),notes=document.getElementById('notes'),live=document.getElementById('live'),help=document.getElementById('help');
 var prev=document.getElementById('prev'),next=document.getElementById('next'),fs=document.getElementById('fs'),nt=document.getElementById('nt');
@@ -430,6 +455,7 @@ function show(i,quiet){
   var a=slides[i].querySelector('aside');notes.textContent=a?a.textContent.trim():'No notes for this slide.';
   live.textContent='Slide '+(i+1)+' of '+N+': '+title(slides[i]);
   if(!quiet&&history.replaceState)history.replaceState(null,'','#'+(i+1));
+  if(!remoteApply&&window.__ds)__ds.send({t:'goto',i:cur});
 }
 function go(d){show(cur+d);}
 function fromHash(){var n=parseInt((location.hash||'').slice(1),10);show(isNaN(n)?0:n-1,true);}
@@ -453,6 +479,46 @@ function toggleFs(){var d=document;if(!d.fullscreenEnabled)return;if(d.fullscree
 function toggleNotes(){var on=notes.classList.toggle('on');nt.setAttribute('aria-pressed',on);}
 if(!document.fullscreenEnabled)fs.style.display='none';
 fs.onclick=toggleFs;nt.onclick=toggleNotes;
+/* ---- presenter remote (see sync.js) ---- */
+var pair=document.getElementById('pair'),pst=document.getElementById('ps'),phoneSeen=false;
+function startSync(room){
+  if(window.__ds)__ds.close();
+  window.__ds=new DeckSync({room:room,onMessage:function(m){
+    if(m.t==='hello'){phoneSeen=true;showPairStatus();__ds.send({t:'goto',i:cur});}
+    else if(m.t==='goto'){remoteApply=true;show(m.i);remoteApply=false;}
+  },onStatus:function(st){relayState=st;showPairStatus();if(st==='online')__ds.send({t:'goto',i:cur});}});
+  __ds.connect();
+}
+var relayState='';
+function showPairStatus(){
+  var t=phoneSeen?'Phone connected \u2713':'Waiting for your phone\u2026';
+  if(relayState==='norelay')t='Relay not set up yet (see worker/README.md). Works only in this browser.';
+  else if(relayState==='offline'&&!phoneSeen)t='Reconnecting to the relay\u2026';
+  pst.textContent=t;pst.className='st'+(phoneSeen&&relayState!=='norelay'?' ok':'');}
+function drawQr(url){
+  var c=document.getElementById('qr'),x=c.getContext('2d'),q=qrcode(0,'M');q.addData(url);q.make();
+  var n=q.getModuleCount(),m=4,sz=Math.floor(240/(n+2*m));c.width=c.height=(n+2*m)*sz;
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#111';
+  for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*sz,(r+m)*sz,sz,sz);
+}
+function openPair(){
+  var room=DeckSync.validRoom(localStorage.getItem('ltn-bs-room'))?localStorage.getItem('ltn-bs-room'):'';
+  if(!room){room=DeckSync.newRoom();localStorage.setItem('ltn-bs-room',room);}
+  if(!window.__ds||__ds.room!==room){phoneSeen=false;startSync(room);}
+  var u=new URL('presenter.html',location.href);u.search='?room='+room;u.hash='';
+  document.getElementById('pu').textContent=u.href;drawQr(u.href);showPairStatus();
+  pair.classList.add('on');document.getElementById('pc').focus();
+}
+function closePair(){pair.classList.remove('on');}
+document.getElementById('pr').onclick=openPair;document.getElementById('pc').onclick=closePair;
+document.getElementById('pn').onclick=function(){localStorage.removeItem('ltn-bs-room');phoneSeen=false;openPair();};
+addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Escape'&&pair.classList.contains('on')){closePair();e.stopPropagation();}
+  else if((e.key==='p'||e.key==='P')&&!help.classList.contains('on')){pair.classList.contains('on')?closePair():openPair();}
+},true);
+(function(){var q=new URLSearchParams(location.search).get('room'),r=DeckSync.validRoom(q)?q:localStorage.getItem('ltn-bs-room');
+  if(DeckSync.validRoom(r)){if(q)localStorage.setItem('ltn-bs-room',r);startSync(r);}else startSync('');})();
 document.getElementById('hp').onclick=function(){help.classList.add('on');document.getElementById('hx').focus();};
 document.getElementById('hx').onclick=function(){help.classList.remove('on');};
 document.getElementById('viewport').addEventListener('click',function(e){
