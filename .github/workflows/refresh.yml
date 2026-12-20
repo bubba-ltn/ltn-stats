@@ -65,6 +65,7 @@ jobs:
           mkdir -p public/assets
           cp index.html data.json public/
           cp -r assets/. public/assets/
+          cp -r bible-study public/bible-study
           cp CNAME public/ 2>/dev/null || true
       - name: Commit refreshed data
         if: steps.guard.outputs.run == 'true' && github.event_name != 'push'
