@@ -124,7 +124,7 @@ rep('    gameGrid.appendChild(card);\n  });', `    if (g.live) { const im = card
   })();
   var __ffy = (LIVE.circana && LIVE.circana.ytd && LIVE.circana.ytd.year) || '', __ffm = (LIVE.circana && LIVE.circana.month && LIVE.circana.month.label) || '';
   if (LIVE.circana && window.gameFeature) {
-    document.getElementById('game-feature').innerHTML = window.gameFeature(topGames[0], '#1 · BEST-SELLING GAME OF ' + __ffy + ' SO FAR');
+    document.getElementById('game-feature').innerHTML = window.gameFeature(topGames[0], '#1 · BEST-SELLING GAME OF ' + __ffy + (/^december\b/i.test(__ffm) ? '' : ' SO FAR'));
     renderGames(topGames.slice(1), document.getElementById('game-grid'));
     if (window.__monthlyCards) {
       document.getElementById('monthly-feature').innerHTML = window.gameFeature(window.__monthlyCards[0], '#1 · BEST-SELLING GAME OF ' + __ffm.toUpperCase());
