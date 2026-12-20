@@ -44,6 +44,8 @@ section.slide aside{display:none}
 #bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e040fb,#7c3aed 55%,#00e5ff);transition:width .4s ease}
 #ui{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(22,22,45,.88);border:1px solid #3d2e5e;z-index:30;transition:opacity .35s ease;font:600 16px/1 Inter,Arial,sans-serif;color:#fff}
 #ui.idle{opacity:0}
+:fullscreen #ui{display:none}
+:-webkit-full-screen #ui{display:none}
 #ui button{all:unset;box-sizing:border-box;min-width:48px;height:48px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer;font:600 16px/1 Inter,Arial,sans-serif;color:#fff;background:#1f1f3a;white-space:nowrap}
 #ui button:hover{background:#3d2e5e}
 #ui button:focus-visible{outline:3px solid #00e5ff;outline-offset:2px}
