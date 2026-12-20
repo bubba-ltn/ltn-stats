@@ -44,6 +44,8 @@ section.slide:not(.active) .a{animation:none}
 #ui{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(22,22,45,.88);border:1px solid #3d2e5e;z-index:30;transition:opacity .35s ease;font:600 16px/1 Inter,Arial,sans-serif;color:#fff}
 #ui.idle{opacity:0}
 :fullscreen #ui{display:none}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);max-width:min(92vw,640px);background:rgba(22,22,45,.96);border:1px solid #7c3aed;color:#fff;border-radius:14px;padding:12px 18px;font:600 16px/1.4 Inter,Arial,sans-serif;z-index:60;display:none;text-align:center}
+#toast.on{display:block}
 #pair{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(13,13,26,.92);z-index:50;color:#fff;font:400 20px/1.5 Inter,Arial,sans-serif;padding:16px;box-sizing:border-box}
 #pair.on{display:flex}
 #pair .box{background:#1f1f3a;border:1px solid #3d2e5e;border-radius:20px;padding:28px 32px;max-width:520px;width:100%;text-align:center}
@@ -370,13 +372,14 @@ p{margin:0}
  <button id="prev" type="button" aria-label="Previous slide">&#8592; Back</button>
  <span id="count" aria-hidden="true">1 / 21</span>
  <button id="next" type="button" aria-label="Next slide">Next &#8594;</button>
+ <button id="pv" type="button" aria-label="Open presenter view on this screen, slides full screen on the other screen">Presenter</button>
  <button id="pr" type="button" aria-label="Pair a phone as a presenter remote">Phone</button>
  <button id="fs" type="button" aria-label="Full screen">Full screen</button>
  <button id="hp" type="button" aria-label="Keyboard help">?</button>
 </div>
 <div id="help" role="dialog" aria-modal="true" aria-label="Keyboard help"><div>
 <h2>Keyboard</h2>
-<p><kbd>&#8594;</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd> next &nbsp; <kbd>&#8592;</kbd> <kbd>Page Up</kbd> back<br><kbd>Home</kbd> first &nbsp; <kbd>End</kbd> last<br><kbd>F</kbd> full screen &nbsp; <kbd>?</kbd> this help<br>Click or tap the right side to advance, the left side to go back, or swipe.</p>
+<p><kbd>&#8594;</kbd> <kbd>Space</kbd> <kbd>Page Down</kbd> next &nbsp; <kbd>&#8592;</kbd> <kbd>Page Up</kbd> back<br><kbd>Home</kbd> first &nbsp; <kbd>End</kbd> last<br><kbd>F</kbd> full screen &nbsp; <kbd>V</kbd> presenter view &nbsp; <kbd>P</kbd> phone &nbsp; <kbd>?</kbd> this help<br>Click or tap the right side to advance, the left side to go back, or swipe.</p>
 <p><button type="button" id="hx" style="all:unset;cursor:pointer;background:#7c3aed;color:#fff;padding:12px 20px;border-radius:12px;font:600 16px Inter,Arial,sans-serif">Close</button></p>
 </div></div>
 <div id="pair" role="dialog" aria-modal="true" aria-label="Control from your phone"><div class="box">
@@ -388,6 +391,7 @@ p{margin:0}
 <button type="button" id="pn" class="alt">New code</button><button type="button" id="pc">Done</button>
 <small id="pnote">Only slide numbers are sent, through your own Cloudflare relay, and only while a code is active. The big screen follows within about a second.</small>
 </div></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
 <script src="config.js"></script>
 <script src="sync.js"></script>
@@ -430,6 +434,22 @@ prev.onclick=function(){go(-1)};next.onclick=function(){go(1)};
 function toggleFs(){var d=document;if(!d.fullscreenEnabled)return;if(d.fullscreenElement){d.exitFullscreen();}else{d.documentElement.requestFullscreen().catch(function(){});}}
 if(!document.fullscreenEnabled)fs.style.display='none';
 fs.onclick=toggleFs;
+/* ---- desktop presenter view: presenter on this screen, slides full screen on the other (PowerPoint style) ---- */
+var toastEl=document.getElementById('toast'),toastT;
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('on');},7000);}
+async function presenterView(){
+  var w=window.open('presenter.html#'+(cur+1),'ltn-presenter','popup=yes,width=1200,height=800');
+  if(!w){toast('Your browser blocked the presenter window. Allow pop-ups for this site and try again.');return;}
+  var here=null,other=null;
+  try{if(window.getScreenDetails){var d=await getScreenDetails();here=d.currentScreen;other=d.screens.filter(function(s){return s!==here;})[0]||null;}}catch(e){}
+  if(here){try{w.moveTo(here.availLeft,here.availTop);w.resizeTo(here.availWidth,here.availHeight);}catch(e){}}
+  if(other&&document.documentElement.requestFullscreen){
+    try{await document.documentElement.requestFullscreen({screen:other});toast('Presenter view is on this screen. The slides are full screen on your other screen.');}
+    catch(e){toast('Presenter view opened. Drag this page to your other screen and press F for full screen.');}
+  }else if(here&&!other){toast('Only one screen found, so the presenter view opened in its own window.');}
+  else{toast('Presenter view opened. Move this page to your other screen and press F for full screen.');}
+}
+document.getElementById('pv').onclick=presenterView;
 /* ---- presenter remote (see sync.js) ---- */
 var pair=document.getElementById('pair'),pst=document.getElementById('ps'),phoneSeen=false;
 function startSync(room){
@@ -466,6 +486,7 @@ document.getElementById('pn').onclick=function(){localStorage.removeItem('ltn-bs
 addEventListener('keydown',function(e){
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==='Escape'&&pair.classList.contains('on')){closePair();e.stopPropagation();}
+  else if((e.key==='v'||e.key==='V')&&!help.classList.contains('on')){presenterView();}
   else if((e.key==='p'||e.key==='P')&&!help.classList.contains('on')){pair.classList.contains('on')?closePair():openPair();}
 },true);
 (function(){var q=new URLSearchParams(location.search).get('room'),r=DeckSync.validRoom(q)?q:localStorage.getItem('ltn-bs-room');
