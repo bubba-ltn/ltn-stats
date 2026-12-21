@@ -1,9 +1,6 @@
 {
-  "updated": "2026-12-20T02:38:08.657Z",
-  "errors": [
-    "twitch scrape: Cannot find package 'playwright' imported from /home/user/ltn-stats/scrape-twitch.mjs",
-    "esrb lookup: Cannot find package 'playwright' imported from /home/user/ltn-stats/lookup-esrb.mjs"
-  ],
+  "updated": "2026-12-21T11:40:24.191Z",
+  "errors": [],
   "boxOffice": {
     "source": "Box Office Mojo",
     "url": "https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/",
@@ -787,14 +784,14 @@
       "monthLabel": "November 2026"
     },
     "auto": {
-      "asOf": "2026-12-20T02:38:21.319Z",
+      "asOf": "2026-12-21T11:40:35.100Z",
       "estimate": {
         "through": null,
         "date": "2026-12-10",
-        "source": "Instant Gaming News",
-        "analyst": "Alinea",
-        "title": "Alinea Analytics now reports that GTA VI has sold 60 million copies",
-        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTTByanZoU1RSSUJiQmRGUl9zMFd4czJYRlB6M1lmZnFfaHJOS3N2VzZpbkJCOXVERmdnanpHLWpVTDVieWdDbld6VEFQMUpLYXdFRExRQUxhTHVma1Z2ZEZ0TUhfMWROcW1EWGJfRmxFU3R2eFpfQVRIdDhrZHk2cmdnLXVFdFB6R2NSUUFaRElicnI2ZlhRdEYxWnZZOGNjS3NFenRrdmZtdmNQQUlLelRuNWpOeEZK?oc=5",
+        "source": "Polygon.com",
+        "analyst": null,
+        "title": "GTA 6 Is About to Enter an Elite Club as Sales Hit 60 Million",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAzWmhmNTBLNS1RNWtLSmk3enJFWnhOLWlPUm55R3JLdGxMQmF5YzlSeklkWVFpa2hIbnhJanRwZUo5ZjVheExCZ2Z4STBaVGhVLUs3enRObmJ0c2VVYl9IaWJKQXVJaUtYSGlScUVJSzRoRVk?oc=5",
         "unitsM": 60,
         "usd": null
       },
@@ -1026,75 +1023,75 @@
   "twitch": {
     "configured": true,
     "mode": "scrape",
-    "asOf": "2026-12-19T22:38:27.157Z",
+    "asOf": "2026-12-21T11:40:43.167Z",
     "source": "twitch.tv/directory (public page)",
     "games": [
       {
         "name": "Path of Exile 2",
-        "viewers": 101000,
+        "viewers": 60800,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/1702520304_IGDB-285x380.jpg",
         "rank": 1,
         "overallRank": 2
       },
       {
-        "name": "Grand Theft Auto VI",
-        "viewers": 84600,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
+        "name": "League of Legends",
+        "viewers": 55600,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
         "rank": 2,
         "overallRank": 3
       },
       {
-        "name": "League of Legends",
-        "viewers": 79100,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
+        "name": "Attack on Titan 3",
+        "viewers": 44900,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/52261088_IGDB-285x380.jpg",
         "rank": 3,
         "overallRank": 4
       },
       {
-        "name": "World of Warcraft",
-        "viewers": 76000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
+        "name": "Grand Theft Auto VI",
+        "viewers": 39000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
         "rank": 4,
         "overallRank": 5
       },
       {
-        "name": "Fortnite",
-        "viewers": 67800,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/33214-285x380.jpg",
+        "name": "Counter-Strike",
+        "viewers": 38500,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
         "rank": 5,
         "overallRank": 6
       },
       {
-        "name": "Minecraft",
-        "viewers": 65300,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/27471_IGDB-285x380.jpg",
+        "name": "Dota 2",
+        "viewers": 37000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/29595-285x380.jpg",
         "rank": 6,
         "overallRank": 7
       },
       {
-        "name": "Counter-Strike",
-        "viewers": 63600,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
+        "name": "World of Warcraft",
+        "viewers": 35000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
         "rank": 7,
         "overallRank": 8
       },
       {
-        "name": "Marvel Rivals",
-        "viewers": 56000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1264310518_IGDB-285x380.jpg",
+        "name": "Grand Theft Auto V",
+        "viewers": 31300,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32982_IGDB-285x380.jpg",
         "rank": 8,
         "overallRank": 9
       },
       {
-        "name": "Rocket League",
-        "viewers": 54900,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/30921-285x380.jpg",
+        "name": "ROB RUN",
+        "viewers": 25000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1753787976_IGDB-285x380.jpg",
         "rank": 9,
         "overallRank": 10
       },
       {
         "name": "VALORANT",
-        "viewers": 54500,
+        "viewers": 23800,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/516575-285x380.jpg",
         "rank": 10,
         "overallRank": 11
@@ -1102,14 +1099,16 @@
     ],
     "gta": {
       "name": "Grand Theft Auto VI",
-      "viewers": 84600,
+      "viewers": 39000,
       "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
-      "overallRank": 3,
-      "gameRank": 2
+      "overallRank": 5,
+      "gameRank": 4
     },
     "nonGameAhead": [
       "Just Chatting",
-      "Path of Exile 2"
+      "Path of Exile 2",
+      "League of Legends",
+      "Attack on Titan 3"
     ],
     "categoriesCaptured": 30
   },
@@ -1527,21 +1526,13 @@
       "rating": "T",
       "label": "TEEN"
     },
-    "World of Warcraft": {
-      "rating": "T",
-      "label": "TEEN"
-    },
-    "Fortnite": {
-      "rating": "T",
-      "label": "TEEN"
-    },
-    "Minecraft": {
-      "rating": "E10+",
-      "label": "EVERYONE 10+"
-    },
     "Counter-Strike": {
       "rating": "M",
       "label": "MATURE 17+"
+    },
+    "World of Warcraft": {
+      "rating": "T",
+      "label": "TEEN"
     },
     "VALORANT": {
       "rating": "T",
