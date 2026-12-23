@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T11:16:12.872Z",
+  "updated": "2026-12-23T11:19:45.332Z",
   "errors": [],
   "boxOffice": {
     "source": "Box Office Mojo",
@@ -784,20 +784,20 @@
       "monthLabel": "November 2026"
     },
     "auto": {
-      "asOf": "2026-12-22T11:16:24.738Z",
+      "asOf": "2026-12-23T11:19:57.552Z",
       "estimate": {
         "through": null,
         "date": "2026-12-10",
-        "source": "Polygon.com",
-        "analyst": null,
-        "title": "GTA 6 Is About to Enter an Elite Club as Sales Hit 60 Million",
-        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAzWmhmNTBLNS1RNWtLSmk3enJFWnhOLWlPUm55R3JLdGxMQmF5YzlSeklkWVFpa2hIbnhJanRwZUo5ZjVheExCZ2Z4STBaVGhVLUs3enRObmJ0c2VVYl9IaWJKQXVJaUtYSGlScUVJSzRoRVk?oc=5",
+        "source": "Instant Gaming News",
+        "analyst": "Alinea",
+        "title": "Alinea Analytics now reports that GTA VI has sold 60 million copies",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTTByanZoU1RSSUJiQmRGUl9zMFd4czJYRlB6M1lmZnFfaHJOS3N2VzZpbkJCOXVERmdnanpHLWpVTDVieWdDbld6VEFQMUpLYXdFRExRQUxhTHVma1Z2ZEZ0TUhfMWROcW1EWGJfRmxFU3R2eFpfQVRIdDhrZHk2cmdnLXVFdFB6R2NSUUFaRElicnI2ZlhRdEYxWnZZOGNjS3NFenRrdmZtdmNQQUlLelRuNWpOeEZK?oc=5",
         "unitsM": 60,
         "usd": null
       },
       "grossEstimate": {
         "through": null,
-        "date": "2026-12-10",
+        "date": "2026-12-08",
         "source": "TweakTown",
         "analyst": null,
         "title": "GTA 6 is approaching 60 million sales and $5 billion in revenue, with PS5 driving 77% of sales",
@@ -835,10 +835,10 @@
           "date": "2026-12-18"
         },
         {
-          "title": "British retail sales rose 0.3% in November as GTA VI boosted consoles",
+          "title": "US gamers spent a record $7.1B in November as GTA VI hit shelves",
           "source": "The Next Web",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSnkydG1ZYXdybnRVR19QWlFaak9QbGRGNWlWM3FZV2M3RFhRTWZFY0FIdVBUbTZpRWprcndyNDVCSW9vWmVpVk5HSnVoU3BmZE83MEQ4R2hCQWxnYnNsQWxJOEwyZXlSV2lwYU9VOVhqaWRwcFV3UmVXbUlxZHdBTWJaRQ?oc=5",
-          "date": "2026-12-18"
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNX3hQWEV6NzM4QTFuZ1EzSUpuMUZ4aG9pMlNVbWZhZjY1ZjRTeGhUR0FSZmp5OE9qSWM1eVlHdkxMZFA3WU5EXzllbUF2OTdpcFNDdnpzcElncHFieGpCend2YmFsZGJiM1BsSFFubnRqYjhlX0ZIeWgwNXhNS0pLRjhGQnZEOElS?oc=5",
+          "date": "2026-12-17"
         },
         {
           "title": "Grand Theft Auto VI helps drive surprise rise in British retail sales",
@@ -1023,96 +1023,95 @@
   "twitch": {
     "configured": true,
     "mode": "scrape",
-    "asOf": "2026-12-22T11:16:32.715Z",
+    "asOf": "2026-12-23T11:20:06.406Z",
     "source": "twitch.tv/directory (public page)",
     "games": [
       {
-        "name": "Path of Exile 2",
-        "viewers": 58900,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1702520304_IGDB-285x380.jpg",
+        "name": "Grand Theft Auto V",
+        "viewers": 118000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32982_IGDB-285x380.jpg",
         "rank": 1,
         "overallRank": 2
       },
       {
-        "name": "League of Legends",
-        "viewers": 53000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
+        "name": "Path of Exile 2",
+        "viewers": 55300,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1702520304_IGDB-285x380.jpg",
         "rank": 2,
         "overallRank": 3
       },
       {
-        "name": "World of Warcraft",
-        "viewers": 39500,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
-        "rank": 3,
-        "overallRank": 5
-      },
-      {
-        "name": "Left 4 Dead 2",
-        "viewers": 36900,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/24193_IGDB-285x380.jpg",
-        "rank": 4,
-        "overallRank": 6
-      },
-      {
         "name": "Counter-Strike",
-        "viewers": 36400,
+        "viewers": 54400,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
-        "rank": 5,
-        "overallRank": 7
+        "rank": 3,
+        "overallRank": 4
       },
       {
         "name": "Dota 2",
-        "viewers": 32700,
+        "viewers": 48600,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/29595-285x380.jpg",
+        "rank": 4,
+        "overallRank": 5
+      },
+      {
+        "name": "League of Legends",
+        "viewers": 47300,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
+        "rank": 5,
+        "overallRank": 6
+      },
+      {
+        "name": "World of Warcraft",
+        "viewers": 44600,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
         "rank": 6,
-        "overallRank": 8
+        "overallRank": 7
       },
       {
         "name": "Grand Theft Auto VI",
-        "viewers": 30300,
+        "viewers": 36400,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
         "rank": 7,
-        "overallRank": 9
-      },
-      {
-        "name": "Grand Theft Auto V",
-        "viewers": 29000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32982_IGDB-285x380.jpg",
-        "rank": 8,
-        "overallRank": 10
+        "overallRank": 8
       },
       {
         "name": "ROB RUN",
-        "viewers": 24200,
+        "viewers": 28900,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/1753787976_IGDB-285x380.jpg",
-        "rank": 9,
-        "overallRank": 11
+        "rank": 8,
+        "overallRank": 9
       },
       {
         "name": "VALORANT",
-        "viewers": 21200,
+        "viewers": 27600,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/516575-285x380.jpg",
+        "rank": 9,
+        "overallRank": 10
+      },
+      {
+        "name": "Left 4 Dead 2",
+        "viewers": 26200,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/24193_IGDB-285x380.jpg",
         "rank": 10,
         "overallRank": 12
       }
     ],
     "gta": {
       "name": "Grand Theft Auto VI",
-      "viewers": 30300,
+      "viewers": 36400,
       "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
-      "overallRank": 9,
+      "overallRank": 8,
       "gameRank": 7
     },
     "nonGameAhead": [
       "Just Chatting",
+      "Grand Theft Auto V",
       "Path of Exile 2",
-      "League of Legends",
-      "IRL",
-      "World of Warcraft",
-      "Left 4 Dead 2",
       "Counter-Strike",
-      "Dota 2"
+      "Dota 2",
+      "League of Legends",
+      "World of Warcraft"
     ],
     "categoriesCaptured": 30
   },
@@ -1526,6 +1525,10 @@
       "rating": "M",
       "label": "MATURE 17+"
     },
+    "Counter-Strike": {
+      "rating": "M",
+      "label": "MATURE 17+"
+    },
     "League of Legends": {
       "rating": "T",
       "label": "TEEN"
@@ -1533,10 +1536,6 @@
     "World of Warcraft": {
       "rating": "T",
       "label": "TEEN"
-    },
-    "Counter-Strike": {
-      "rating": "M",
-      "label": "MATURE 17+"
     },
     "VALORANT": {
       "rating": "T",
