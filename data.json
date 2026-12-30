@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T12:13:30.728Z",
+  "updated": "2026-12-30T11:42:20.073Z",
   "errors": [],
   "boxOffice": {
     "source": "Box Office Mojo",
@@ -784,15 +784,15 @@
       "monthLabel": "November 2026"
     },
     "auto": {
-      "asOf": "2026-12-29T12:13:42.586Z",
+      "asOf": "2026-12-30T11:42:31.718Z",
       "estimate": {
         "through": null,
-        "date": "2026-12-11",
-        "source": "IGN India",
-        "analyst": null,
-        "title": "GTA 6 Sales Estimated to Have Hit 60 Million Copies Within Three Weeks",
-        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUmh2QjdfZVRJSmxjREpER25BTEFlQmV5SmUwd2syNW5ya0FqNTJrTURDUFNqVnpJR0NwbVVCaUpNZzJhMTlIODF2RjNMVHlTcWxyY0RHT1RINTJzLVJDVVJNbVFFNjNkYXRlWXNBZURMSzZLeTAyanp3M04tUDRyTnl3aDlWYkpDamhIazNjS0NZTkswa0d1aWZDUkQ5bkRtcDQtSjNKak9CMW1fdmxjLVZORFhQTVE?oc=5",
-        "unitsM": 60,
+        "date": "2026-12-29",
+        "source": "MLQ.ai",
+        "analyst": "Alinea",
+        "title": "GTA VI has sold an estimated 65.4 million copies, Alinea Analytics says",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWFJNSjZIN09sdE1LZUJsUnRMR1dvVm84ck0tTU91Nnh2aGZMbEFQaXJyY3VrWDFILXVfYTZYWWZSMVNXbXVjbXNZSkJHNVpUZUJ1RXRDWFZWUFVKd2RnTTl6aktaZUFYSW5LN1hzOUF6V0VQNXJnZ0NHZlUxLTVzd0lZWEd1b2F6Szd3T011MUszeHRh?oc=5",
+        "unitsM": 65.4,
         "usd": null
       },
       "grossEstimate": {
@@ -817,22 +817,16 @@
       },
       "news": [
         {
-          "title": "How Much Money Has GTA 6 Made So Far? December 2026 Sales Update",
-          "source": "VICE",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9rdThaZm9GVnhfeW5NUEdrYkNKZ3F6MnNiVGhYeU5GclZJNFdtQ3FRbkhQdGI1RFVmSWc4bnZnZnlrb2NyaVhhUkh4TEY1T1FpN0pQbWJxOUFndnd3b2hMS3I5T2xJNW5iQ0Rrb2JjRXNEZ3M?oc=5",
-          "date": "2026-12-16"
-        },
-        {
           "title": "Take-Two Stock Is Lower Than the Day Before GTA 6 Launch Despite It Making $3.79 Billion on Day One",
           "source": "24/7 Wall St.",
           "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNdjQ5XzVDWXlCTGNIUXJtMTlKeEtuTEprQ2tqa2pDdy1ZamdnUDN0QjVneE1EVjdyS3QyWUpDVHFTQjRDTXlHU2xRNTBtc0d4WGpLbHcxZkZfVExLWWlaOGlNbjQyMFRCTTg5MzBXXzFCQnowbUVSaUxIWW9NQmJYZXBtMEZsdUU5QUQ1QmpfM2ZwQXhyNi16dXMya08tcENmQXVhbUNuR2JBd21WcmN1Mml5N2U0OHRSLUQwVkVOSVA2T25TbXRLNjJaR21yclhMYzlHa3p6cl9qZw?oc=5",
           "date": "2026-12-25"
         },
         {
-          "title": "Take-Two Is Down 19% From Its July High Despite GTA VI’s Record Launch. Will $200 Hold?",
-          "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQU9Jdjh3cFQxeWwyeGZsS2NsaGhfTTc4NlhfNTVINlR6WTh4bk0tUlJFQllrR0c5Qmg5YUNTU3U3d000NFZfamUtTXpaQTZfODVjbjByZ29mcl9kQUNzR3NEVUNuMjVJaElRaXJ0UVlidGZFTmUwUUw0eFVWaTlOSl9BdEwxNXVpVTI3SDlhcw?oc=5",
-          "date": "2026-12-21"
+          "title": "Take-Two's GTA VI Bet: Can It Drive Sustainable Revenue Growth?",
+          "source": "The Globe and Mail",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTGV2aXBETVhBeU1kVlloR2g1b0g5c2lJTzZ6aTZrLVlKRmNMbU4yVjdfTzNVbHVrMVZrYXBMNng0c0otS2VQOXo0dmp5LVZjS0FZSU81eHNEMXVLZnVqR2tndHdmNElFRFc4SkEybFlmYUFkc3ZiY0s0d1g0VVpVWTR6SXRoYkwwT2thWnlfSEVMdFBvNnllRWJodzlXYWFLc1FIOU15YnAxZXR5YjdXc3hQSXN5eXotcEs2RW9SM3F4LXdFZzJodGVlY3ZVSmRnbjhTdUNkVmVaLWRYdlAxQWRB?oc=5",
+          "date": "2026-12-30"
         },
         {
           "title": "GTA 6 US Sales Performance Revealed, PS5 and Xbox Series X and S Boost Confirmed",
@@ -841,10 +835,16 @@
           "date": "2026-12-17"
         },
         {
-          "title": "Grand Theft Auto VI helps drive surprise rise in British retail sales",
-          "source": "The European Magazine",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQaEZYZTZZR0NjbkhNX3h3ZUhHVGtyUFkwMVhYRkRIWjFXRUVGQTVwLVR1OHBibDRxSUtkNUp2TnB1VHBWLVVDMmpBZk8wM19kRHF5ODQ3Wkw1d05CVXFZUGMtSGJKUG9ZQVVNR1dPdlV0b1NwYXcyVkhTYmZkWVVOUnV3VmxkelZoZWQ1Q1JBNWI4T0tBRzBLT3NWVDBfWVRxYndRT3kxNm9pdjRLRW5N?oc=5",
+          "title": "Huge demand for Grand Theft Auto VI drives up shop sales",
+          "source": "AOL.com",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0zb0MzNVVhSW1PSjZvMzdDTDRhV2twc0c3TkpfUFl6aWNOQXRUekJtQURva0VGWDJtazNfRE5GZFRibGV4bWpiY21uR2tjUW1mMTdHM3owdEg0OWZBWlF6bUZYOUlUSHBjMkpBVy0zbkdlOE5kMFBZUURBSQ?oc=5",
           "date": "2026-12-18"
+        },
+        {
+          "title": "GTA 6 Statistics 2026 (Player Count, Sales & Revenue Data)",
+          "source": "DemandSage",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5UaFM0ejhMcnpvb1Q5STVicEVvNmJISWJtTURRSW1NTnZwdm10U3pQaEdWQ2daVzFleTkxTEdWSHI0OUY5RkRXRlBoMlBfVm80YzZVcHM1OGo?oc=5",
+          "date": "2026-12-17"
         }
       ],
       "items": [
@@ -1023,101 +1023,99 @@
   "twitch": {
     "configured": true,
     "mode": "scrape",
-    "asOf": "2026-12-29T12:13:50.851Z",
+    "asOf": "2026-12-30T11:42:40.054Z",
     "source": "twitch.tv/directory (public page)",
     "games": [
       {
-        "name": "Escape from Tarkov",
-        "viewers": 113000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/491931_IGDB-285x380.jpg",
+        "name": "Dota 2",
+        "viewers": 792000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/29595-285x380.jpg",
         "rank": 1,
-        "overallRank": 2
+        "overallRank": 1
       },
       {
         "name": "Grand Theft Auto V",
-        "viewers": 88000,
+        "viewers": 116000,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/32982_IGDB-285x380.jpg",
         "rank": 2,
         "overallRank": 3
       },
       {
-        "name": "League of Legends",
-        "viewers": 49800,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
+        "name": "Escape from Tarkov",
+        "viewers": 98300,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/491931_IGDB-285x380.jpg",
         "rank": 3,
         "overallRank": 4
       },
       {
-        "name": "Path of Exile 2",
-        "viewers": 47300,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1702520304_IGDB-285x380.jpg",
+        "name": "League of Legends",
+        "viewers": 88800,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
         "rank": 4,
         "overallRank": 5
       },
       {
-        "name": "Dota 2",
-        "viewers": 41200,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/29595-285x380.jpg",
+        "name": "Resident Evil Village",
+        "viewers": 41000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/518017_IGDB-285x380.jpg",
         "rank": 5,
-        "overallRank": 6
-      },
-      {
-        "name": "Pokémon Snap",
-        "viewers": 38500,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/9192_IGDB-285x380.jpg",
-        "rank": 6,
         "overallRank": 7
       },
       {
-        "name": "World of Warcraft",
-        "viewers": 35000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
-        "rank": 7,
-        "overallRank": 8
-      },
-      {
-        "name": "Counter-Strike",
-        "viewers": 34300,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
-        "rank": 8,
+        "name": "Path of Exile 2",
+        "viewers": 38300,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1702520304_IGDB-285x380.jpg",
+        "rank": 6,
         "overallRank": 9
       },
       {
-        "name": "Mobile Legends: Bang Bang",
-        "viewers": 32500,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/494184_IGDB-285x380.jpg",
-        "rank": 9,
+        "name": "World of Warcraft",
+        "viewers": 37700,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
+        "rank": 7,
         "overallRank": 10
       },
       {
-        "name": "PUBG: BATTLEGROUNDS",
-        "viewers": 32100,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/493057-285x380.jpg",
-        "rank": 10,
+        "name": "VALORANT",
+        "viewers": 28900,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/516575-285x380.jpg",
+        "rank": 8,
         "overallRank": 11
+      },
+      {
+        "name": "Grand Theft Auto VI",
+        "viewers": 28200,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
+        "rank": 9,
+        "overallRank": 12
+      },
+      {
+        "name": "Chess",
+        "viewers": 26600,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/743-285x380.jpg",
+        "rank": 10,
+        "overallRank": 13
       }
     ],
     "gta": {
       "name": "Grand Theft Auto VI",
-      "viewers": 27200,
+      "viewers": 28200,
       "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
-      "overallRank": 14,
-      "gameRank": 12
+      "overallRank": 12,
+      "gameRank": 9
     },
     "nonGameAhead": [
-      "Just Chatting",
-      "Escape from Tarkov",
-      "Grand Theft Auto V",
-      "League of Legends",
-      "Path of Exile 2",
       "Dota 2",
-      "Pokémon Snap",
+      "Just Chatting",
+      "Grand Theft Auto V",
+      "Escape from Tarkov",
+      "League of Legends",
+      "Special Events",
+      "Resident Evil Village",
+      "IRL",
+      "Path of Exile 2",
       "World of Warcraft",
-      "Counter-Strike",
-      "Mobile Legends: Bang Bang",
-      "PUBG: BATTLEGROUNDS",
-      "Big Walk",
-      "IRL"
+      "VALORANT"
     ],
     "categoriesCaptured": 30
   },
@@ -1539,9 +1537,9 @@
       "rating": "T",
       "label": "TEEN"
     },
-    "Counter-Strike": {
-      "rating": "M",
-      "label": "MATURE 17+"
+    "VALORANT": {
+      "rating": "T",
+      "label": "TEEN"
     }
   },
   "filmArt": {
@@ -1574,9 +1572,9 @@
       "steamAppId": 2694490,
       "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/38d0e2e13e32f2f140fdda780b66fd02c850db76/library_hero.jpg"
     },
-    "Escape from Tarkov": {
-      "steamAppId": 3932890,
-      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/ee325a2eca1ec91820496e70ad1c4ce4fc641c8c/library_hero.jpg"
+    "Dota 2": {
+      "steamAppId": 570,
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/64c87dbd90ae6095132729779fb7122481fe817c/library_hero.jpg"
     }
   }
 }
