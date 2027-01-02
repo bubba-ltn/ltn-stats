@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T12:27:50.372Z",
+  "updated": "2027-01-02T11:15:02.501Z",
   "errors": [],
   "boxOffice": {
     "source": "Box Office Mojo",
@@ -784,7 +784,7 @@
       "monthLabel": "November 2026"
     },
     "auto": {
-      "asOf": "2027-01-01T12:28:02.743Z",
+      "asOf": "2027-01-02T11:15:14.591Z",
       "estimate": {
         "through": null,
         "date": "2026-12-31",
@@ -823,10 +823,10 @@
           "date": "2026-12-25"
         },
         {
-          "title": "Take-Two Is Down 19% From Its July High Despite GTA VI’s Record Launch. Will $200 Hold?",
+          "title": "GTA 6 Reportedly Hits 65.4 Million Sales and Almost $6 Billion in Revenue Before 2027",
           "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQU9Jdjh3cFQxeWwyeGZsS2NsaGhfTTc4NlhfNTVINlR6WTh4bk0tUlJFQllrR0c5Qmg5YUNTU3U3d000NFZfamUtTXpaQTZfODVjbjByZ29mcl9kQUNzR3NEVUNuMjVJaElRaXJ0UVlidGZFTmUwUUw0eFVWaTlOSl9BdEwxNXVpVTI3SDlhcw?oc=5",
-          "date": "2026-12-21"
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZE14aU04NDNRejFtWW5HcUx1WFo4enA3c0dJdUtjNFRZX3pjZ3hjMWw4UHJxTjRoUkppVWFkalA5WFBUZUs2SjdxN0J6dTI4akVDeS0xQjVVc0dIZjNPbEFlc3kySHZudXlmY0RhUFhFa2E3X2laRzJtMHd5OVFqamtQanE5ZTRyb0ZlVkVNVEVxYTNtR3VN?oc=5",
+          "date": "2026-12-31"
         },
         {
           "title": "Take-Two's GTA VI Bet: Can It Drive Sustainable Revenue Growth?",
@@ -841,10 +841,10 @@
           "date": "2026-12-31"
         },
         {
-          "title": "GTA VI Revenue Nears $5B: Sensor Tower Data",
-          "source": "shattered.io",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPYTFNVjJuUEVSV182TmhiVEpLSXhwb0ljeC1ya3NrZFNwVERaY0lWazZoMTF5aWM1aktNX3JDdmpIT0dKdVNpeEFYUXdTOERQOTcwLWZRYThhT3pnNmpoV1NxOWRWX2lMOWFyZzM1TVhZWVhOdjFwSXJRdkdXRXdTRWZXRWJoRVFCcEw3bVJ5ZW03N1FINENLaA?oc=5",
-          "date": "2026-12-27"
+          "title": "GTA VI Hype More Than Doubled Sony’s US PS5 And Microsoft’s Xbox Weekly Sales, Circana Says",
+          "source": "Stocktwits",
+          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQS1U4OHk1SVA2d0paWWxVcjVKN3UtRU9BcHZNUUd6YUkzRVdmWU9kejdGRHdQRGc1cXg0SjNXTjY3anNiNDFwd2ZBQ3RUbHA4MWNfX3VQeUxWeV9zMmR0Qzg1SnZ1Y1dZYm9icTBmLTdrMkZSSjJ3NVFuMlU4clYtcDNqNUE1OGxnTWVJYUx3MDFFWUQtMjJ4eUd6dkdfT1F1c2RUTl9LMjJKNW5nT05BdXV4bXFYNXJudTBJX1lqU3NvaW55Y3djb1JEdjBRV1ZrZENVMVJralBsaGpfZUUycEd4WGVHdmNRTGhz?oc=5",
+          "date": "2027-01-01"
         }
       ],
       "items": [
@@ -1023,75 +1023,75 @@
   "twitch": {
     "configured": true,
     "mode": "scrape",
-    "asOf": "2027-01-01T12:28:10.874Z",
+    "asOf": "2027-01-02T11:15:22.439Z",
     "source": "twitch.tv/directory (public page)",
     "games": [
       {
-        "name": "ROB RUN",
-        "viewers": 523000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/1753787976_IGDB-285x380.jpg",
+        "name": "Escape from Tarkov",
+        "viewers": 98700,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/491931_IGDB-285x380.jpg",
         "rank": 1,
-        "overallRank": 1
+        "overallRank": 2
       },
       {
-        "name": "Escape from Tarkov",
-        "viewers": 110000,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/491931_IGDB-285x380.jpg",
+        "name": "League of Legends",
+        "viewers": 49700,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
         "rank": 2,
         "overallRank": 3
       },
       {
-        "name": "VALORANT",
-        "viewers": 74800,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/516575-285x380.jpg",
+        "name": "World of Warcraft",
+        "viewers": 40300,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
         "rank": 3,
         "overallRank": 4
       },
       {
-        "name": "League of Legends",
-        "viewers": 45600,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/21779-285x380.jpg",
+        "name": "Counter-Strike",
+        "viewers": 39300,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
         "rank": 4,
         "overallRank": 5
       },
       {
         "name": "Path of Exile 2",
-        "viewers": 41200,
+        "viewers": 36000,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/1702520304_IGDB-285x380.jpg",
         "rank": 5,
         "overallRank": 6
       },
       {
-        "name": "World of Warcraft",
-        "viewers": 33900,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/18122-285x380.jpg",
+        "name": "Dota 2",
+        "viewers": 32800,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/29595-285x380.jpg",
         "rank": 6,
-        "overallRank": 8
+        "overallRank": 7
       },
       {
         "name": "Grand Theft Auto V",
-        "viewers": 31700,
+        "viewers": 22100,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/32982_IGDB-285x380.jpg",
         "rank": 7,
         "overallRank": 10
       },
       {
-        "name": "Dota 2",
-        "viewers": 29400,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/29595-285x380.jpg",
+        "name": "Fortnite",
+        "viewers": 22000,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/33214-285x380.jpg",
         "rank": 8,
         "overallRank": 11
       },
       {
-        "name": "Counter-Strike",
-        "viewers": 28900,
-        "art": "https://static-cdn.jtvnw.net/ttv-boxart/32399-285x380.jpg",
+        "name": "VALORANT",
+        "viewers": 21900,
+        "art": "https://static-cdn.jtvnw.net/ttv-boxart/516575-285x380.jpg",
         "rank": 9,
         "overallRank": 12
       },
       {
         "name": "Teamfight Tactics",
-        "viewers": 22900,
+        "viewers": 21500,
         "art": "https://static-cdn.jtvnw.net/ttv-boxart/513143-285x380.jpg",
         "rank": 10,
         "overallRank": 13
@@ -1099,30 +1099,25 @@
     ],
     "gta": {
       "name": "Grand Theft Auto VI",
-      "viewers": 14800,
+      "viewers": 21200,
       "art": "https://static-cdn.jtvnw.net/ttv-boxart/1867279146_IGDB-285x380.jpg",
-      "overallRank": 19,
-      "gameRank": 16
+      "overallRank": 14,
+      "gameRank": 11
     },
     "nonGameAhead": [
-      "ROB RUN",
       "Just Chatting",
       "Escape from Tarkov",
-      "VALORANT",
       "League of Legends",
-      "Path of Exile 2",
-      "IRL",
       "World of Warcraft",
+      "Counter-Strike",
+      "Path of Exile 2",
+      "Dota 2",
+      "IRL",
       "Always On",
       "Grand Theft Auto V",
-      "Dota 2",
-      "Counter-Strike",
-      "Teamfight Tactics",
-      "Five Hearts Under One Roof 2",
-      "Tibia",
       "Fortnite",
-      "AION 2",
-      "Minecraft"
+      "VALORANT",
+      "Teamfight Tactics"
     ],
     "categoriesCaptured": 30
   },
@@ -1536,10 +1531,6 @@
       "rating": "M",
       "label": "MATURE 17+"
     },
-    "VALORANT": {
-      "rating": "T",
-      "label": "TEEN"
-    },
     "League of Legends": {
       "rating": "T",
       "label": "TEEN"
@@ -1551,6 +1542,14 @@
     "Counter-Strike": {
       "rating": "M",
       "label": "MATURE 17+"
+    },
+    "Fortnite": {
+      "rating": "T",
+      "label": "TEEN"
+    },
+    "VALORANT": {
+      "rating": "T",
+      "label": "TEEN"
     }
   },
   "filmArt": {
@@ -1583,9 +1582,9 @@
       "steamAppId": 2694490,
       "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/38d0e2e13e32f2f140fdda780b66fd02c850db76/library_hero.jpg"
     },
-    "ROB RUN": {
-      "steamAppId": 4262460,
-      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/61dff3c7ebce05c75d9d60d69440b099d16cfd02/library_hero.jpg"
+    "Escape from Tarkov": {
+      "steamAppId": 3932890,
+      "hero": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/ee325a2eca1ec91820496e70ad1c4ce4fc641c8c/library_hero.jpg"
     }
   }
 }
